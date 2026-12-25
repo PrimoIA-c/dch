@@ -4,6 +4,10 @@
   var doc = document, html = doc.documentElement, root = html.getAttribute('data-root') || '/', file = html.hasAttribute('data-preview');
   function href(path) { var parts = path.split('#'), p = parts[0]; return root + p.replace(/^\//, '') + (file && /\/$/.test(p) || file && p === '/' ? 'index.html' : '') + (parts[1] ? '#' + parts[1] : ''); }
 
+  // ---- header: a solid backing once the page scrolls, so text never shows between the pills ----
+  var top = doc.querySelector('.top');
+  if (top) { var stick = function () { top.classList.toggle('stuck', window.scrollY > 8); }; addEventListener('scroll', stick, { passive: true }); stick(); }
+
   // ---- search ----
   var dlg = doc.querySelector('[data-search-box]'), input = dlg && dlg.querySelector('input'), list = dlg && dlg.querySelector('[data-search-list]'), idx = null, picked = 0, shown = [];
   function load(done) {
