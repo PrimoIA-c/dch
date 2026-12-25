@@ -63,12 +63,13 @@
 
   // ---- reading progress on guides ----
   var bar = doc.querySelector('[data-progress]'), art = doc.querySelector('article.prose');
-  if (bar && art) {
+  var toc = doc.querySelector('.toc');
+  if (toc || (bar && art)) {
     var links = [].slice.call(doc.querySelectorAll('.toc a')), secs = links.map(function (a) { return doc.getElementById(a.getAttribute('href').slice(1)); });
     var tick = false, paint = function () {
       tick = false;
-      var r = art.getBoundingClientRect(), total = r.height - innerHeight * 0.6, done = Math.min(1, Math.max(0, -r.top / (total > 0 ? total : 1)));
-      bar.style.transform = 'scaleX(' + done.toFixed(4) + ')';
+      if (bar && art) { var r = art.getBoundingClientRect(), total = r.height - innerHeight * 0.6, done = Math.min(1, Math.max(0, -r.top / (total > 0 ? total : 1)));
+      bar.style.transform = 'scaleX(' + done.toFixed(4) + ')'; }
       // the section being read, in the table of contents: the last heading above a third of the window
       var at = -1; secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < innerHeight * 0.34) at = i; });
       links.forEach(function (a, k) { a.classList.toggle('here', k === at); });
@@ -84,4 +85,39 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () { el.select && el.select(); }); else { el.select && el.select(); try { doc.execCommand('copy'); ok(); } catch (e) {} }
     });
   });
+
+  // ---- light on the cards, depth on the 3D pieces, embers in the sky. All off when the visitor asks for less motion. ----
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine) {
+    [].forEach.call(doc.querySelectorAll('.mini-t, .brow, .card, .rel, .kit, .promo, .door, .plain li, .points > div, .who > div, .steps li, .glance div, .terms > div'), function (el) { el.classList.add('lit'); });
+    doc.addEventListener('pointermove', function (e) {
+      var c = e.target.closest && e.target.closest('.lit'); if (!c) return;
+      var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+    var stages = [].slice.call(doc.querySelectorAll('[data-stage]')), wait = false;
+    if (!calm && stages.length) addEventListener('pointermove', function (e) {
+      if (wait) return; wait = true;
+      requestAnimationFrame(function () { wait = false; var x = (e.clientX / innerWidth - 0.5) * 16, y = (e.clientY / innerHeight - 0.5) * 16; stages.forEach(function (s) { s.style.setProperty('--ry', x.toFixed(2)); s.style.setProperty('--rx', (-y).toFixed(2)); }); });
+    }, { passive: true });
+  }
+  var cv = doc.querySelector('[data-embers]');
+  if (cv && !calm && innerWidth > 700) {
+    var g = cv.getContext('2d'), W, H, dots = [], last = 0, on = true;
+    var size = function () { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+    var born = function (d, any) { d.x = Math.random() * W; d.y = any ? Math.random() * H : H + 8; d.r = 0.6 + Math.random() * 1.7; d.v = 8 + Math.random() * 20; d.p = Math.random() * 6.28; d.h = Math.random() < 0.3 ? '255,122,60' : '241,202,75'; d.a = 0.16 + Math.random() * 0.45; return d; };
+    size(); addEventListener('resize', size);
+    for (var n = Math.min(56, Math.round(innerWidth / 32)); n--;) dots.push(born({}, true));
+    var draw = function (t) {
+      if (!on) return; requestAnimationFrame(draw);
+      if (t - last < 33) return; var dt = Math.min(0.1, (t - last) / 1000); last = t; g.clearRect(0, 0, W, H);
+      dots.forEach(function (d) {
+        d.y -= d.v * dt; d.p += dt * 1.3; var x = d.x + Math.sin(d.p) * 9, a = d.a * (0.65 + 0.35 * Math.sin(d.p * 2.1)) * Math.min(1, d.y / (H * 0.22));
+        if (d.y < -4) born(d);
+        g.fillStyle = 'rgba(' + d.h + ',' + Math.max(0, a * 0.22) + ')'; g.beginPath(); g.arc(x, d.y, d.r * 3.2, 0, 6.29); g.fill();
+        g.fillStyle = 'rgba(' + d.h + ',' + Math.max(0, a) + ')'; g.beginPath(); g.arc(x, d.y, d.r, 0, 6.29); g.fill();
+      });
+    };
+    requestAnimationFrame(draw);
+    doc.addEventListener('visibilitychange', function () { var was = on; on = !doc.hidden; if (on && !was) { last = performance.now(); requestAnimationFrame(draw); } });
+  }
 })();

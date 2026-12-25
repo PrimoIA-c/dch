@@ -815,6 +815,7 @@
       if (calm || from === to || !a || !b || a[1] !== b[1] || a[3] !== b[3]) { cell.textContent = to; return; }
       var x0 = parseFloat(a[2].replace(/,/g, '')), x1 = parseFloat(b[2].replace(/,/g, '')), dp = (b[2].split('.')[1] || '').length, commas = /,/.test(a[2] + b[2]), t0 = null;
       if (outputs) { outputs.setAttribute('aria-busy', 'true'); clearTimeout(busy); busy = setTimeout(function () { outputs.removeAttribute('aria-busy'); }, 400); }
+      cell.classList.add('flash'); clearTimeout(cell._fl); cell._fl = setTimeout(function () { cell.classList.remove('flash'); }, 420);
       function step(t) {
         if (t0 === null) t0 = t;
         var k = Math.min(1, (t - t0) / 320), x = x0 + (x1 - x0) * (1 - Math.pow(1 - k, 3));
