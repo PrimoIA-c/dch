@@ -535,6 +535,28 @@ body.bare { background: var(--bg); padding: .75rem; }
 body.bare main { padding: 0; }
 .embed-by { margin: .9rem .3rem 0; font-size: .8125rem; color: var(--t3); }
 .embed-by a { color: var(--t2); text-decoration: underline; }
+/* Accounts */
+.acc-btn { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--line2); background: none; color: var(--t2); cursor: pointer; }
+.acc-btn:hover { color: #fff; border-color: #fff; } .acc-btn.in { color: var(--gold); border-color: rgba(241, 202, 75, .5); }
+.acc { width: min(52rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 1px solid var(--line2); border-radius: 22px; background: var(--s1); color: var(--t2); overflow: auto; }
+.acc::backdrop { background: rgba(6, 8, 14, .78); }
+.acc-in { display: grid; grid-template-columns: 5fr 6fr; min-height: 27rem; }
+.acc-art { background: radial-gradient(circle at 80% 0, rgba(239, 68, 68, .32), transparent 60%), var(--field); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem 1.6rem; }
+.acc-art img { width: 11rem; height: auto; margin-bottom: 1.4rem; } .acc-art p { color: #fff; font: 600 1.0625rem/1.4 var(--display); max-width: 16rem; } .acc-art .fine { font: 400 .8125rem var(--body); margin-top: 1.2rem; color: var(--t3); } .acc-art a { margin-left: .6rem; text-decoration: underline; }
+.acc-side { position: relative; padding: 3rem 2.2rem 2rem; display: flex; flex-direction: column; justify-content: center; }
+.acc-side h2 { font-size: 1.625rem; margin: 0 0 .6rem; } .acc-side [data-pane] > p { font-size: .9375rem; } .acc-side .field { display: block; margin-top: 1.3rem; }
+.acc-side [hidden] { display: none; }
+.acc-side input { width: 100%; height: 3rem; background: var(--field); border: 1px solid var(--line2); border-radius: 12px; color: #fff; font: 500 1rem var(--body); padding: 0 1rem; } .acc-side input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(241, 202, 75, .14); outline: 0; }
+.acc-side input[name="code"] { font: 600 1.5rem var(--mono); letter-spacing: .3em; text-align: center; }
+.acc-side form .btn.brass { width: 100%; justify-content: center; margin-top: .4rem; } .acc-side .fine { margin-top: 1rem; }
+.acc-msg { color: var(--red); font-size: .875rem; min-height: 1.4em; margin: .5rem 0; } .acc-hp { position: absolute; left: -999rem; }
+.acc-x { position: absolute; top: 1rem; right: 1rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--line2); background: none; color: var(--t2); font-size: 1.25rem; line-height: 1; cursor: pointer; } .acc-x:hover { color: #fff; }
+.acc-link { background: none; border: 0; padding: .4rem 0; color: var(--tx); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.acc-list { list-style: none; margin: 1rem 0 0; padding: 0; } .acc-list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.acc-list b { display: block; color: #fff; font-weight: 600; overflow-wrap: anywhere; } .acc-list span { font-size: .875rem; color: var(--t3); } .acc-act { display: flex; gap: .5rem; flex: none; }
+.acc-red { color: var(--red); } [data-account-page] .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+@media (max-width: 26rem) { .acc-on .brand { font-size: .875rem; gap: .35rem; padding: 0 .7rem 0 .55rem; } .acc-on .brand svg { width: 1.35rem; height: auto; } }
+@media (max-width: 47.5rem) { .acc-in { grid-template-columns: minmax(0, 1fr); min-height: 0; } .acc-art { padding: 1.4rem; } .acc-art img { width: 5rem; margin-bottom: .6rem; } .acc-art .fine { margin-top: .6rem; } .acc-side { padding: 1.8rem 1.4rem 1.6rem; } .acc-x { top: .6rem; right: .6rem; } .acc-btn { width: 2.75rem; height: 2.75rem; border-color: transparent; } .acc-list li { flex-direction: column; align-items: flex-start; } }
 /* The bonus hunt on a stream */
 .stream h3 { font-size: 1rem; margin: 1.4rem 0 .6rem; }
 .stream ol { margin: 0 0 1rem; padding-left: 1.2rem; font-size: .875rem; color: var(--t2); }

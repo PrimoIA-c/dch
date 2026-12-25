@@ -966,6 +966,7 @@
       if (legs && legApi) { while (legApi.count() < Math.min(legs.length, legApi.max)) legApi.add(); while (legApi.count() > Math.max(legs.length, legApi.min)) legApi.drop(); legApi.sync(); [].forEach.call(box.querySelectorAll('[data-leg]'), function (el, i) { if (legs[i] != null) el.value = legs[i].slice(0, 16); }); }
       if (res) [].forEach.call(box.querySelectorAll('[data-res]'), function (el, i) { if (res[i] && [].some.call(el.options, function (o) { return o.value === res[i]; })) el.value = res[i]; });
     }
+    box.dcState = state;   // read by account.js when a calculation is saved
     if (location.hash.indexOf('#c=') === 0 && box === document.querySelector('[data-calc]')) { try { restore(location.hash.slice(3)); } catch (e) {} }
     var share = box.querySelector('[data-share]'), copyRes = box.querySelector('[data-copy-result]');
     function say(btn, text) { var was = btn.getAttribute('data-label') || btn.textContent; btn.setAttribute('data-label', was); btn.textContent = text; setTimeout(function () { btn.textContent = was; }, 1600); }
