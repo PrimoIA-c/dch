@@ -28,7 +28,7 @@
     });
   }
   function signIn(then) { after = then || null; pane('email'); }
-  form('email', function (f) { email = f.elements.email.value.trim(); return api('POST', '/login', { email: email, website: f.elements.website.value }).then(function () { box.querySelector('[data-sent]').textContent = email; f.parentNode.querySelector('[name="code"]').value = ''; pane('code'); }); });
+  form('email', function (f) { email = f.elements.email.value.trim(); return api('POST', '/login', { email: email, website: f.elements.website.value, lang: doc.documentElement.lang }).then(function () { box.querySelector('[data-sent]').textContent = email; f.parentNode.querySelector('[name="code"]').value = ''; pane('code'); }); });
   form('code', function (f) { return api('POST', '/verify', { email: email, code: f.elements.code.value }).then(function () { flag(true); mark(); if (after) { var go = after; after = null; go(); } else location.href = '/account/'; }); });
   form('save', function (f) { return api('POST', '/items', { tool: pending.tool, name: f.elements.name.value, state: pending.state }).then(function () { pane('saved'); }); });
   box.querySelector('[data-back]').addEventListener('click', function () { pane('email'); });

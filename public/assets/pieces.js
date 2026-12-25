@@ -1,5 +1,5 @@
 /* Degen Clubhouse: the gold pieces, drawn live. One WebGL surface renders every piece on screen at the display's own rate;
-   the shader lights them with the same softboxes as the Blender scene (brand/3d), so the still picture and the live piece match.
+   the shader lights them with the same softboxes as the Blender scene (brand/3d/render_pieces.py), so the still picture and the live piece match.
    Without a graphics card, on small screens, when the visitor asks for less motion or when the machine cannot keep up, the still picture stays. No dependency. */
 (function () {
   'use strict';
@@ -11,7 +11,7 @@
   if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) return;
 
   var VS = 'attribute vec3 p;attribute vec3 n;attribute float a;uniform mat3 R;uniform vec4 view;uniform float mid;varying vec3 P;varying vec3 N;varying vec2 A;varying vec3 O;' +
-    'void main(){vec3 o=p/4000.;o.z+=mid;P=R*o;N=R*n;O=o;float f=floor(a/128.+.001);A=vec2((a-f*128.)/127.,f);' +
+    'void main(){vec3 o=p/4000.;o.z+=mid;P=R*o;N=R*n;O=o;float f=floor(a/64.+.001);A=vec2((a-f*64.)/63.,f);' +
     'float d=17.-P.z;vec2 q=(P.xy*17./d-view.xy)*view.z;gl_Position=vec4(q*d,(d-17.)/6.*d,d);}';
   // Light panels: centre, half extents along two axes, radiance. The last one is the graded card the front face mirrors.
   var FS = '#extension GL_OES_standard_derivatives:enable\nprecision highp float;uniform vec3 card;varying vec3 P;varying vec3 N;varying vec2 A;varying vec3 O;' +
@@ -22,13 +22,14 @@
     'c+=panel(p,r,vec3(.5,9.,5.),vec2(5.,1.1),vec3(15.9,15.1,13.7),ro);' +
     'c+=panel(p,r,vec3(8.,-1.,3.5),vec2(1.,4.5),vec3(15.9,13.7,11.1),ro);' +
     'c+=panel(p,r,vec3(-2.,-7.,6.),vec2(4.,1.5),vec3(2.6,2.8,3.4),ro);' +
-    'vec3 q=normalize(reflect(vec3(0.,0.,-1.),card));vec3 cc=q*9.5+vec3(1.2,.6,0.);float k=dot(r,q);if(k>.03){float t=dot(cc-p,q)/k;if(t>0.){vec3 d=p+r*t-cc;vec3 x=normalize(cross(vec3(0.,1.,0.),-q));vec3 y=cross(-q,x);vec2 u=vec2(dot(d,x),dot(d,y));float s=.3+t*ro;float g=.5+.5*sin((u.x*.62+u.y*.78)*.62-.9);c+=vec3(1.,.97,.92)*(.16+1.35*g*g*(3.-2.*g))*smoothstep(3.2,-1.,abs(u.x)-6.)*smoothstep(3.2,-1.,abs(u.y)-6.);}}' +
+    'vec3 q=normalize(reflect(vec3(0.,0.,-1.),card));vec3 cc=q*9.5+vec3(1.2,.6,0.);float k=dot(r,q);if(k>.03){float t=dot(cc-p,q)/k;if(t>0.){vec3 d=p+r*t-cc;vec3 x=normalize(cross(vec3(0.,1.,0.),-q));vec3 y=cross(-q,x);vec2 u=vec2(dot(d,x),dot(d,y));float s=.3+t*ro;float g=.5+.5*sin((u.x*.62+u.y*.78)*.62-.9);c+=vec3(1.,.97,.92)*(.2+.72*g*g*(3.-2.*g))*smoothstep(3.2,-1.,abs(u.x)-6.)*smoothstep(3.2,-1.,abs(u.y)-6.);}}' +
     'return c;}' +
     'vec3 agx(vec3 v){v=mat3(.842479,.0423282,.0423757,.0784336,.878469,.0784336,.0792237,.0791661,.879143)*v;v=clamp((log2(max(v,1e-10))+12.47393)/16.5,0.,1.);vec3 a=v*v,b=a*a;v=15.5*b*a-40.14*b*v+31.96*b-6.868*a*v+.4298*a+.1191*v-.00232;' +
     'float l=dot(v,vec3(.2126,.7152,.0722));v=pow(max(v,0.),vec3(1.35));l=dot(v,vec3(.2126,.7152,.0722));v=l+(v-l)*1.24;v=mat3(1.19688,-.0528968,-.0529716,-.0980209,1.1519,-.0980434,-.0990297,-.0989611,1.15107)*v;return clamp(v,0.,1.);}' +
     'void main(){vec3 n=normalize(N);vec3 w=normalize(P-vec3(0.,0.,17.));if(dot(n,w)>0.)n=-n;float br=(hash(floor(O.xy*vec2(220.,14.)))-.5)*.006;vec3 c;float ao=A.x;' +
-    'if(A.y<.5){n=normalize(n+vec3(br,br*.4,0.));vec3 r=reflect(w,n);float f=pow(1.-max(0.,dot(-w,n)),5.);c=env(P,r,.16)*mix(vec3(1.,.6,.16),vec3(1.),f)*(.25+.75*ao);}' +
-    'else{vec3 r=reflect(w,n);float f=pow(1.-max(0.,dot(-w,n)),5.);vec3 d=env(P,n,.9);float o=.62+.38*ao;c=env(P,r,.45)*(.018+.1*f)*o+d*vec3(.009,.0095,.016)*o+vec3(.03,.03,.048)*o;}' +
+    'float f=pow(1.-max(0.,dot(-w,n)),5.);if(A.y<.5){n=normalize(n+vec3(br,br*.4,0.));vec3 r=reflect(w,n);c=env(P,r,.13)*mix(vec3(1.,.53,.09),vec3(1.),f)*(.18+.82*ao*ao);}' +
+    // lacquer, ruby and ivory: a coloured body under a clear coat
+    'else{vec3 r=reflect(w,n);float o=.35+.65*ao;vec3 b=A.y<1.5?vec3(.0035,.0035,.006):A.y<2.5?vec3(.21,.003,.012):vec3(.62,.54,.42);c=env(P,n,.95)*b*.62*o+env(P,r,.07)*(.012+.4*f)*o+vec3(.004,.004,.007);}' +
     'gl_FragColor=vec4(agx(c),1.);}';
   function shader(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
   gl.getExtension('OES_standard_derivatives');
@@ -37,11 +38,11 @@
   gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { if (window.console) console.warn('pieces', gl.getProgramInfoLog(prog)); return; }
   gl.useProgram(prog); gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
   var U = {}; ['R', 'view', 'mid', 'card'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
-  // framing of each still picture: width in world units, centre, half depth of the mesh, how long the piece takes to sway
-  var FRAME = { markets: [4.27, .096, .103, .5], sportsbook: [4.49, .207, .133, .45], casino: [4.48, .096, .103, .45], trading: [4.24, .118, .155, .5], workshop: [4.58, .096, .103, .5], bankroll: [4.27, .259, .222, .67], cardroom: [4.39, .2, .14, .45], emblem: [4.2, .371, .117, .475] };
+  // every still picture shows 4.5 world units, centred on the piece (brand/3d/render_pieces.py)
+  var FRAME = 4.5, VQ = spots[0].getAttribute('data-v') || '';
   var OVER = 1.36, meshes = {};
   function load(id) {
-    return meshes[id] || (meshes[id] = fetch(spots[0].getAttribute('data-root') + id + '.bin').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) {
+    return meshes[id] || (meshes[id] = fetch(spots[0].getAttribute('data-root') + id + '.bin' + VQ).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) {
       var h = new DataView(b), nv = h.getUint32(4, true), ni = h.getUint32(8, true), o = 12, pos = new Int16Array(b, o, nv * 3); o += nv * 6 + (nv % 2 ? 2 : 0);
       var nrm = new Uint8Array(b, o, nv * 4); o += nv * 4;
       var vp = gl.createBuffer(), vn = gl.createBuffer(), ix = gl.createBuffer();
@@ -60,27 +61,28 @@
     return it;
   });
   var mx = 0, my = 0, ex = 0, ey = 0, running = false, dead = false, pace = 16, drawn = 0, prev = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+  var over = dpr < 1.5 ? 2 : 1.4;   // drawn larger than shown, then reduced: clean edges on ordinary screens too
   addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
-  function sizeOf(it) { var w = it.el.clientWidth; if (!w) return 0; var s = Math.min(900, Math.round(w * OVER * dpr)); if (it.cv.width !== s) it.cv.width = it.cv.height = s; return s; }
+  function sizeOf(it) { var w = it.el.clientWidth; if (!w) return 0; var s = Math.min(900, Math.round(w * OVER * dpr)); if (it.cv.width !== s) { it.cv.width = it.cv.height = s; it.ctx.imageSmoothingQuality = 'high'; } return s; }
   function draw(now) {
     if (!running) return; requestAnimationFrame(draw);
-    pace += (Math.min(200, now - prev) - pace) * 0.05; if (++drawn > 60 && pace > 40) { stop(); return; }   // under 25 frames a second: back to the still pictures
+    pace += (Math.min(200, now - prev) - pace) * 0.05; if (++drawn > 60 && pace > 40) { if (over > 1) { over = 1; drawn = 0; pace = 16; } else { stop(); return; } }   // under 25 frames a second: plain edges first, then the still pictures
     var dt = Math.min(0.05, (now - prev) / 1000); prev = now; var k = 1 - Math.exp(-dt * 5); ex += (mx - ex) * k; ey += (my - ey) * k;
     items.forEach(function (it) {
-      if (!it.on || !it.mesh) return; var s = sizeOf(it); if (!s) return;
-      if (glc.height < s) { glc.width = glc.height = s; }
+      if (!it.on || !it.mesh) return; var s = sizeOf(it); if (!s) return; var b = Math.min(1400, Math.round(s * over));
+      if (glc.height < b) { glc.width = glc.height = b; }
       // the spin is a damped spring to the next full turn
       if (it.sv || it.spin) { var goal = it.spin > 0.02 || it.sv > 0 ? 6.2832 : 0; it.sv += ((goal - it.spin) * 9 - it.sv * 4.6) * dt; it.spin += it.sv * dt; if (goal && Math.abs(goal - it.spin) < 0.004 && Math.abs(it.sv) < 0.02) { it.spin = 0; it.sv = 0; } }
-      var t = now / 1000 + it.phase, f = FRAME[it.id];
+      var t = now / 1000 + it.phase;
       var R = turn(-0.244 + Math.sin(t * 0.53) * 0.07 + ey * 0.55, 0.419 + Math.sin(t * 0.7) * 0.34 + ex * 0.8 + it.spin, -0.052 + Math.sin(t * 0.41) * 0.03);
-      gl.viewport(0, 0, s, s); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.uniformMatrix3fv(U.R, false, R); gl.uniform4f(U.view, f[1], f[2], 2 / (f[0] * OVER), 0); gl.uniform1f(U.mid, f[3]);
+      gl.viewport(0, 0, b, b); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniformMatrix3fv(U.R, false, R); gl.uniform4f(U.view, 0, 0, 2 / (FRAME * OVER), 0); gl.uniform1f(U.mid, 0);
       // the graded card follows the face half way, so the light keeps sweeping over the gold and never leaves it black
       var N = it.spin ? turn(-0.244 + ey * 0.55, 0.419 + Math.sin(t * 0.7) * 0.34 + ex * 0.8, 0) : R, a = [0.3946 * 0.42 + N[6] * 0.58, 0.2419 * 0.42 + N[7] * 0.58, 0.8864 * 0.42 + N[8] * 0.58], l = Math.hypot(a[0], a[1], a[2]); gl.uniform3f(U.card, a[0] / l, a[1] / l, a[2] / l);
       gl.bindBuffer(gl.ARRAY_BUFFER, it.mesh.vp); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.SHORT, false, 6, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, it.mesh.vn); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.BYTE, true, 4, 0); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.UNSIGNED_BYTE, false, 4, 3);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, it.mesh.ix); gl.drawElements(gl.TRIANGLES, it.mesh.n, gl.UNSIGNED_SHORT, 0);
-      it.ctx.clearRect(0, 0, s, s); it.ctx.drawImage(glc, 0, glc.height - s, s, s, 0, 0, s, s);
+      it.ctx.clearRect(0, 0, s, s); it.ctx.drawImage(glc, 0, glc.height - b, b, b, 0, 0, s, s);
       if (!it.born) { it.born = now; it.el.classList.add('live'); }
     });
   }

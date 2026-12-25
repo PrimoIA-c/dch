@@ -4,21 +4,28 @@
   var doc = document, html = doc.documentElement, root = html.getAttribute('data-root') || '/', file = html.hasAttribute('data-preview');
   function href(path) { var parts = path.split('#'), p = parts[0]; return root + p.replace(/^\//, '') + (file && /\/$/.test(p) || file && p === '/' ? 'index.html' : '') + (parts[1] ? '#' + parts[1] : ''); }
 
-  // ---- header: a solid backing once the page scrolls, so text never shows between the pills ----
+  // ---- header: a solid backing once the page scrolls, so text never shows through ----
   var top = doc.querySelector('.top');
-  if (top) { var stick = function () { top.classList.toggle('stuck', window.scrollY > 8); }; addEventListener('scroll', stick, { passive: true }); stick(); }
+  if (top) { var stick = function () { top.classList.toggle('stuck', window.scrollY > 8); }; addEventListener('scroll', stick, { passive: true }); stick();
+    var burger = top.querySelector('[data-burger]'), more = top.querySelector('.nav-more');
+    var menu = function (on) { top.classList.toggle('open', on); burger.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+    burger.addEventListener('click', function () { menu(!top.classList.contains('open')); });
+    top.querySelector('.nav').addEventListener('click', function (e) { if (e.target.closest('a')) { menu(false); if (doc.activeElement) doc.activeElement.blur(); } });
+    // Escape closes the panel; it opens again once the pointer or the focus has left it
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { menu(false); more.classList.add('shut'); } });
+    ['mouseleave', 'focusout'].forEach(function (k) { more.addEventListener(k, function () { more.classList.remove('shut'); }); }); }
 
   // ---- search ----
   var dlg = doc.querySelector('[data-search-box]'), input = dlg && dlg.querySelector('input'), list = dlg && dlg.querySelector('[data-search-list]'), idx = null, picked = 0, shown = [];
   function load(done) {
     if (idx) return done();
     if (window.DC_SEARCH) { idx = window.DC_SEARCH; return done(); }
-    var s = doc.createElement('script'); s.src = root + 'assets/search.js'; s.onload = function () { idx = window.DC_SEARCH || []; done(); }; s.onerror = function () { idx = []; done(); }; doc.head.appendChild(s);
+    var s = doc.createElement('script'); s.src = html.lang === 'fr' ? '/assets/search-fr.js' : root + 'assets/search.js'; s.onload = function () { idx = window.DC_SEARCH || []; done(); }; s.onerror = function () { idx = []; done(); }; doc.head.appendChild(s);
   }
   function score(e, words) {
-    var t = e[0].toLowerCase(), all = (e[0] + ' ' + e[2] + ' ' + e[3]).toLowerCase(), s = 0;
+    var t = e[0].toLowerCase(), all = (e[0] + ' ' + e[2] + ' ' + e[3] + ' ' + (e[5] || '')).toLowerCase(), s = 0;
     for (var i = 0; i < words.length; i++) { var w = words[i]; if (all.indexOf(w) < 0) return -1; s += t.indexOf(w) === 0 ? 6 : t.indexOf(' ' + w) >= 0 ? 4 : t.indexOf(w) >= 0 ? 3 : 1; }
-    return s + (e[2] === 'Calculator' ? 1.5 : e[2] === 'Guide' ? 0.5 : 0);
+    return s + (/^\/tools\//.test(e[1]) ? 1.5 : /^\/guides\//.test(e[1]) ? 0.5 : 0);
   }
   function render() {
     var q = input.value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
