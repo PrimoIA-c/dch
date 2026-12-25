@@ -25,7 +25,7 @@
 <link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Degen Clubhouse guides" href="https://degenclubhouse.com/guides/feed.xml">
-<link rel="stylesheet" href="/assets/style.css?v=4af7e453">
+<link rel="stylesheet" href="/assets/style.css?v=30155176">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Poisson calculator","url":"https://degenclubhouse.com/tools/poisson-calculator/","description":"Free Poisson calculator for football. Enter the goals each team is expected to score to get the chance of every scoreline, 1X2, over 2.5 and both teams to score.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I get expected goals for a match?","acceptedAnswer":{"@type":"Answer","text":"From a model of your own or from published expected-goals figures, adjusted for attack, defence and home advantage. The calculator starts where that estimate ends. Its output is only as good as the two numbers you enter."}},{"@type":"Question","name":"How accurate is the Poisson model for football?","acceptedAnswer":{"@type":"Answer","text":"It is a standard first model. It treats the two scores as independent and is known to underestimate draws and low scores slightly. Refinements such as the Dixon-Coles adjustment correct for that, and this calculator does not apply them."}},{"@type":"Question","name":"Can I use it for other sports?","acceptedAnswer":{"@type":"Answer","text":"For low-scoring sports where goals come one at a time, such as ice hockey, the same arithmetic applies. It does not suit basketball or tennis."}},{"@type":"Question","name":"How do you calculate correct score odds with Poisson?","acceptedAnswer":{"@type":"Answer","text":"Work out the chance of each team’s goal count and multiply the two. With 2.1 and 0.8 expected goals, 1-0 is 25.7% × 44.9% = 11.6%, fair odds 8.65. A 0-0 draw is 12.2% × 44.9% = 5.5%, fair odds 18.17."}},{"@type":"Question","name":"How do you calculate over 2.5 goals with Poisson?","acceptedAnswer":{"@type":"Answer","text":"Add the two expected goals figures to get the match total, T. Total goals follow a Poisson distribution too, so under 2.5 is e^(−T) × (1 + T + T² ÷ 2) and over 2.5 is 1 minus that. With T = 2.9, under 2.5 is 44.6% and over 2.5 is 55.4%."}},{"@type":"Question","name":"How do you calculate both teams to score with Poisson?","acceptedAnswer":{"@type":"Answer","text":"Each team scores at least once with a chance of 1 − e^(−λ). Multiply the two chances. With 2.1 and 0.8 expected goals that is 87.8% × 55.1% = 48.3%, fair odds 2.07."}},{"@type":"Question","name":"What is the Dixon-Coles adjustment?","acceptedAnswer":{"@type":"Answer","text":"It is a change to the independent Poisson model published by Mark Dixon and Stuart Coles in 1997. It rescales the chances of four low scores, 0-0, 1-0, 0-1 and 1-1, with one extra parameter and leaves every other scoreline as it was. This calculator does not apply it, so treat the draw figure as a first estimate."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://degenclubhouse.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://degenclubhouse.com/tools/"},{"@type":"ListItem","position":3,"name":"Poisson calculator","item":"https://degenclubhouse.com/tools/poisson-calculator/"}]}</script>
@@ -86,10 +86,10 @@
 <div data-pane="saved" hidden><h2>Saved</h2><p>You will find it in your account, on any device.</p><p class="actions"><a class="btn brass" href="/account/">Open my account</a><button type="button" class="btn" data-close>Keep going</button></p></div>
 </div></div></dialog>
 
-<script src="/assets/site.js?v=4af7e453" defer></script>
-<script src="/assets/pieces.js?v=4af7e453" defer></script>
-<script src="/assets/calculators.js?v=4af7e453" defer></script>
-<script src="/assets/account.js?v=4af7e453" defer></script>
+<script src="/assets/site.js?v=30155176" defer></script>
+<script src="/assets/pieces.js?v=30155176" defer></script>
+<script src="/assets/calculators.js?v=30155176" defer></script>
+<script src="/assets/account.js?v=30155176" defer></script>
 
 
 

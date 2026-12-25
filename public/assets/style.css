@@ -792,7 +792,7 @@ body.bare.overlay { padding: 0; overflow: hidden; }
 .demo-gate { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1rem; text-align: center; }
 .demo-gate p { font-size: .875rem; color: var(--t2); } .demo-gate > b { font: 600 1.375rem/1.2 var(--display); } .demo-gate .actions { margin: 0; justify-content: center; }
 .demo-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; min-height: 2.75rem; margin-top: .75rem; }
-.demo-credit { font-size: .875rem; color: var(--t2); } .demo-credit a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.demo-credit { font-size: .75rem; color: var(--t3); } .demo-credit a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .2); text-underline-offset: 3px; } .demo-credit a:hover { color: var(--t2); }
 .demo-tools { display: flex; gap: .5rem; }
 .demo-facts { background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); padding: .6rem 1.25rem 1.2rem; } .demo-facts dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
 .demo-facts dt { color: var(--t2); } .demo-facts dd { margin: 0; color: #fff; font-weight: 500; text-align: right; } .demo-facts p { font-size: .8125rem; color: var(--t3); margin-top: .9rem; }
