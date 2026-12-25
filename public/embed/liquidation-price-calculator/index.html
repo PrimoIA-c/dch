@@ -23,7 +23,7 @@
 <link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Degen Clubhouse guides" href="https://degenclubhouse.com/guides/feed.xml">
-<link rel="stylesheet" href="/assets/style.css?v=7d412575">
+<link rel="stylesheet" href="/assets/style.css?v=e6faab62">
 
 
 </head>
@@ -31,15 +31,15 @@
 <main id="main"><div class="wrap">
 <div class="calc" data-calc="liquidation-price-calculator">
 <div class="ticket-head"><b>Liquidation price calculator</b><span>Trading desk</span></div>
-<div class="inputs"><label class="field"><span>Direction</span><select id="f-side" data-field="side" data-kind="select"><option value="long" selected>Long</option><option value="short">Short</option></select></label><label class="field"><span>Entry price</span><span class="control"><i class="pre">$</i><input type="number" step="any" inputmode="decimal" id="f-entry" data-field="entry" data-kind="num" value="60000" min="0"></span></label><label class="field"><span>Leverage</span><span class="control"><input type="number" step="any" inputmode="decimal" id="f-lev" data-field="lev" data-kind="num" value="10" min="1" max="200"><i class="suf">x</i></span></label><label class="field"><span>Margin posted</span><span class="control"><i class="pre">$</i><input type="number" step="any" inputmode="decimal" id="f-margin" data-field="margin" data-kind="num" value="1000" min="0"></span></label><label class="field"><span>Maintenance margin rate</span><span class="control"><input type="number" step="any" inputmode="decimal" id="f-mmr" data-field="mmr" data-kind="num" value="0.5" min="0" max="10"><i class="suf">%</i></span><small>Set by the exchange, and higher for large positions. Check the contract specification.</small></label></div>
-<div class="outputs" aria-live="polite"><p class="msg" data-msg hidden></p><div class="row" data-r="liq" data-tone="mark" data-tone0="mark"><span class="k">Estimated liquidation price</span><span class="v" id="r-liq">$54,300.00</span></div><div class="row" data-r="size" data-tone="" data-tone0=""><span class="k">Position size</span><span class="v" id="r-size">$10,000.00</span></div><div class="row" data-r="pnl1" data-tone="" data-tone0=""><span class="k">A 1% move in price changes your margin by</span><span class="v" id="r-pnl1">$100.00 (10%)</span></div><div class="row" data-r="dist" data-tone="red" data-tone0="red"><span class="k">Move that wipes the margin</span><span class="v" id="r-dist">9.50% down</span></div></div>
+<div class="inputs"><label class="field"><span>Direction</span><select id="f-side" data-field="side" data-kind="select"><option value="long" selected>Long</option><option value="short">Short</option></select></label><label class="field"><span>Entry price</span><span class="control"><i class="pre">$</i><input type="number" step="any" inputmode="decimal" id="f-entry" data-field="entry" data-kind="num" value="60000" min="0"></span></label><label class="field"><span>Leverage</span><span class="control"><input type="number" step="any" inputmode="decimal" id="f-lev" data-field="lev" data-kind="num" value="10" min="1" max="200"><i class="suf">x</i></span></label><details class="more more-set" data-more><summary><span>More settings</span><small><i>Margin posted</i><i>Maintenance margin rate</i></small></summary><div><label class="field"><span>Margin posted</span><span class="control"><i class="pre">$</i><input type="number" step="any" inputmode="decimal" id="f-margin" data-field="margin" data-kind="num" value="1000" min="0"></span></label><label class="field"><span>Maintenance margin rate</span><span class="control"><input type="number" step="any" inputmode="decimal" id="f-mmr" data-field="mmr" data-kind="num" value="0.5" min="0" max="10"><i class="suf">%</i></span><small>Set by the exchange, and higher for large positions. Check the contract specification.</small></label></div></details></div>
+<div class="outputs" aria-live="polite"><p class="msg" data-msg hidden></p><div class="row" data-r="liq" data-tone="mark" data-tone0="mark"><span class="k">Estimated liquidation price</span><span class="v" id="r-liq">$54,300.00</span></div><div class="row" data-r="dist" data-tone="red" data-tone0="red"><span class="k">Move that wipes the margin</span><span class="v" id="r-dist">9.50% down</span></div><details class="more more-out" data-more><summary><span>See the details</span></summary><div><div class="row" data-r="size" data-tone="" data-tone0=""><span class="k">Position size</span><span class="v" id="r-size">$10,000.00</span></div><div class="row" data-r="pnl1" data-tone="" data-tone0=""><span class="k">A 1% move in price changes your margin by</span><span class="v" id="r-pnl1">$100.00 (10%)</span></div></div></details></div>
 </div><p class="embed-by"><a href="https://degenclubhouse.com/tools/liquidation-price-calculator/" target="_top" rel="noopener">Liquidation price calculator</a> by <a href="https://degenclubhouse.com/" target="_top" rel="noopener">Degen Clubhouse</a>. For adults. Arithmetic, not advice.</p>
 </div></main>
 
 
-<script src="/assets/site.js?v=7d412575" defer></script>
+<script src="/assets/site.js?v=e6faab62" defer></script>
 
-<script src="/assets/calculators.js?v=7d412575" defer></script>
+<script src="/assets/calculators.js?v=e6faab62" defer></script>
 
 
 

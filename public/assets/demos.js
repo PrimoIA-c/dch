@@ -59,23 +59,38 @@
     }
   }
 
+  // ---- the games added since the last visit: this browser remembers the list it saw. A visit ends after 4 hours away ----
+  function newcomers(all) {
+    var now = Date.now(), was = null;
+    try { was = JSON.parse(localStorage.getItem('dc-seen') || 'null'); } catch (e) { /* storage off */ }
+    var ok = was && Array.isArray(was.seen) && Array.isArray(was.before), before = !ok ? all : now - was.at > 144e5 ? was.seen : was.before;
+    try { localStorage.setItem('dc-seen', JSON.stringify({ at: now, seen: all, before: before })); } catch (e) { return []; }
+    return all.filter(function (x) { return before.indexOf(x) < 0; });
+  }
+
   var filter = doc.querySelector('[data-demo-filter]');
   if (filter) {
     var tiles = [].slice.call(doc.querySelectorAll('.demo-tile')), chips = [].slice.call(doc.querySelectorAll('[data-demo-studio]')), none = doc.querySelector('[data-demo-none]'), studio = '', thrills = [].slice.call(doc.querySelectorAll('[data-demo-thrill]')), thrill = '', mineBtn = doc.querySelector('[data-demo-mine]'), mine = false, empty = doc.querySelector('[data-demo-empty]'), more = doc.querySelector('[data-demo-more]'), FIRST = 36, open = tiles.length <= FIRST;
-    var count = doc.querySelector('[data-demo-count]'), active = doc.querySelector('[data-demo-on]'), clear = doc.querySelector('[data-demo-clear]'), panel = doc.querySelector('#demo-filters'), panelBtn = doc.querySelector('[data-demo-panel]');
+    var count = doc.querySelector('[data-demo-count]'), active = doc.querySelector('[data-demo-on]'), fresh = newcomers(tiles.map(function (t) { return t.getAttribute('data-slug'); })), freshBox = doc.querySelector('[data-demo-fresh]'), freshBtn = doc.querySelector('[data-fresh-see]'), onlyFresh = false, clear = doc.querySelector('[data-demo-clear]'), panel = doc.querySelector('#demo-filters'), panelBtn = doc.querySelector('[data-demo-panel]');
     panelBtn.addEventListener('click', function () { panel.hidden = !panel.hidden; panelBtn.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true'); });
     var press = function (list, name, v) { list.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute(name) === v ? 'true' : 'false'); }); };
-    clear.addEventListener('click', function () { studio = thrill = filter.value = ''; press(chips, 'data-demo-studio', ''); press(thrills, 'data-demo-thrill', '-'); setMine(false); filter.focus(); });
+    clear.addEventListener('click', function () { studio = thrill = filter.value = ''; setFresh(false); press(chips, 'data-demo-studio', ''); press(thrills, 'data-demo-thrill', '-'); setMine(false); filter.focus(); });
     var apply = function () {
-      var words = window.dcSearch.words(filter.value).filter(function (w) { return !/^(?:machine|sou|demo|gratuit|gratuite|free|game|jeu|jeux)$/.test(w); }), n = 0, mySlots = kept(), cut = !open && !studio && !thrill && !mine && !words.length, hits = [];
+      var words = window.dcSearch.words(filter.value).filter(function (w) { return !/^(?:machine|sou|demo|gratuit|gratuite|free|game|jeu|jeux)$/.test(w); }), n = 0, mySlots = kept(), cut = !open && !studio && !thrill && !mine && !onlyFresh && !words.length, hits = [];
       tiles.forEach(function (t) {
-        var ok = (!mine || mySlots.indexOf(t.getAttribute('data-slug')) >= 0) && (!studio || t.getAttribute('data-studio') === studio) && (!thrill || t.getAttribute('data-thrill') === thrill) && words.every(function (w) { return t.getAttribute('data-text').indexOf(w) >= 0; });
+        var ok = (!onlyFresh || fresh.indexOf(t.getAttribute('data-slug')) >= 0) && (!mine || mySlots.indexOf(t.getAttribute('data-slug')) >= 0) && (!studio || t.getAttribute('data-studio') === studio) && (!thrill || t.getAttribute('data-thrill') === thrill) && words.every(function (w) { return t.getAttribute('data-text').indexOf(w) >= 0; });
         if (ok) { n++; hits.push(t); } t.hidden = !ok || (cut && n > FIRST);
       });
       empty.hidden = !(mine && !mySlots.length); none.hidden = n > 0 || !empty.hidden; more.hidden = !cut;
-      var on = (studio ? 1 : 0) + (thrill ? 1 : 0); count.textContent = n; active.textContent = on; active.hidden = !on; clear.hidden = !(on || mine || filter.value.trim()); return hits;
+      var on = (studio ? 1 : 0) + (thrill ? 1 : 0); count.textContent = n; active.textContent = on; active.hidden = !on; clear.hidden = !(on || mine || onlyFresh || filter.value.trim()); return hits;
     };
     more.querySelector('button').addEventListener('click', function () { open = true; apply(); tiles[FIRST].focus(); });
+    var setFresh = function (v) { onlyFresh = v; freshBtn.setAttribute('aria-pressed', v ? 'true' : 'false'); };
+    if (fresh.length) {
+      freshBox.hidden = false; doc.querySelector('[data-fresh-n]').textContent = fresh.length;
+      doc.querySelector(fresh.length > 1 ? '[data-fresh-one]' : '[data-fresh-many]').hidden = true;
+      freshBtn.addEventListener('click', function () { setFresh(!onlyFresh); apply(); });
+    }
     var setMine = function (v) { mine = v; if (!v && location.hash === '#mine') history.replaceState(null, '', location.pathname + location.search); mineBtn.setAttribute('aria-pressed', v ? 'true' : 'false'); apply(); };
     mineBtn.addEventListener('click', function () { setMine(!mine); });
     // a random slot among the ones shown by the filters
