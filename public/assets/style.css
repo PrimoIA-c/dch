@@ -264,10 +264,12 @@ textarea { padding: .8rem .9rem; font-size: .8125rem; line-height: 1.6; resize: 
 .reel { height: 0; padding-bottom: 300%; position: relative; overflow: hidden; border-radius: 12px; background: var(--field); box-shadow: inset 0 0 0 1px var(--line); }
 .reel .strip { position: absolute; inset: 0 0 auto 0; will-change: transform; }
 .cell { aspect-ratio: 1; display: grid; place-items: center; }
-.cell svg { width: 76%; height: 76%; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .45)); }
-.cell.win { background: radial-gradient(circle, rgba(241, 202, 75, .3), rgba(241, 202, 75, .05) 70%); box-shadow: inset 0 0 0 2px var(--gold); border-radius: 12px; animation: pop .5s ease 2; }
+.cell img { width: 90%; height: 90%; display: block; }
+.cell.win { position: relative; overflow: hidden; border-radius: 12px; background: radial-gradient(circle, rgba(241, 202, 75, .34), rgba(241, 202, 75, .05) 70%); box-shadow: inset 0 0 0 2px var(--gold); }
+/* a win: the symbol swells once, then a band of light crosses the cell */
+.cell.win::after { content: ""; position: absolute; inset: -20% auto -20% 0; width: 45%; transform: translateX(-160%) skewX(-18deg); background: linear-gradient(90deg, transparent, rgba(255, 244, 200, .55), transparent); mix-blend-mode: screen; pointer-events: none; }
 @keyframes pop { 50% { transform: scale(1.08); } }
-.reels.has-win .cell:not(.win) svg { opacity: .25; transition: opacity .2s ease; }
+.reels.has-win .cell:not(.win) img { opacity: .25; transition: opacity .2s ease; }
 .cab-deck { display: grid; grid-template-columns: 1fr 1fr auto; gap: .6rem; align-items: stretch; padding: 0 1rem 1rem; }
 .cab-deck div { background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: .5rem .85rem; }
 .cab-deck span { display: block; font-size: .75rem; color: var(--t3); }
@@ -300,8 +302,8 @@ textarea { padding: .8rem .9rem; font-size: .8125rem; line-height: 1.6; resize: 
 .table .sym + th { white-space: nowrap; }
 .table .n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .table td.n { color: #fff; }
-.table .sym { width: 3.4rem; padding-right: 0; }
-.table .sym svg { width: 2.2rem; height: 2.2rem; max-width: none; display: block; }
+.table .sym { width: 3.9rem; padding-right: 0; }
+.table .sym img { width: 2.9rem; height: 2.9rem; max-width: none; display: block; }
 .table tr.hot td, .table tr.hot th { color: var(--gold); background: rgba(241, 202, 75, .06); }
 .table .redcell { color: #FF8466; }
 .table a { color: #fff; text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
@@ -440,7 +442,9 @@ textarea { padding: .8rem .9rem; font-size: .8125rem; line-height: 1.6; resize: 
   .ticker-track { animation: ticker 80s linear infinite; }
   .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
   .emblem { animation: bob 6s ease-in-out infinite; }
-  .cell.win svg { animation: pop .5s ease 2; }
+  .cell.win img { animation: win .9s cubic-bezier(.3, 1.5, .5, 1) both; } .cell.win::after { animation: glint .8s ease-out .35s both; }
+  @keyframes win { 35% { transform: scale(1.16) rotate(-2deg); } }
+  @keyframes glint { to { transform: translateX(330%) skewX(-18deg); } }
   @supports (animation-timeline: view()) {
     .band:not(.first) .head-row, .band:not(.first) .wrap > h2, .mini-t, .brow, .card, .kit, .plain li, .steps li, .points > div, .who > div, .inside-look figure, .glance div, .bundle, .band:not(.first) .calc, .band:not(.first) .cab, .rtp, .files, .qa h3, .aside .rel, .aside .promo, .table-scroll, .prose > h2 {
       animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 42%;
@@ -572,7 +576,7 @@ body.bare main { padding: 0; }
   .bundle { padding: 1.3rem; }
   .table th, .table td { padding: .6rem .8rem; }
   .table .sym + th { white-space: normal; }
-  .table .sym { width: 2.6rem; } .table .sym svg { width: 1.8rem; height: 1.8rem; }
+  .table .sym { width: 2.9rem; } .table .sym img { width: 2.3rem; height: 2.3rem; }
 }
 
 /* ---------- the stage: the 3D piece of a room, turning on a lit floor ---------- */
