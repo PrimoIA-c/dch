@@ -1,5 +1,5 @@
 // Accounts: sign-in window, "Save to my account" under the calculators, and the account page.
-// Loaded only when accounts.enabled is true in site.config.mjs. A visitor without an account triggers no request at all.
+// Loaded only when accounts.enabled is true in site.config.mjs. Without an account, the only request is the vote total of a demo slot (src/demos.js).
 (function () {
   'use strict';
   var doc = document, box = doc.querySelector('[data-account-box]'); if (!box) return;
@@ -27,9 +27,15 @@
       send(f).catch(function (x) { if (x.status === 401) { after = function () { pane('save'); }; pane('email'); return; } msg.textContent = x.message || 'Something went wrong. Try again.'; }).then(function () { b.disabled = false; });
     });
   }
+  // The slots kept in this browser join the account at sign-in, and leave the browser at sign-out.
+  var KEPT = 'dc-slots';
+  function kept() { try { var l = JSON.parse(localStorage.getItem(KEPT) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+  function join() { return api('POST', '/favs', { add: kept() }).then(function (d) { localStorage.setItem(KEPT, JSON.stringify(d.kept)); }).catch(function () { /* the list stays in this browser */ }); }
+  function leave() { flag(false); try { localStorage.removeItem(KEPT); } catch (e) { /* storage off */ } }
+  window.dcAccount = { api: api, signedIn: function () { return flag(); }, signIn: signIn, close: function () { box.close(); } };
   function signIn(then) { after = then || null; pane('email'); }
   form('email', function (f) { email = f.elements.email.value.trim(); return api('POST', '/login', { email: email, website: f.elements.website.value, lang: doc.documentElement.lang }).then(function () { box.querySelector('[data-sent]').textContent = email; f.parentNode.querySelector('[name="code"]').value = ''; pane('code'); }); });
-  form('code', function (f) { return api('POST', '/verify', { email: email, code: f.elements.code.value }).then(function () { flag(true); mark(); if (after) { var go = after; after = null; go(); } else location.href = '/account/'; }); });
+  form('code', function (f) { return api('POST', '/verify', { email: email, code: f.elements.code.value }).then(function () { flag(true); mark(); return join(); }).then(function () { if (after) { var go = after; after = null; go(); } else location.href = '/account/'; }); });
   form('save', function (f) { return api('POST', '/items', { tool: pending.tool, name: f.elements.name.value, state: pending.state }).then(function () { pane('saved'); }); });
   box.querySelector('[data-back]').addEventListener('click', function () { pane('email'); });
   [].forEach.call(box.querySelectorAll('[data-close]'), function (b) { b.addEventListener('click', function () { box.close(); }); });
@@ -85,11 +91,11 @@
   }
   function show() {
     out.hidden = flag(); inn.hidden = true; if (!flag()) return;
-    api('GET', '/me').then(function (d) { inn.hidden = false; draw(d); }, function (e) { mark(); out.hidden = false; if (e.status !== 401) say(e); });
+    api('GET', '/me').then(function (d) { inn.hidden = false; draw(d); return api('GET', '/favs').then(function (s) { page.querySelector('[data-kept-n]').textContent = s.kept.length; page.querySelector('[data-votes-n]').textContent = s.votes; }, say); }, function (e) { mark(); out.hidden = false; if (e.status !== 401) say(e); });
   }
   page.querySelector('[data-signin]').addEventListener('click', function () { signIn(); });
-  page.querySelector('[data-logout]').addEventListener('click', function () { api('POST', '/logout').then(function () { flag(false); location.href = '/'; }, say); });
+  page.querySelector('[data-logout]').addEventListener('click', function () { api('POST', '/logout').then(function () { leave(); location.href = '/'; }, say); });
   page.querySelector('[data-export]').addEventListener('click', function () { api('GET', '/export').then(function (d) { var a = mk('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' })); a.download = 'degenclubhouse-account.json'; doc.body.appendChild(a); a.click(); a.remove(); }, fail); });
-  page.querySelector('[data-erase]').addEventListener('click', function () { if (confirm('Delete your account and everything saved in it? This cannot be undone.')) api('DELETE', '/me').then(function () { flag(false); location.href = '/'; }, fail); });
+  page.querySelector('[data-erase]').addEventListener('click', function () { if (confirm('Delete your account and everything saved in it? This cannot be undone.')) api('DELETE', '/me').then(function () { leave(); location.href = '/'; }, fail); });
   show();
 })();

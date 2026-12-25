@@ -24,19 +24,62 @@
     full.addEventListener('click', function () { box.requestFullscreen(); });
   }
 
+  // ---- my slots: kept in this browser, and in the account when there is one ----
+  var KEPT = 'dc-slots', acc = window.dcAccount;
+  function kept() { try { var l = JSON.parse(localStorage.getItem(KEPT) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+  function keep(list) { try { localStorage.setItem(KEPT, JSON.stringify(list)); } catch (e) { /* storage off */ } }
+
+  var act = doc.querySelector('[data-act]');
+  if (act) {
+    var slug = act.getAttribute('data-act'), heart = act.querySelector('[data-keep]'), vote = act.querySelector('[data-vote]');
+    var show = function (name) { [].forEach.call(act.querySelectorAll('[data-say]'), function (p) { p.hidden = p.getAttribute('data-say') !== name; }); };
+    var paint = function () { var on = kept().indexOf(slug) >= 0; heart.setAttribute('aria-pressed', on ? 'true' : 'false'); heart.querySelector('.off').hidden = on; heart.querySelector('.on').hidden = !on; };
+    act.hidden = false; paint();
+    heart.addEventListener('click', function () {
+      var list = kept(), on = list.indexOf(slug) >= 0;
+      keep(on ? list.filter(function (x) { return x !== slug; }) : [slug].concat(list)); paint();
+      if (acc && acc.signedIn()) acc.api('POST', '/favs', on ? { remove: [slug] } : { add: [slug] }).then(function (d) { keep(d.kept); paint(); }, function () { show('error'); });
+      else if (acc) act.querySelector('[data-local]').hidden = on;
+    });
+    if (vote && acc) {
+      var draw = function (d, mine) {
+        [].forEach.call(vote.querySelectorAll('[data-again]'), function (b) { b.setAttribute('aria-pressed', d.mine !== null && String(d.mine) === b.getAttribute('data-again') ? 'true' : 'false'); });
+        if (d.votes) { act.querySelector('[data-pct]').textContent = d.again + '%'; act.querySelector('[data-n]').textContent = d.votes; show('result'); } else show(d.mine === null ? 'first' : 'thanks');
+        if (mine && acc.signedIn()) { var list = kept(), here = list.indexOf(slug) >= 0; if (d.kept !== here) { keep(d.kept ? [slug].concat(list) : list.filter(function (x) { return x !== slug; })); paint(); } }
+      };
+      var send = function (again) { return acc.api('POST', '/votes', { slug: slug, again: again }).then(function (d) { draw(d); }); };
+      acc.api('GET', '/votes/' + slug).then(function (d) { vote.hidden = false; draw(d, true); }, function () { /* no server: no vote */ });
+      [].forEach.call(vote.querySelectorAll('[data-again]'), function (b) {
+        b.addEventListener('click', function () {
+          var on = b.getAttribute('aria-pressed') === 'true', again = on ? null : b.getAttribute('data-again') === 'true';
+          var ask = function () { acc.signIn(function () { send(again).then(acc.close, function () { acc.close(); show('error'); }); }); };
+          if (!acc.signedIn()) ask(); else send(again).catch(function (e) { if (e.status === 401) ask(); else show('error'); });
+        });
+      });
+    }
+  }
+
   var filter = doc.querySelector('[data-demo-filter]');
   if (filter) {
-    var tiles = [].slice.call(doc.querySelectorAll('.demo-tile')), chips = [].slice.call(doc.querySelectorAll('[data-demo-studio]')), none = doc.querySelector('[data-demo-none]'), studio = '', thrills = [].slice.call(doc.querySelectorAll('[data-demo-thrill]')), thrill = '', more = doc.querySelector('[data-demo-more]'), FIRST = 36, open = tiles.length <= FIRST;
+    var tiles = [].slice.call(doc.querySelectorAll('.demo-tile')), chips = [].slice.call(doc.querySelectorAll('[data-demo-studio]')), none = doc.querySelector('[data-demo-none]'), studio = '', thrills = [].slice.call(doc.querySelectorAll('[data-demo-thrill]')), thrill = '', mineBtn = doc.querySelector('[data-demo-mine]'), mine = false, empty = doc.querySelector('[data-demo-empty]'), more = doc.querySelector('[data-demo-more]'), FIRST = 36, open = tiles.length <= FIRST;
     var apply = function () {
-      var words = filter.value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0, cut = !open && !studio && !thrill && !words.length;
+      var words = filter.value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0, mySlots = kept(), cut = !open && !studio && !thrill && !mine && !words.length, hits = [];
       tiles.forEach(function (t) {
-        var ok = (!studio || t.getAttribute('data-studio') === studio) && (!thrill || t.getAttribute('data-thrill') === thrill) && words.every(function (w) { return t.getAttribute('data-text').indexOf(w) >= 0; });
-        if (ok) n++; t.hidden = !ok || (cut && n > FIRST);
+        var ok = (!mine || mySlots.indexOf(t.getAttribute('data-slug')) >= 0) && (!studio || t.getAttribute('data-studio') === studio) && (!thrill || t.getAttribute('data-thrill') === thrill) && words.every(function (w) { return t.getAttribute('data-text').indexOf(w) >= 0; });
+        if (ok) { n++; hits.push(t); } t.hidden = !ok || (cut && n > FIRST);
       });
-      none.hidden = n > 0; more.hidden = !cut;
+      empty.hidden = !(mine && !mySlots.length); none.hidden = n > 0 || !empty.hidden; more.hidden = !cut; return hits;
     };
     more.querySelector('button').addEventListener('click', function () { open = true; apply(); tiles[FIRST].focus(); });
-    apply();
+    var setMine = function (v) { mine = v; mineBtn.setAttribute('aria-pressed', v ? 'true' : 'false'); apply(); };
+    mineBtn.addEventListener('click', function () { setMine(!mine); });
+    // a random slot among the ones shown by the filters
+    var random = function (replace) { var l = apply(); if (!l.length) return; var url = l[Math.floor(Math.random() * l.length)].href; if (replace) location.replace(url); else location.href = url; };
+    doc.querySelector('[data-demo-random]').addEventListener('click', function () { random(false); });
+    var follow = function () { if (location.hash === '#random') random(true); else if (location.hash === '#mine') setMine(true); };
+    window.addEventListener('hashchange', follow);
+    apply(); follow();
+    if (acc && acc.signedIn()) acc.api('GET', '/favs').then(function (d) { keep(d.kept); if (mine) apply(); }, function () { /* the list of this browser stays */ });
     filter.addEventListener('input', apply);
     // a second click on the same level shows every game again
     thrills.forEach(function (c) { c.addEventListener('click', function () { var v = c.getAttribute('data-demo-thrill'); thrill = thrill === v ? '' : v; thrills.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-demo-thrill') === thrill ? 'true' : 'false'); }); apply(); }); });

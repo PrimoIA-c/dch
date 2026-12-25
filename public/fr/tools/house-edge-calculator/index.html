@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Degen Clubhouse, guides en anglais" href="https://degenclubhouse.com/guides/feed.xml">
-<link rel="stylesheet" href="/assets/style.css?v=e2d9f709">
+<link rel="stylesheet" href="/assets/style.css?v=1cdbfa44">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculateur d’avantage de la maison","url":"https://degenclubhouse.com/fr/tools/house-edge-calculator/","description":"Choisis un jeu de casino, ta mise et ta durée de jeu. Vois le total que tu vas miser et le coût moyen par heure.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"D’où viennent les avantages de la maison ?","acceptedAnswer":{"@type":"Answer","text":"Des règles. Une roue européenne a 37 cases et paie 35 pour 1, ce qui laisse 1/37, soit 2.70%. Une roue américaine a 38 cases et le même paiement : 5.26%. Pour le blackjack, on suppose des règles courantes et une stratégie de base appliquée correctement."}},{"@type":"Question","name":"Pourquoi ma session a-t-elle fini très loin de ce chiffre ?","acceptedAnswer":{"@type":"Answer","text":"Parce que c’est une moyenne sur un très grand nombre de paris. Une session peut finir bien au-dessus ou en dessous. Sur la durée, c’est la moyenne qui l’emporte."}},{"@type":"Question","name":"Quel jeu de casino a le plus faible avantage de la maison ?","acceptedAnswer":{"@type":"Answer","text":"Parmi les jeux de ce calculateur, le blackjack joué avec la stratégie de base est le plus bas, à 0.5%. Viennent ensuite le banquier au baccarat à 1.06%, le joueur au baccarat à 1.24% et la pass line au craps à 1.41%. La roulette européenne est à 2.7% et l’américaine à 5.26%."}},{"@type":"Question","name":"Combien coûte une heure de machines à sous ?","acceptedAnswer":{"@type":"Answer","text":"Mise × tours par heure × avantage de la maison. À 500 tours par heure sur une slot à 96%, des tours à $0.20 coûtent $4 de l’heure en moyenne, des tours à $1 coûtent $20 et des tours à $2 coûtent $40. Une heure donnée peut tomber loin de cette moyenne."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://degenclubhouse.com/fr/"},{"@type":"ListItem","position":2,"name":"Outils","item":"https://degenclubhouse.com/fr/tools/"},{"@type":"ListItem","position":3,"name":"Calculateur d’avantage de la maison","item":"https://degenclubhouse.com/fr/tools/house-edge-calculator/"}]}</script>
@@ -79,7 +79,7 @@
 <p class="warn"><span><strong>18+.</strong> À but éducatif seulement. Pas un conseil. La plupart des paris perdent de l’argent en moyenne. <a href="/fr/play-safe/" style="text-decoration:underline">Jouer sans danger</a>.</span><span>© 2026 Degen Clubhouse</span></p>
 </div></footer>
 <dialog class="search" data-search-box aria-label="Chercher sur le site"><div class="search-in"><input type="search" placeholder="Chercher un calculateur, un guide ou un terme" aria-label="Recherche" autocomplete="off" spellcheck="false"><div data-search-list></div><p class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> pour choisir</span><span><kbd>Entrée</kbd> pour ouvrir</span><span><kbd>Échap</kbd> pour fermer</span></p></div></dialog><dialog class="acc" data-account-box aria-label="Ton compte"><div class="acc-in">
-<div class="acc-art"><img src="/assets/rooms/emblem-lg.webp?v=3026e423" alt="" loading="lazy"><p>Tes bonus hunts et tes calculs, sur tous tes appareils.</p><p class="fine">18+. <a href="/fr/legal/terms/">Conditions</a> <a href="/fr/legal/privacy/">Confidentialité</a></p></div>
+<div class="acc-art"><img src="/assets/rooms/emblem-lg.webp?v=3026e423" alt="" loading="lazy"><p>Tes slots, tes votes et tes calculs, sur tous tes appareils.</p><p class="fine">18+. <a href="/fr/legal/terms/">Conditions</a> <a href="/fr/legal/privacy/">Confidentialité</a></p></div>
 <div class="acc-side"><button type="button" class="acc-x" data-close aria-label="Fermer">×</button>
 <form data-pane="email" novalidate><h2>Rejoins le clubhouse</h2><p>Indique ton e-mail pour te connecter ou créer ton compte. Pas de mot de passe : on t’envoie un code.</p><label class="field"><span>E-mail</span><input type="email" name="email" autocomplete="email" placeholder="toi@exemple.com" maxlength="254" required></label><label class="acc-hp" aria-hidden="true">Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label><p class="acc-msg" role="alert"></p><button class="btn brass" type="submit">M’envoyer un code</button><p class="fine">Tous les calculateurs restent gratuits sans compte.</p></form>
 <form data-pane="code" novalidate hidden><h2>Regarde tes e-mails</h2><p>On a envoyé un code à six chiffres à <b data-sent></b>. Il marche pendant 10 minutes.</p><label class="field"><span>Code</span><input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000" required></label><p class="acc-msg" role="alert"></p><button class="btn brass" type="submit">Connexion</button><p class="fine"><button type="button" class="acc-link" data-back>Utiliser une autre adresse ou demander un nouveau code</button></p></form>
@@ -87,10 +87,10 @@
 <div data-pane="saved" hidden><h2>Enregistré</h2><p>Tu le retrouveras dans ton compte, sur tous tes appareils.</p><p class="actions"><a class="btn brass" href="/fr/account/">Ouvrir mon compte</a><button type="button" class="btn" data-close>Continuer</button></p></div>
 </div></div></dialog>
 
-<script src="/assets/site.fr.js?v=e2d9f709" defer></script>
-<script src="/assets/pieces.js?v=e2d9f709" defer></script>
-<script src="/assets/calculators.fr.js?v=e2d9f709" defer></script>
-<script src="/assets/account.fr.js?v=e2d9f709" defer></script>
+<script src="/assets/site.fr.js?v=1cdbfa44" defer></script>
+<script src="/assets/pieces.js?v=1cdbfa44" defer></script>
+<script src="/assets/calculators.fr.js?v=1cdbfa44" defer></script>
+<script src="/assets/account.fr.js?v=1cdbfa44" defer></script>
 
 
 
