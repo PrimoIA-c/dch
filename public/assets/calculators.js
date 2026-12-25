@@ -835,7 +835,7 @@
       var v = { fmt: fmt, legs: [] };
       [].forEach.call(box.querySelectorAll('[data-field]'), function (el) {
         var id = el.getAttribute('data-field'), kind = el.getAttribute('data-kind'), bad = false;
-        if (kind === 'num') { v[id] = el.value.trim() === '' ? NaN : parseFloat(el.value.replace(',', '.')); bad = !isFinite(v[id]) && !(el.hasAttribute('data-optional') && el.value.trim() === ''); }
+        if (kind === 'num') { v[id] = el.value.trim() === '' ? NaN : parseFloat(el.value.replace(',', '.')); if (el.min !== '' && v[id] < parseFloat(el.min)) v[id] = NaN; bad = !isFinite(v[id]) && !(el.hasAttribute('data-optional') && el.value.trim() === ''); }
         else if (kind === 'odds') { v[id] = parseOdds(el.value, fmt); bad = !isFinite(v[id]) && !(el.hasAttribute('data-optional') && el.value.trim() === ''); }
         else v[id] = el.value;
         el.setAttribute('aria-invalid', bad ? 'true' : 'false');

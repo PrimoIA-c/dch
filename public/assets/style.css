@@ -106,7 +106,7 @@ main > .wrap { padding-top: 3.25rem; padding-bottom: 6rem; }
 .lang { display: grid; place-items: center; height: 2.75rem; padding: 0 .7rem; border-radius: 10px; font: 600 .875rem/1 var(--body); letter-spacing: .04em; color: var(--t2); transition: color .15s, background .15s; } .lang:hover { color: #fff; background: rgba(255, 255, 255, .07); }
 .burger { display: none; } .burger i { grid-area: 1 / 1; width: 1.3rem; height: 2px; border-radius: 2px; background: currentColor; transform: translateY(-4px); transition: transform .2s; } .burger i + i { transform: translateY(4px); }
 .top.open .burger i { transform: rotate(45deg); } .top.open .burger i + i { transform: rotate(-45deg); }
-@media (max-width: 58rem) {
+@media (max-width: 66rem) {
   .top .wrap { height: 4.25rem; gap: 1rem; }
   .burger { display: grid; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; padding: .4rem 1.1rem 1.4rem; background: rgb(9, 11, 18); border-bottom: 1px solid var(--line2); max-height: calc(100dvh - 4.25rem); overflow-y: auto; }
@@ -847,3 +847,11 @@ body.bare.overlay { padding: 0; overflow: hidden; }
 .chips.own { margin-top: .9rem; } .chips.own .pick { font-size: .875rem; color: #fff; background: var(--s1); } .chips.own .pick[aria-pressed="true"] { background: var(--s1); color: #fff; border-color: #EF4444; } .head-row .next { margin-left: 1.25rem; }
 @media (max-width: 40rem) { .act-vote { grid-template-columns: minmax(0, 1fr); } .act-vote .pick { flex: 1 1 auto; } .act-row .act-mine { margin-left: .25rem; padding: .7rem 0; } }
 #mine, #random { scroll-margin-top: 16rem; }
+
+/* The list of demos: the games first, the filters in a panel */
+.demo-tools { display: flex; flex-wrap: wrap; gap: .6rem; } .demo-tools .pick b { display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; padding: 0 .3rem; border-radius: 99px; background: var(--gold); color: #14110A; font: 600 .75rem/1 var(--body); } .demo-tools .pick b[hidden] { display: none; } .demo-tools [data-demo-panel][aria-expanded="true"] { border-color: var(--gold); } .demo-tools [data-demo-panel] circle { fill: var(--s1); stroke: currentColor; }
+.demo-panel { display: grid; gap: 1rem; padding: 1.25rem; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); } .demo-panel[hidden] { display: none; } .demo-panel .chips { align-items: center; margin: 0; } .demo-panel .chips > span { font-size: .875rem; color: var(--t2); margin-right: .25rem; } .demo-panel .hub-links { margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); } .demo-panel .hub-links a { background: none; }
+.demo-count { display: flex; align-items: center; gap: 1.25rem; min-height: 2.75rem; margin-top: 1.25rem; font-size: .9375rem; color: var(--t2); } .demo-count b { color: #fff; } .demo-count [hidden] { display: none; } .demo-count + .lead { margin-bottom: 1.5rem; }
+/* A field that cannot be read */
+[data-calc] input[aria-invalid="true"] { border-color: #EF4444; } [data-calc] .control:has(input[aria-invalid="true"]) { border-color: #EF4444; }
+@media (max-width: 40rem) { .demo-tools .pick { padding-inline: .85rem; font-size: .875rem; gap: .4rem; } .demo-panel { padding: 1rem; } }

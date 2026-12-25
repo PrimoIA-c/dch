@@ -62,16 +62,21 @@
   var filter = doc.querySelector('[data-demo-filter]');
   if (filter) {
     var tiles = [].slice.call(doc.querySelectorAll('.demo-tile')), chips = [].slice.call(doc.querySelectorAll('[data-demo-studio]')), none = doc.querySelector('[data-demo-none]'), studio = '', thrills = [].slice.call(doc.querySelectorAll('[data-demo-thrill]')), thrill = '', mineBtn = doc.querySelector('[data-demo-mine]'), mine = false, empty = doc.querySelector('[data-demo-empty]'), more = doc.querySelector('[data-demo-more]'), FIRST = 36, open = tiles.length <= FIRST;
+    var count = doc.querySelector('[data-demo-count]'), active = doc.querySelector('[data-demo-on]'), clear = doc.querySelector('[data-demo-clear]'), panel = doc.querySelector('#demo-filters'), panelBtn = doc.querySelector('[data-demo-panel]');
+    panelBtn.addEventListener('click', function () { panel.hidden = !panel.hidden; panelBtn.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true'); });
+    var press = function (list, name, v) { list.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute(name) === v ? 'true' : 'false'); }); };
+    clear.addEventListener('click', function () { studio = thrill = filter.value = ''; press(chips, 'data-demo-studio', ''); press(thrills, 'data-demo-thrill', '-'); setMine(false); filter.focus(); });
     var apply = function () {
-      var words = filter.value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0, mySlots = kept(), cut = !open && !studio && !thrill && !mine && !words.length, hits = [];
+      var words = window.dcSearch.words(filter.value).filter(function (w) { return !/^(?:machine|sou|demo|gratuit|gratuite|free|game|jeu|jeux)$/.test(w); }), n = 0, mySlots = kept(), cut = !open && !studio && !thrill && !mine && !words.length, hits = [];
       tiles.forEach(function (t) {
         var ok = (!mine || mySlots.indexOf(t.getAttribute('data-slug')) >= 0) && (!studio || t.getAttribute('data-studio') === studio) && (!thrill || t.getAttribute('data-thrill') === thrill) && words.every(function (w) { return t.getAttribute('data-text').indexOf(w) >= 0; });
         if (ok) { n++; hits.push(t); } t.hidden = !ok || (cut && n > FIRST);
       });
-      empty.hidden = !(mine && !mySlots.length); none.hidden = n > 0 || !empty.hidden; more.hidden = !cut; return hits;
+      empty.hidden = !(mine && !mySlots.length); none.hidden = n > 0 || !empty.hidden; more.hidden = !cut;
+      var on = (studio ? 1 : 0) + (thrill ? 1 : 0); count.textContent = n; active.textContent = on; active.hidden = !on; clear.hidden = !(on || mine || filter.value.trim()); return hits;
     };
     more.querySelector('button').addEventListener('click', function () { open = true; apply(); tiles[FIRST].focus(); });
-    var setMine = function (v) { mine = v; mineBtn.setAttribute('aria-pressed', v ? 'true' : 'false'); apply(); };
+    var setMine = function (v) { mine = v; if (!v && location.hash === '#mine') history.replaceState(null, '', location.pathname + location.search); mineBtn.setAttribute('aria-pressed', v ? 'true' : 'false'); apply(); };
     mineBtn.addEventListener('click', function () { setMine(!mine); });
     // a random slot among the ones shown by the filters
     var random = function (replace) { var l = apply(); if (!l.length) return; var url = l[Math.floor(Math.random() * l.length)].href; if (replace) location.replace(url); else location.href = url; };

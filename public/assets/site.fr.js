@@ -16,20 +16,25 @@
     ['mouseleave', 'focusout'].forEach(function (k) { more.addEventListener(k, function () { more.classList.remove('shut'); }); }); }
 
   // ---- search ----
+  // Capitals and accents never matter; a final s, and small words beside others, do not either.
+  var SMALL = /^(?:a|au|aux|the|to|of|on|in|my|i|is|how|what|de|du|des|d|l|le|la|les|un|une|et|ou|sur|en|mon|ma|je|comment|quoi|est|slot|slots)$/;
+  function fold(t) { t = String(t).toLowerCase(); return t.normalize ? t.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : t; }
+  function wordsOf(t) { var all = fold(t).split(/[\s'\u2019]+/).filter(Boolean), big = all.filter(function (w) { return !SMALL.test(w); }); return (big.length ? big : all).map(function (w) { return w.length > 3 ? w.replace(/s$/, '') : w; }); }
+  window.dcSearch = { fold: fold, words: wordsOf };
   var dlg = doc.querySelector('[data-search-box]'), input = dlg && dlg.querySelector('input'), list = dlg && dlg.querySelector('[data-search-list]'), idx = null, picked = 0, shown = [];
   function load(done) {
     if (idx) return done();
     if (window.DC_SEARCH) { idx = window.DC_SEARCH; return done(); }
     var s = doc.createElement('script'); s.src = html.lang === 'fr' ? '/assets/search-fr.js' : root + 'assets/search.js'; s.onload = function () { idx = window.DC_SEARCH || []; done(); }; s.onerror = function () { idx = []; done(); }; doc.head.appendChild(s);
   }
-  function score(e, words) {
-    var t = e[0].toLowerCase(), all = (e[0] + ' ' + e[2] + ' ' + e[3] + ' ' + (e[5] || '')).toLowerCase(), s = 0;
-    for (var i = 0; i < words.length; i++) { var w = words[i]; if (all.indexOf(w) < 0) return -1; s += t.indexOf(w) === 0 ? 6 : t.indexOf(' ' + w) >= 0 ? 4 : t.indexOf(w) >= 0 ? 3 : 1; }
+  function score(e, words, q) {
+    var t = fold(e[0]), known = ' ' + fold(e[6] || ''), all = fold(e[0] + ' ' + e[2] + ' ' + e[3] + ' ' + (e[5] || '')) + known, s = q && (known + ' ').indexOf(' ' + q + ' ') === 0 ? 12 : 0;   // the first words of the list in search-words.mjs: this page answers them best
+    for (var i = 0; i < words.length; i++) { var w = words[i]; if (all.indexOf(w) < 0) return -1; s += t.indexOf(w) === 0 ? 6 : t.indexOf(' ' + w) >= 0 ? 4 : t.indexOf(w) >= 0 ? 3 : known.indexOf(' ' + w) >= 0 ? 4 : 1; }
     return s + (/^\/tools\//.test(e[1]) ? 1.5 : /^\/guides\//.test(e[1]) ? 0.5 : 0);
   }
   function render() {
-    var q = input.value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
-    shown = !words.length ? idx.filter(function (e) { return e[4]; }).slice(0, 8) : idx.map(function (e) { return [score(e, words), e]; }).filter(function (x) { return x[0] > 0; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 10).map(function (x) { return x[1]; });
+    var q = fold(input.value.trim()), words = wordsOf(q);
+    shown = !words.length ? idx.filter(function (e) { return e[4]; }).slice(0, 8) : idx.map(function (e) { return [score(e, words, q), e]; }).filter(function (x) { return x[0] > 0; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 10).map(function (x) { return x[1]; });
     picked = 0; list.textContent = '';
     if (!shown.length) { var p = doc.createElement('p'); p.className = 'search-none'; p.textContent = 'Aucun résultat. Essaie « combiné », « bonus », « RTP » ou « levier ».'; list.appendChild(p); return; }
     shown.forEach(function (e, i) {
@@ -59,9 +64,9 @@
   if (filter) {
     var rows = [].slice.call(doc.querySelectorAll('.brow')), heads = [].slice.call(doc.querySelectorAll('.broom')), chips = [].slice.call(doc.querySelectorAll('[data-room-chip]')), none = doc.querySelector('[data-filter-none]'), room = '';
     var apply = function () {
-      var words = filter.value.trim().toLowerCase().split(/\s+/).filter(Boolean), seen = {}, n = 0;
+      var words = wordsOf(filter.value), seen = {}, n = 0;
       rows.forEach(function (r) {
-        var ok = (!room || r.getAttribute('data-room') === room) && words.every(function (w) { return r.getAttribute('data-text').indexOf(w) >= 0; });
+        var ok = (!room || r.getAttribute('data-room') === room) && words.every(function (w) { return fold(r.getAttribute('data-text')).indexOf(w) >= 0; });
         r.hidden = !ok; if (ok) { seen[r.getAttribute('data-room')] = 1; n++; }
       });
       heads.forEach(function (h) { h.hidden = !seen[h.id]; });
