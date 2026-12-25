@@ -1,12 +1,14 @@
 /* Degen Clubhouse: the gold pieces, drawn live. One WebGL surface renders every piece on screen at the display's own rate;
    the shader lights them with the same softboxes as the Blender scene (brand/3d), so the still picture and the live piece match.
-   Without WebGL, on small screens or when the visitor asks for less motion, the still picture stays. No dependency. */
+   Without a graphics card, on small screens, when the visitor asks for less motion or when the machine cannot keep up, the still picture stays. No dependency. */
 (function () {
   'use strict';
   var spots = [].slice.call(document.querySelectorAll('[data-piece]'));
   if (!spots.length || matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth < 1000 || !window.fetch || !/^http/.test(location.protocol)) return;
-  var glc = document.createElement('canvas'), gl = glc.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+  var glc = document.createElement('canvas'), gl = glc.getContext('webgl', { alpha: true, antialias: true, failIfMajorPerformanceCaveat: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
   if (!gl) return;
+  var info = gl.getExtension('WEBGL_debug_renderer_info');   // 3D computed by the processor would freeze the page
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) return;
 
   var VS = 'attribute vec3 p;attribute vec3 n;attribute float a;uniform mat3 R;uniform vec4 view;uniform float mid;varying vec3 P;varying vec3 N;varying vec2 A;varying vec3 O;' +
     'void main(){vec3 o=p/4000.;o.z+=mid;P=R*o;N=R*n;O=o;float f=floor(a/128.+.001);A=vec2((a-f*128.)/127.,f);' +
@@ -57,11 +59,12 @@
     el.addEventListener('pointerenter', function () { if (Math.abs(it.sv) < 1) it.sv = 7.4; });   // a flick of the pointer spins the piece once
     return it;
   });
-  var mx = 0, my = 0, ex = 0, ey = 0, running = false, prev = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+  var mx = 0, my = 0, ex = 0, ey = 0, running = false, dead = false, pace = 16, drawn = 0, prev = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
   addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
   function sizeOf(it) { var w = it.el.clientWidth; if (!w) return 0; var s = Math.min(900, Math.round(w * OVER * dpr)); if (it.cv.width !== s) it.cv.width = it.cv.height = s; return s; }
   function draw(now) {
     if (!running) return; requestAnimationFrame(draw);
+    pace += (Math.min(200, now - prev) - pace) * 0.05; if (++drawn > 60 && pace > 40) { stop(); return; }   // under 25 frames a second: back to the still pictures
     var dt = Math.min(0.05, (now - prev) / 1000); prev = now; var k = 1 - Math.exp(-dt * 5); ex += (mx - ex) * k; ey += (my - ey) * k;
     items.forEach(function (it) {
       if (!it.on || !it.mesh) return; var s = sizeOf(it); if (!s) return;
@@ -81,7 +84,8 @@
       if (!it.born) { it.born = now; it.el.classList.add('live'); }
     });
   }
-  function wake() { var want = !document.hidden && items.some(function (i) { return i.on; }); if (want && !running) { running = true; prev = performance.now(); requestAnimationFrame(draw); } else if (!want) running = false; }
+  function stop() { dead = true; running = false; spots.forEach(function (s) { s.classList.remove('live'); }); }
+  function wake() { var want = !dead && !document.hidden && items.some(function (i) { return i.on; }); if (want && !running) { running = true; prev = performance.now(); requestAnimationFrame(draw); } else if (!want) running = false; }
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var it = items[spots.indexOf(e.target)]; it.on = e.isIntersecting;
@@ -91,5 +95,5 @@
   function start() { spots.forEach(function (s) { io.observe(s); }); }
   if (document.readyState === 'complete') start(); else addEventListener('load', start);
   document.addEventListener('visibilitychange', wake);
-  glc.addEventListener('webglcontextlost', function () { running = false; spots.forEach(function (s) { s.classList.remove('live'); }); });
+  glc.addEventListener('webglcontextlost', stop);
 })();
