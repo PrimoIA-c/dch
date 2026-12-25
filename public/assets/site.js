@@ -94,11 +94,17 @@
       var c = e.target.closest && e.target.closest('.lit'); if (!c) return;
       var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
     }, { passive: true });
-    var stages = [].slice.call(doc.querySelectorAll('[data-stage]')), wait = false;
-    if (!calm && stages.length) addEventListener('pointermove', function (e) {
-      if (wait) return; wait = true;
-      requestAnimationFrame(function () { wait = false; var x = (e.clientX / innerWidth - 0.5) * 16, y = (e.clientY / innerHeight - 0.5) * 16; stages.forEach(function (s) { s.style.setProperty('--ry', x.toFixed(2)); s.style.setProperty('--rx', (-y).toFixed(2)); }); });
-    }, { passive: true });
+    // depth: each layer drifts with the pointer at its own strength, eased on every frame
+    var layers = [].map.call(doc.querySelectorAll('[data-depth]'), function (el) { return [el, parseFloat(el.getAttribute('data-depth'))]; });
+    if (!calm && layers.length && innerWidth >= 1000) {
+      var tx = 0, ty = 0, x = 0, y = 0, lastT = 0, moving = false;
+      var ease = function (t) {
+        var k = 1 - Math.exp(-Math.min(0.05, (t - lastT) / 1000) * 6); lastT = t; x += (tx - x) * k; y += (ty - y) * k;
+        layers.forEach(function (l) { l[0].style.transform = 'translate3d(' + (x * l[1]).toFixed(2) + 'px,' + (y * l[1]).toFixed(2) + 'px,0)'; });
+        if (Math.abs(tx - x) + Math.abs(ty - y) > 0.02) requestAnimationFrame(ease); else moving = false;
+      };
+      addEventListener('pointermove', function (e) { tx = (e.clientX / innerWidth - 0.5) * 16; ty = (e.clientY / innerHeight - 0.5) * 16; if (!moving) { moving = true; lastT = performance.now(); requestAnimationFrame(ease); } }, { passive: true });
+    }
   }
   var cv = doc.querySelector('[data-embers]');
   if (cv && !calm && innerWidth > 700) {
@@ -109,7 +115,7 @@
     for (var n = Math.min(56, Math.round(innerWidth / 32)); n--;) dots.push(born({}, true));
     var draw = function (t) {
       if (!on) return; requestAnimationFrame(draw);
-      if (t - last < 33) return; var dt = Math.min(0.1, (t - last) / 1000); last = t; g.clearRect(0, 0, W, H);
+      var dt = Math.min(0.1, (t - last) / 1000); last = t; g.clearRect(0, 0, W, H);
       dots.forEach(function (d) {
         d.y -= d.v * dt; d.p += dt * 1.3; var x = d.x + Math.sin(d.p) * 9, a = d.a * (0.65 + 0.35 * Math.sin(d.p * 2.1)) * Math.min(1, d.y / (H * 0.22));
         if (d.y < -4) born(d);
