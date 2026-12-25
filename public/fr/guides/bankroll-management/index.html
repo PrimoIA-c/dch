@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Degen Clubhouse, guides en anglais" href="https://degenclubhouse.com/guides/feed.xml">
-<link rel="stylesheet" href="/assets/style.css?v=cd16088a">
+<link rel="stylesheet" href="/assets/style.css?v=7d412575">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Gestion de bankroll : unités, Kelly et risque de ruine","description":"La gestion de bankroll chiffrée : la taille d’une unité, la mise que dicte la formule de Kelly et comment l’unité fixe ton risque de ruine.","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":"https://degenclubhouse.com/fr/guides/bankroll-management/","author":{"@type":"Organization","name":"Degen Clubhouse","url":"https://degenclubhouse.com/fr/"},"publisher":{"@type":"Organization","name":"Degen Clubhouse"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://degenclubhouse.com/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://degenclubhouse.com/fr/guides/"},{"@type":"ListItem","position":3,"name":"Gestion de bankroll : unités, Kelly et risque de ruine","item":"https://degenclubhouse.com/fr/guides/bankroll-management/"}]}</script>
 
@@ -45,11 +45,11 @@
 <h2 id="what-is-bankroll-management">Qu’est-ce que la gestion de bankroll ?</h2>
 <p>La gestion de bankroll consiste à décider combien tu peux te permettre de perdre aux paris, à mettre cette somme à part de tout le reste, et à en miser une petite part fixe sur chaque pari, en général 1% à 2%. Elle ne fait pas gagner un parieur perdant. Elle décide combien de temps dure l’argent et si un parieur gagnant survit assez longtemps pour être payé.</p>
 <h2 id="bet-in-units">Miser en unités</h2>
-<p>Une bankroll est de l’argent mis de côté pour parier, que tu peux perdre sans toucher au loyer, aux factures ni à l’épargne. Une unité en est une tranche fixe, souvent 1% à 2%. Avec $1,000 et des unités de 2%, un pari standard est de $20.</p>
+<p>Une bankroll est de l’argent mis de côté pour parier, que tu peux perdre sans toucher au loyer, aux factures ni à l’épargne. Une unité en est une tranche fixe, souvent 1% à 2%. Avec 1,000 € et des unités de 2%, un pari standard est de 20 €.</p>
 <p>Les unités font deux choses. Elles empêchent un seul résultat de faire de vrais dégâts, et elles rendent ton historique lisible. « +14 unités » veut dire la même chose quelle que soit la bankroll.</p>
-<p>La taille de la tranche est ce qui te protège. Dix pertes d’affilée avec des unités de $20 laissent $800 sur les $1,000. Avec des unités de $50, il reste $500. Avec des unités de $100, il ne reste rien.</p>
+<p>La taille de la tranche est ce qui te protège. Dix pertes d’affilée avec des unités de 20 € laissent 800 € sur les 1,000 €. Avec des unités de 50 €, il reste 500 €. Avec des unités de 100 €, il ne reste rien.</p>
 <h3>Mise fixe ou mise en pourcentage</h3>
-<p>La mise fixe garde l’unité au même montant en dollars : $20 à chaque pari. La mise en pourcentage la recalcule d’après la bankroll du moment : 2% de ce qui reste. Après dix pertes d’affilée, le parieur à mise fixe a $800 et mise toujours $20. Le parieur en pourcentage a $817.07 et mise $16.34. La mise en pourcentage ne peut pas atteindre zéro, et elle ralentit exactement quand les résultats sont mauvais.</p>
+<p>La mise fixe garde l’unité au même montant en euros : 20 € à chaque pari. La mise en pourcentage la recalcule d’après la bankroll du moment : 2% de ce qui reste. Après dix pertes d’affilée, le parieur à mise fixe a 800 € et mise toujours 20 €. Le parieur en pourcentage a 817.07 € et mise 16.34 €. La mise en pourcentage ne peut pas atteindre zéro, et elle ralentit exactement quand les résultats sont mauvais.</p>
 <h3>Comment mettre en place une bankroll</h3>
 <ol>
 <li>Fixe le montant. Ce doit être de l’argent dont la perte ne change rien d’autre à ton mois.</li>
@@ -60,14 +60,14 @@
 <h2 id="how-much-to-bet-the-kelly-formula">Combien miser : la formule de Kelly</h2>
 <p>Le <a class="gterm" href="/fr/glossary/#kelly-criterion" title="Une formule donnant la mise qui fait croître une bankroll le plus vite, selon la cote et ta vraie probabilité de gagner. La plupart de ceux qui l’utilisent misent la moitié ou moins de ce qu’elle indique.">critère de Kelly</a> répond à une question précise : vu la cote et ta vraie probabilité de gagner, quelle mise fait croître la bankroll le plus vite ? La formule est (b × p − q) ÷ b, avec b le bénéfice par unité misée, p la probabilité de gagner et q la probabilité de perdre. Elle vient d’un article de 1956 de J. L. Kelly Jr. dans le Bell System Technical Journal.</p>
 <p>À cote égale avec 52% de chances, Kelly dit 4% de la bankroll. À 50%, il dit zéro. En dessous, il dit de ne pas parier, et c’est la réponse pour la plupart des paris que la plupart des gens placent.</p>
-<h3>Exemples de Kelly sur une bankroll de $1,000</h3>
+<h3>Exemples de Kelly sur une bankroll de 1,000 €</h3>
 <ul>
-<li><strong>Cote égale, 52% de chances.</strong> (1 × 0.52 − 0.48) ÷ 1 = 4%. La mise est de $40.</li>
-<li><strong>-110, 55% de chances.</strong> Ici, b vaut 0.909. (0.909 × 0.55 − 0.45) ÷ 0.909 = 5.5%. La mise est de $55. Le demi-Kelly donne $27.50 et le quart de Kelly $13.75.</li>
-<li><strong>+150, 45% de chances.</strong> (1.5 × 0.45 − 0.55) ÷ 1.5 = 8.3%. La mise est de $83.33.</li>
+<li><strong>Cote égale, 52% de chances.</strong> (1 × 0.52 − 0.48) ÷ 1 = 4%. La mise est de 40 €.</li>
+<li><strong>-110, 55% de chances.</strong> Ici, b vaut 0.909. (0.909 × 0.55 − 0.45) ÷ 0.909 = 5.5%. La mise est de 55 €. Le demi-Kelly donne 27.50 € et le quart de Kelly 13.75 €.</li>
+<li><strong>+150, 45% de chances.</strong> (1.5 × 0.45 − 0.55) ÷ 1.5 = 8.3%. La mise est de 83.33 €.</li>
 </ul>
 <p>Le hic, c’est que personne ne connaît sa vraie probabilité de gagner. Si tu la surestimes, le Kelly complet te fait miser beaucoup trop. Le demi-Kelly et le quart de Kelly existent pour ça : ils sacrifient un peu de croissance pour survivre à ton propre optimisme.</p>
-<p>L’échange est correct. Dans l’exemple à cote égale, miser la moitié de Kelly, soit 2%, conserve 75% du taux de croissance. Miser le double, soit 8%, ramène le taux de croissance à environ zéro. Et suppose que tu penses gagner 57% du temps à -110 alors que la réalité est 53%. Kelly calculé sur ta croyance dit 9.7%, soit $97. Kelly calculé sur la réalité dit 1.3%, soit $13. À 9.7%, une bankroll rétrécit avec le temps, même si chaque pari a un vrai avantage.</p>
+<p>L’échange est correct. Dans l’exemple à cote égale, miser la moitié de Kelly, soit 2%, conserve 75% du taux de croissance. Miser le double, soit 8%, ramène le taux de croissance à environ zéro. Et suppose que tu penses gagner 57% du temps à -110 alors que la réalité est 53%. Kelly calculé sur ta croyance dit 9.7%, soit 97 €. Kelly calculé sur la réalité dit 1.3%, soit 13 €. À 9.7%, une bankroll rétrécit avec le temps, même si chaque pari a un vrai avantage.</p>
 <p>Le <a href="/fr/tools/kelly-criterion-calculator/">calculateur du critère de Kelly</a> donne la mise pour n’importe quelle cote, et <a href="/fr/guides/kelly-criterion-explained/">le critère de Kelly expliqué</a> détaille le raisonnement.</p>
 <h2 id="respect-variance">Respecte la variance</h2>
 <p>Un vrai avantage n’arrive pas à heure fixe. Un parieur qui gagne 53% de ses paris à -110 a un avantage d’environ 1.2% par pari, ce qui est bon. Sur 1,000 paris, le résultat moyen est d’environ +12 unités. La dispersion autour de cette moyenne est d’à peu près 30 unités dans un sens ou dans l’autre.</p>
@@ -84,12 +84,12 @@
 <tr><td>1% de la bankroll</td><td class="n">100</td><td class="n">moins de 0.1%</td><td class="n">5%</td></tr>
 </tbody>
 </table></div>
-<p>Deux lectures. Un parieur gagnant qui mise des unités de 10% fait faillite environ deux fois sur trois : l’avantage est réel et les mises le coulent quand même. Et de petites unités ne sauvent pas un parieur sans avantage. Elles ralentissent les pertes. À 50% et -110, chaque pari de $20 coûte en moyenne environ 91 cents, donc 500 paris coûtent environ $455 quel que soit le plan d’unités. Essaie tes propres chiffres dans le <a href="/fr/tools/risk-of-ruin-calculator/">calculateur de risque de ruine</a>.</p>
+<p>Deux lectures. Un parieur gagnant qui mise des unités de 10% fait faillite environ deux fois sur trois : l’avantage est réel et les mises le coulent quand même. Et de petites unités ne sauvent pas un parieur sans avantage. Elles ralentissent les pertes. À 50% et -110, chaque pari de 20 € coûte en moyenne environ 91 centimes, donc 500 paris coûtent environ 455 € quel que soit le plan d’unités. Essaie tes propres chiffres dans le <a href="/fr/tools/risk-of-ruin-calculator/">calculateur de risque de ruine</a>.</p>
 <h2 id="why-losses-are-harder-to-win-back">Pourquoi les pertes sont plus dures à regagner</h2>
 <p>Une perte réduit la base à partir de laquelle tu reconstruis. Perds 20% d’une bankroll et il te faut 25% de gain pour revenir. Perds 50% et il te faut 100%. Perds 75% et il te faut 300%. Les petites unités te gardent dans la partie de la courbe où remonter reste réaliste. Le <a href="/fr/tools/loss-recovery-calculator/">calculateur de récupération des pertes</a> montre le gain nécessaire après n’importe quel drawdown.</p>
 <h2 id="what-it-cannot-do">Ce qu’elle ne peut pas faire</h2>
 <p>Aucun plan de mises ne rend positif un avantage négatif. Doubler après une perte, augmenter les mises quand c’est « dû », et toutes les autres progressions changent le moment où tu perds. Elles ne changent pas combien. Si la cote est contre toi, la meilleure mise est petite, et la bonne raison de la placer est que le jeu te plaît.</p>
-<p>Le doublement montre le problème en chiffres. Commence à $10 et double après chaque perte. Après sept défaites, tu es à -$1,270 et le pari suivant est de $1,280, placé pour finir à +$10. Perdre sept pile ou face d’affilée est un événement à 1 sur 128 à n’importe quel moment. Sur 200 paris, cela arrive au moins une fois dans 54% des cas.</p>
+<p>Le doublement montre le problème en chiffres. Commence à 10 € et double après chaque perte. Après sept défaites, tu es à -1,270 € et le pari suivant est de 1,280 €, placé pour finir à +10 €. Perdre sept pile ou face d’affilée est un événement à 1 sur 128 à n’importe quel moment. Sur 200 paris, cela arrive au moins une fois dans 54% des cas.</p>
 <h2 id="common-bankroll-mistakes">Les erreurs de bankroll les plus courantes</h2>
 <ul>
 <li><strong>Des unités trop grosses.</strong> À 5% ou plus, des séries de défaites ordinaires mettent fin à la bankroll, comme le montre le tableau.</li>
@@ -102,16 +102,16 @@
 <h3>Quelle part de ma bankroll dois-je miser ?</h3>
 <p>La fourchette courante est une unité de 1% à 2% par pari. Si tu as un avantage mesuré, une fraction de la mise de Kelly est la limite haute. Miser plus que le Kelly complet réduit la croissance à long terme et augmente le risque de faire faillite.</p>
 <h3>C’est quoi, une unité dans les paris ?</h3>
-<p>Une part fixe de ta bankroll utilisée comme mise standard. Avec $1,000 et des unités de 2%, une unité vaut $20. Des résultats notés en unités se comparent entre des bankrolls de toutes tailles.</p>
+<p>Une part fixe de ta bankroll utilisée comme mise standard. Avec 1,000 € et des unités de 2%, une unité vaut 20 €. Des résultats notés en unités se comparent entre des bankrolls de toutes tailles.</p>
 <h3>Quelle taille doit faire une bankroll de paris ?</h3>
 <p>Pas plus qu’une somme que tu pourrais perdre entièrement. En unités, le tableau ci-dessus sert de repère : avec 50 unités, un parieur à 53% échoue encore environ 1 fois sur 20 en 1,000 paris, et avec 100 unités presque jamais.</p>
 <h3>La gestion de bankroll bat-elle l’avantage de la maison ?</h3>
-<p>Non. Elle change la durée de vie de l’argent et la violence des variations. Le coût moyen par dollar misé est fixé par la cote, et aucun plan de mises ne le modifie.</p>
+<p>Non. Elle change la durée de vie de l’argent et la violence des variations. Le coût moyen par euro misé est fixé par la cote, et aucun plan de mises ne le modifie.</p>
 <h2>Sources</h2><ul><li><a href="https://homepage.sns.it/marmi/esameIUE/kelly.pdf" rel="noopener">Bell System Technical Journal : J. L. Kelly Jr., « A New Interpretation of Information Rate » (1956)</a></li></ul>
 <div class="box"><p><strong>Fais le test toi-même.</strong> Entre ta bankroll en unités, ton taux de réussite et la cote à laquelle tu paries. Le calculateur simule la série 2,000 fois et indique à quelle fréquence la bankroll tombe à zéro.</p><p><a class="btn" href="/fr/tools/risk-of-ruin-calculator/">Ouvrir le calculateur de risque de ruine</a></p></div>
 </article>
 <nav class="toc-rail" aria-label="Sur cette page"><h2>Sur cette page</h2><ul class="minor toc"><li><a href="#what-is-bankroll-management">Qu’est-ce que la gestion de bankroll ?</a></li><li><a href="#bet-in-units">Miser en unités</a></li><li><a href="#how-much-to-bet-the-kelly-formula">Combien miser : la formule de Kelly</a></li><li><a href="#respect-variance">Respecte la variance</a></li><li><a href="#risk-of-ruin-by-unit-size">Risque de ruine selon la taille de l’unité</a></li><li><a href="#why-losses-are-harder-to-win-back">Pourquoi les pertes sont plus dures à regagner</a></li><li><a href="#what-it-cannot-do">Ce qu’elle ne peut pas faire</a></li><li><a href="#common-bankroll-mistakes">Les erreurs de bankroll les plus courantes</a></li><li><a href="#questions">Questions</a></li></ul></nav>
-<aside class="aside"><h2>Le calculateur</h2><a class="rel" href="/fr/tools/risk-of-ruin-calculator/"><b>Calculateur de risque de ruine</b><span>Quel risque de tout perdre avant que l’avantage se voie ?</span></a><h2>D’autres guides</h2><a class="rel" href="/fr/guides/risk-of-ruin-explained/"><b>Risque de ruine : la chance de perdre toute ta bankroll</b><span>Le risque de ruine expliqué : formule à cote égale, ses limites, et tableaux simulés par taille de bankroll, avantage et cote, plus les séries perdantes.</span></a><a class="rel" href="/fr/guides/pot-odds-explained/"><b>La cote du pot expliquée : quand suivre vaut le coup</b><span>La cote du pot expliquée : formule, tableau des outs, règle du 2 et du 4 face aux chiffres exacts, et mains en dollars avec l’EV de chaque call.</span></a><a class="rel" href="/fr/guides/does-the-martingale-work/"><b>La martingale marche-t-elle ? Les maths du doublement</b><span>La martingale marche-t-elle ? Échelle des mises, bankroll exigée par chaque série de pertes, limites de table et chance de la série qui casse le système.</span></a><a class="promo" href="/fr/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg?v=6cc7d6b3" alt="" width="720" height="960" loading="lazy"><span><small>Garde une trace</small><b>Clubhouse Logbook</b><span>Un suivi de bankroll qui ne flatte pas.</span><em>$12</em></span></a></aside></div>
+<aside class="aside"><h2>Le calculateur</h2><a class="rel" href="/fr/tools/risk-of-ruin-calculator/"><b>Calculateur de risque de ruine</b><span>Quel risque de tout perdre avant que l’avantage se voie ?</span></a><h2>D’autres guides</h2><a class="rel" href="/fr/guides/risk-of-ruin-explained/"><b>Risque de ruine : la chance de perdre toute ta bankroll</b><span>Le risque de ruine expliqué : formule à cote égale, ses limites, et tableaux simulés par taille de bankroll, avantage et cote, plus les séries perdantes.</span></a><a class="rel" href="/fr/guides/pot-odds-explained/"><b>La cote du pot expliquée : quand suivre vaut le coup</b><span>La cote du pot expliquée : formule, tableau des outs, règle du 2 et du 4 face aux chiffres exacts, et mains en euros avec l’EV de chaque call.</span></a><a class="rel" href="/fr/guides/does-the-martingale-work/"><b>La martingale marche-t-elle ? Les maths du doublement</b><span>La martingale marche-t-elle ? Échelle des mises, bankroll exigée par chaque série de pertes, limites de table et chance de la série qui casse le système.</span></a><a class="promo" href="/fr/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg?v=6cc7d6b3" alt="" width="720" height="960" loading="lazy"><span><small>Garde une trace</small><b>Clubhouse Logbook</b><span>Un suivi de bankroll qui ne flatte pas.</span><em>$12</em></span></a></aside></div>
 
 </div></main>
 <footer class="foot"><div class="wrap">
@@ -133,10 +133,10 @@
 <div data-pane="saved" hidden><h2>Enregistré</h2><p>Tu le retrouveras dans ton compte, sur tous tes appareils.</p><p class="actions"><a class="btn brass" href="/fr/account/">Ouvrir mon compte</a><button type="button" class="btn" data-close>Continuer</button></p></div>
 </div></div></dialog>
 <div class="progress" aria-hidden="true"><i data-progress></i></div>
-<script src="/assets/site.fr.js?v=cd16088a" defer></script>
-<script src="/assets/pieces.js?v=cd16088a" defer></script>
+<script src="/assets/site.fr.js?v=7d412575" defer></script>
+<script src="/assets/pieces.js?v=7d412575" defer></script>
 
-<script src="/assets/account.fr.js?v=cd16088a" defer></script>
+<script src="/assets/account.fr.js?v=7d412575" defer></script>
 
 
 

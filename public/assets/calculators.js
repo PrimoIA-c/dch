@@ -846,13 +846,13 @@
       [].forEach.call(box.querySelectorAll('[data-field]'), function (el) {
         var id = el.getAttribute('data-field'), kind = el.getAttribute('data-kind'), bad = false;
         if (kind === 'num') { v[id] = el.value.trim() === '' ? NaN : parseFloat(el.value.replace(',', '.')); if (el.min !== '' && v[id] < parseFloat(el.min)) v[id] = NaN; bad = !isFinite(v[id]) && !(el.hasAttribute('data-optional') && el.value.trim() === ''); }
-        else if (kind === 'odds') { v[id] = parseOdds(el.value, fmt); bad = !isFinite(v[id]) && !(el.hasAttribute('data-optional') && el.value.trim() === ''); }
+        else if (kind === 'odds') { v[id] = oddsOf(el); bad = !isFinite(v[id]) && !(el.hasAttribute('data-optional') && el.value.trim() === ''); }
         else v[id] = el.value;
         el.setAttribute('aria-invalid', bad ? 'true' : 'false');
       });
       v.res = [].map.call(box.querySelectorAll('[data-res]'), function (el) { return el.value; });
       [].forEach.call(box.querySelectorAll('[data-leg]'), function (el) {
-        var d = parseOdds(el.value, fmt); v.legs.push(d);
+        var d = oddsOf(el); v.legs.push(d);
         el.setAttribute('aria-invalid', isFinite(d) ? 'false' : 'true');
       });
       return v;
@@ -878,27 +878,31 @@
       cell._raf = requestAnimationFrame(step);
     }
     var cur = box.getAttribute('data-cur');
+    function priced(s) { return !cur ? s : cur === '€' ? s.replace(/\$([\d,]*\d(?:\.\d+)?)/g, '$1\u00a0€') : s.replace(/\$/g, cur); }   // the euro stands after the amount, as in the French pages
     function paint(out) {
       var err = out.error || '';
       if (msg) { msg.textContent = err; msg.hidden = !err; }
       [].forEach.call(box.querySelectorAll('[data-r]'), function (row) {
         var id = row.getAttribute('data-r'), cell = row.querySelector('.v'), val = err ? '\u2014' : out[id];
         var obj = val && typeof val === 'object' ? val : { v: val };
-        setText(cell, cur ? String(obj.v == null ? '\u2014' : obj.v).replace(/\$/g, cur) : String(obj.v == null ? '\u2014' : obj.v));
+        setText(cell, priced(String(obj.v == null ? '\u2014' : obj.v)));
         row.hidden = !!obj.hide;
         row.setAttribute('data-tone', obj.tone != null ? obj.tone : row.getAttribute('data-tone0') || '');
         if (obj.cut != null) box.style.setProperty('--cut', Math.max(0, Math.min(1, obj.cut)) * 100 + '%');
       });
       if (out._chart) drawRuin(box.querySelector('[data-chart]'), out._chart);
-      if (out._plot) drawPlot(box.querySelector('[data-plot]'), out._plot);
+      if (out._plot) drawPlot(box.querySelector('[data-plot]'), out._plot, cur);
     }
     // A field that only matters for one choice of a list shows up with that choice.
     function fit() { [].forEach.call(box.querySelectorAll('[data-when]'), function (el) { var w = el.getAttribute('data-when').split('='), by = box.querySelector('[data-field="' + w[0] + '"]'); el.hidden = !!by && by.value !== w[1]; }); }
     function run() { fit(); paint(views[slug](read())); }
 
     // odds format
+    // An odds field keeps the exact price behind the rounded one it shows ("1.909|1.9090909"), until somebody types in it.
+    function oddsOf(el) { var x = (el.getAttribute('data-exact') || '').split('|'); return x[1] && x[0] === el.value ? +x[1] : parseOdds(el.value, fmt); }
+    function setOdds(el, d, f) { el.value = showOdds(d, f); el.setAttribute('data-exact', el.value + '|' + d); }
     function convertAll(to) {
-      oddsInputs().forEach(function (el) { var d = parseOdds(el.value, fmt); if (isFinite(d)) el.value = showOdds(d, to); });
+      oddsInputs().forEach(function (el) { var d = oddsOf(el); if (isFinite(d)) setOdds(el, d, to); });
       fmt = to;
     }
     if (fmtSel) {
@@ -919,7 +923,7 @@
         row.className = withRes ? 'leg pick' : 'leg';
         row.innerHTML = withRes ? '<label><span>' + word + ' ' + n + '</span><input type="text" inputmode="text" autocomplete="off" data-leg id="f-leg' + n + '"></label><select data-res aria-label="Result of ' + word.toLowerCase() + ' ' + n + '">' + (legsBox.getAttribute('data-results') || '').split(',').map(function (o) { o = o.split(':'); return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select>'
           : '<span>' + word + ' ' + n + '</span><input type="text" inputmode="text" autocomplete="off" data-leg id="f-leg' + n + '">';
-        row.querySelector('input').value = showOdds(withRes && word !== 'Leg' ? 3 : amToDec(-110), fmt);
+        setOdds(row.querySelector('input'), /placed:/.test(legsBox.getAttribute('data-results')) ? 3 : amToDec(-110), fmt);
         legsBox.appendChild(row);
       };
       var dropLeg = function () { var rows = legsBox.querySelectorAll('.leg'); legsBox.removeChild(rows[rows.length - 1]); };
@@ -1188,7 +1192,7 @@
   }
 
   // Small charts drawn from a view's `_plot`: a curve, a row of bars, or a grid of percentages.
-  function drawPlot(svg, c) {
+  function drawPlot(svg, c, cur) {
     if (!svg) return;
     var W = 600, H = 220, L = 40, R = 10, T = 14, B = 28, h = '', i, j;
     if (c.type === 'line') {
@@ -1203,7 +1207,7 @@
         h += '<rect class="bar' + (b[2] ? ' ' + b[2] : '') + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, bh).toFixed(1) + '" rx="3"/>';
         h += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 4).toFixed(1) + '" text-anchor="middle">' + (n > 10 && val.length > 5 ? '' : val) + '</text><text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + b[0] + '</text>';
       });
-      h += '<text x="6" y="' + (H - 12) + '">' + (c.unit === '$' ? '$' : '%') + '</text>';
+      h += '<text x="6" y="' + (H - 12) + '">' + (c.unit === '$' ? cur || '$' : '%') + '</text>';
     } else if (c.type === 'grid') {
       var rows = c.cells.length, cols = c.cells[0].length, cw = (W - 70 - R) / cols, ch = (H - 34 - 8) / rows, max = 0;
       c.cells.forEach(function (r) { r.forEach(function (x) { if (x > max) max = x; }); });
