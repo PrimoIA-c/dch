@@ -28,7 +28,7 @@
     var s = doc.createElement('script'); s.src = html.lang === 'fr' ? '/assets/search-fr.js' : root + 'assets/search.js'; s.onload = function () { idx = window.DC_SEARCH || []; done(); }; s.onerror = function () { idx = []; done(); }; doc.head.appendChild(s);
   }
   function score(e, words, q) {
-    var t = fold(e[0]), known = ' ' + fold(e[6] || ''), all = fold(e[0] + ' ' + e[2] + ' ' + e[3] + ' ' + (e[5] || '')) + known, s = q && (known + ' ').indexOf(' ' + q + ' ') === 0 ? 12 : 0;   // the first words of the list in search-words.mjs: this page answers them best
+    var t = fold(e[0]), known = ' ' + fold(e[6] || ''), all = fold(e[0] + ' ' + e[2] + ' ' + e[3] + ' ' + (e[5] || '')) + known, s = q && ((known + ' ').indexOf(' ' + q + ' ') === 0 || (known + ' ').indexOf('| ' + q + ' ') >= 0) ? 12 : 0;   // the first words of the list in search-words.mjs: this page answers them best
     for (var i = 0; i < words.length; i++) { var w = words[i]; if (all.indexOf(w) < 0) return -1; s += t.indexOf(w) === 0 ? 6 : t.indexOf(' ' + w) >= 0 ? 4 : t.indexOf(w) >= 0 ? 3 : known.indexOf(' ' + w) >= 0 ? 4 : 1; }
     return s + (/^\/tools\//.test(e[1]) ? 1.5 : /^\/guides\//.test(e[1]) ? 0.5 : 0);
   }

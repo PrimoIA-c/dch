@@ -80,6 +80,11 @@
       var b = d - 1, f = (b * p - (1 - p)) / b;
       return { full: f, stake: bankroll * Math.max(f, 0) * fraction, evPct: p * b - (1 - p) };
     },
+    // Free bet: what the ticket pays, its average value once the margin is taken out of both prices, and the bet that covers the other side.
+    freeBet: function (amount, d1, d2, stakeBack) {
+      var win = amount * (stakeBack ? d1 : d1 - 1), p = (1 / d1) / (1 / d1 + 1 / d2), h = win / d2;
+      return { win: win, p: p, avg: win * p, share: win * p / amount, hedgeStake: h, locked: win - h };
+    },
     hedge: function (stake, d1, d2) {
       var pay = stake * d1, h = pay / d2, locked = pay - stake - h, ride = stake * (d1 - 1);
       return { hedgeStake: h, locked: locked, ride: ride, giveUp: ride - locked };
@@ -569,6 +574,11 @@
         hstake: money(r.hedgeStake), locked: { v: signed(r.locked), tone: r.locked < 0 ? 'red' : '' },
         nohedge: signed(r.ride), giveup: money(r.giveUp),
       };
+    },
+    'free-bet-calculator': function (v) {
+      if (!ok(v.amount, v.odds, v.other) || v.amount <= 0) return BAD;
+      var r = core.freeBet(v.amount, v.odds, v.other, v.back === 'yes');
+      return { avg: money(r.avg), share: pct(r.share, 1), win: money(r.win), chance: pct(r.p, 1), hstake: money(r.hedgeStake), locked: { v: signed(r.locked), tone: r.locked < 0 ? 'red' : '' } };
     },
     'arbitrage-calculator': function (v) {
       if (!ok(v.a, v.b, v.total)) return BAD;

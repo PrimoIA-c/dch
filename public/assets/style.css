@@ -855,3 +855,11 @@ body.bare.overlay { padding: 0; overflow: hidden; }
 /* A field that cannot be read */
 [data-calc] input[aria-invalid="true"] { border-color: #EF4444; } [data-calc] .control:has(input[aria-invalid="true"]) { border-color: #EF4444; }
 @media (max-width: 40rem) { .demo-tools .pick { padding-inline: .85rem; font-size: .875rem; gap: .4rem; } .demo-panel { padding: 1rem; } }
+
+/* Link to help: at the foot of every page, in the phone menu and under each demo */
+.need { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.1rem; margin-top: 3rem; color: var(--t2); font-size: .9375rem; } .need + .warn { margin-top: 1.5rem; }
+.demo-need { margin-top: 1rem; } .demo-need a { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
+.nav .nav-need { display: none; } @media (max-width: 66rem) { .nav .nav-need { display: flex; } }
+.help-list, main ul.help-list { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; gap: .75rem; } .prose .help-list li, .help-list li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .15rem 1.25rem; margin: 0; padding: 1rem 1.25rem; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); } .help-list li::before { display: none; }
+.help-list b { grid-row: 1 / span 3; color: #fff; } .help-list span { color: var(--t2); font-size: .9375rem; } .help-list li > :not(b) { grid-column: 2; justify-self: start; } .help-list .tel { font: 600 1.25rem/1.6 var(--display); color: #fff; }
+@media (max-width: 40rem) { .prose .help-list li, .help-list li { grid-template-columns: minmax(0, 1fr); } .help-list b { grid-row: auto; } .help-list li > :not(b) { grid-column: 1; } .help-list a { min-height: 2.75rem; display: inline-flex; align-items: center; } }
