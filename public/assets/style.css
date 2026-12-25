@@ -819,3 +819,13 @@ body.bare.overlay { padding: 0; overflow: hidden; }
 .hub-table td.hub-game a { padding: 0; margin: 0; } .demo-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } @media (max-width: 52rem) { .demo-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 64rem) { .hub-head { grid-template-columns: minmax(0, 1fr); } .hub-art { max-width: 26rem; } }
 @media (max-width: 40rem) { .hub-table .wide { display: none; } .hub-table .table th, .hub-table .table td { padding: .6rem .7rem; } .hub-table .table .n { font-size: .8125rem; } .hub-table .table thead th { white-space: normal; } .hub-table .hub-game a { font-size: .875rem; overflow-wrap: anywhere; } .hub-game { gap: .65rem; } .hub-game img { width: 3.75rem; } .hub-art { display: none; } .hub-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hub-stats > div { padding: .85rem 1rem; } .hub-stats dd { font-size: 1.125rem; } .hub-picks { grid-template-columns: minmax(0, 1fr); gap: .75rem; } .hub-picks .demo-tile { flex-direction: row; } .hub-picks .demo-tile img { width: 42%; aspect-ratio: auto; } .hub-links a { min-height: 2.75rem; display: inline-flex; align-items: center; } }
+
+/* Home: the slots first */
+.wrap > .hero.home-calc { padding-right: 0; }
+.wrap.hero-slots { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 3.5rem; padding-right: clamp(1.5rem, 4.4vw, 6rem); } .hero-wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } .hero-wall .demo-tile:nth-child(3n + 2) { translate: 0 1.75rem; } .hero-wall .demo-name { padding: .75rem .9rem .8rem; font-size: .9375rem; }
+.home-first:has(.hero-slots) { padding-bottom: 6rem; }
+@media (max-width: 64rem) { .wrap.hero-slots { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
+@media (max-width: 40rem) { .wrap.hero-slots { padding-right: 1.1rem; gap: 1.5rem; } .hero-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } .hero-wall .demo-tile:nth-child(n) { translate: none; } .home-first:has(.hero-slots) { padding-bottom: 3rem; } .hero-slots .actions { gap: .5rem; } .hero-slots .actions .btn { flex: 0 0 auto; padding-left: 1rem; padding-right: .8rem; gap: .4rem; font-size: .8125rem; white-space: nowrap; } .hero-slots .actions .btn.brass { padding-right: .35rem; } .hero-slots .fact { margin-top: 1rem; font-size: .8125rem; } }
+.home-first ~ .band .head-row > p > a:only-child { white-space: nowrap; }
+/* Petits téléphones : « Connexion » est plus long que « Sign in » */
+@media (max-width: 24rem) { .top .wrap { gap: .35rem; } .top-side { gap: .15rem; } .top .btn, .top .acc-btn { padding-inline: .6rem; font-size: .8125rem; } .top .brand svg { max-width: 8rem; } }
