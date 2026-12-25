@@ -47,10 +47,25 @@
   var core = {
     amToDec: amToDec, decToAm: decToAm, decToFrac: decToFrac, parseOdds: parseOdds, showOdds: showOdds,
 
-    parlay: function (stake, legs, marginPct) {
-      var D = legs.reduce(function (p, d) { return p * d; }, 1);
-      var kept = Math.pow(1 - marginPct / 100, legs.length);
-      return { dec: D, payout: stake * D, profit: stake * D - stake, chance: 1 / D, fair: stake * D / kept, keeps: 1 - kept };
+    // `res`, when given, holds one result per leg: won, void (pushed or cancelled: the leg leaves the ticket) or lost.
+    parlay: function (stake, legs, marginPct, res) {
+      var live = legs.filter(function (d, i) { return !res || res[i] !== 'void'; }), lost = !!res && res.indexOf('lost') >= 0;
+      var D = live.reduce(function (p, d) { return p * d; }, 1), pay = lost ? 0 : stake * D;
+      var kept = Math.pow(1 - marginPct / 100, live.length);
+      return { dec: D, payout: pay, profit: pay - stake, chance: 1 / D, fair: stake * D / kept, keeps: 1 - kept, live: live.length, lost: lost };
+    },
+    // A teaser: every line moves by `points` in your favour and the ticket pays one price. Lines are typed as "-8.5, +2.5, o47.5".
+    teaser: function (text, points) {
+      var legs = [], bad = '';
+      String(text == null ? '' : text).replace(/\u2212/g, '-').split(/[,;\n]+/).forEach(function (s) {
+        s = s.trim(); if (!s) return;
+        var t = /^(over|under|o|u)\s*(\d+(?:\.\d+)?)$/i.exec(s), k = /^(pk|pick|0|[+-]\s*\d+(?:\.\d+)?)$/i.exec(s);
+        if (t) { var o = t[1].charAt(0).toLowerCase(), n = parseFloat(t[2]); legs.push({ type: o, from: n, to: o === 'o' ? n - points : n + points, both: false }); return; }
+        if (!k) { bad = bad || s; return; }
+        var L = /^p/i.test(s) ? 0 : parseFloat(s.replace(/\s+/g, '')), T = L + points;
+        legs.push({ type: 's', from: L, to: T, both: (L < -7 && T > -3) || (L < 3 && T > 7) });
+      });
+      return bad ? { error: 'Cannot read "' + bad.slice(0, 20) + '". Write a spread with its sign, like -8.5 or +2.5, and a total as o47.5 or u47.5.' } : { legs: legs };
     },
     novig: function (prices) {
       var q = prices.map(function (d) { return 1 / d; });
@@ -275,9 +290,21 @@
       var l = lossPct / 100;
       return { left: start * (1 - l), missing: start * l, gain: 1 / (1 - l) - 1 };
     },
+    // Published trading fees, read on 25 December 2026: rate x contracts x price x (1 - price), with the price in dollars.
+    // Kalshi: kalshi.com/fee-schedule. Polymarket: docs.polymarket.com/trading/fees. Polymarket US: docs.polymarket.us/fees.
+    PM_FEES: { 'kalshi': [0.07, 'up'], 'kalshi-mlb': [0.035, 'up'], 'kalshi-rest': [0.0175, 'up'], 'pm-5': [0.05, 'five'], 'pm-1': [0.01, 'five'],
+      'us-1': [0.11, 'even'], 'us-2': [0.10, 'even'], 'us-3': [0.09, 'even'], 'us-4': [0.0695, 'even'], 'none': [0, 'up'] },
+    pmFee: function (venue, contracts, price) {
+      var f = core.PM_FEES[venue]; if (!f) return NaN;
+      var raw = f[0] * contracts * price * (1 - price), cents = raw * 100;
+      if (f[1] === 'up') return Math.ceil(cents - 1e-7) / 100;                       // to the next cent
+      if (f[1] === 'five') return Math.round(raw * 1e5) / 1e5;                        // to 0.00001
+      var low = Math.floor(cents), rest = cents - low;                               // to the nearest cent, a half goes to the even one
+      return (Math.abs(rest - 0.5) < 1e-7 ? low + (low % 2) : Math.round(cents)) / 100;
+    },
     prediction: function (priceCents, stake, p, fees) {
-      var c = priceCents / 100, n = stake / c;
-      return { contracts: n, payout: n, profit: n - stake - fees, implied: c, ev: p * n - stake - fees, kelly: (p - c) / (1 - c), lose: stake + fees };
+      var c = priceCents / 100, n = stake / c, all = n > 0 ? (stake + fees) / n : c;   // `all`: what one contract costs with its fee
+      return { contracts: n, payout: n, profit: n - stake - fees, implied: c, even: all, ev: p * n - stake - fees, kelly: all < 1 ? (p - all) / (1 - all) : 0, lose: stake + fees };
     },
     // ---- slot maths: 5 reels, 3 rows, fixed lines from the left, wild on reels 2 to 5, scatter anywhere ----
     SLOT_LINES: [[2,2,2,2,2],[1,1,1,1,1],[3,3,3,3,3],[1,2,3,2,1],[3,2,1,2,3],[1,1,2,3,3],[3,3,2,1,1],[2,1,1,1,2],[2,3,3,3,2],[1,2,2,2,1],[3,2,2,2,3],[2,1,2,3,2],[2,3,2,1,2],[1,2,1,2,1],[3,2,3,2,3],[2,2,1,2,2],[2,2,3,2,2],[1,1,3,1,1],[3,3,1,3,3],[1,3,3,3,1]],
@@ -487,12 +514,26 @@
   var views = {
     'parlay-calculator': function (v) {
       if (!ok(v.stake, v.margin) || v.legs.some(function (d) { return !isFinite(d); })) return BAD;
-      var r = core.parlay(v.stake, v.legs, v.margin);
+      var r = core.parlay(v.stake, v.legs, v.margin, v.res), out = v.legs.length - r.live;
       return {
-        payout: money(r.payout), profit: money(r.profit),
-        odds: showOdds(r.dec, v.fmt) + (v.fmt === 'decimal' ? '' : ' (' + showOdds(r.dec, 'decimal') + ' decimal)'),
-        chance: pct(r.chance, r.chance < 0.01 ? 2 : 1), fair: money(r.fair),
+        payout: money(r.payout), profit: r.lost ? { v: signed(r.profit), tone: 'red' } : money(r.profit),
+        counted: { v: r.lost ? 'A leg lost, so the ticket loses' : !r.live ? 'None. The stake comes back' : r.live + ' of ' + v.legs.length + (r.live === 1 ? ', paid as a single bet' : ''), hide: !r.lost && !out },
+        odds: showOdds(r.dec, v.fmt) + (v.fmt === 'decimal' || !r.live ? '' : ' (' + showOdds(r.dec, 'decimal') + ' decimal)'),
+        chance: { v: pct(r.chance, r.chance < 0.01 ? 2 : 1), hide: r.lost || !r.live }, fair: { v: money(r.fair), hide: r.lost || !r.live },
         keeps: { v: pct(r.keeps) + ' of your stake', cut: r.keeps },
+      };
+    },
+    'teaser-calculator': function (v) {
+      if (!ok(v.stake, v.price, v.points, v.p) || v.stake <= 0 || v.points <= 0 || v.p < 0 || v.p > 100) return BAD;
+      var t = core.teaser(v.lines, v.points); if (t.error) return t;
+      var n = t.legs.length; if (n < 2) return { error: 'A teaser needs at least two lines, separated by commas.' };
+      var line = function (l) { var x = num(Math.abs(l.to), l.to % 1 ? (l.to * 2 % 1 ? 2 : 1) : 0); return l.type === 's' ? (l.to > 0 ? '+' : l.to < 0 ? '-' : '') + (l.to === 0 ? 'PK' : x) : (l.type === 'o' ? 'over ' : 'under ') + (l.to < 0 ? '-' : '') + x; };
+      var need = Math.pow(1 / v.price, 1 / n), hit = Math.pow(v.p / 100, n), e = core.ev(v.price, hit, v.stake), both = t.legs.filter(function (l) { return l.both; }).length, sp = t.legs.filter(function (l) { return l.type === 's'; }).length;
+      return {
+        payout: money(v.stake * v.price), profit: money(v.stake * (v.price - 1)), lines: t.legs.map(line).join(', '),
+        need: pct(need, 2) + ' per leg', each: showOdds(1 / need, v.fmt),
+        keys: { v: both + ' of ' + sp, hide: !sp }, chance: pct(hit, 1),
+        ev: { v: signed(e.ev), tone: e.ev < -0.004 ? 'red' : '' },
       };
     },
     'no-vig-calculator': function (v) {
@@ -755,10 +796,12 @@
       return { left: money(r.left), missing: money(r.missing), gain: '+' + pct(r.gain) };
     },
     'prediction-market-calculator': function (v) {
-      if (!ok(v.price, v.stake, v.p, v.fees) || v.price <= 0 || v.price >= 100) return BAD;
-      var r = core.prediction(v.price, v.stake, v.p / 100, v.fees);
+      if (!ok(v.price, v.stake, v.p) || v.price <= 0 || v.price >= 100 || v.stake < 0) return BAD;
+      var own = !core.PM_FEES[v.venue], fee = own ? v.fees : core.pmFee(v.venue, v.stake / (v.price / 100), v.price / 100);
+      if (!ok(fee) || fee < 0) return BAD;
+      var r = core.prediction(v.price, v.stake, v.p / 100, fee);
       return {
-        contracts: num(r.contracts, 2), payout: money(r.payout), profit: signed(r.profit), implied: pct(r.implied, 0),
+        contracts: num(r.contracts, 2), payout: money(r.payout), profit: signed(r.profit), fee: money(fee), implied: pct(r.implied, v.price % 1 ? 1 : 0), even: pct(r.even, 2),
         ev: { v: signed(r.ev), tone: r.ev < -0.004 ? 'red' : '' },
         kelly: r.kelly > 0 ? pct(r.kelly) : '0%, you have no edge at this price', lose: money(r.lose),
       };
@@ -839,7 +882,9 @@
       if (out._chart) drawRuin(box.querySelector('[data-chart]'), out._chart);
       if (out._plot) drawPlot(box.querySelector('[data-plot]'), out._plot);
     }
-    function run() { paint(views[slug](read())); }
+    // A field that only matters for one choice of a list shows up with that choice.
+    function fit() { [].forEach.call(box.querySelectorAll('[data-when]'), function (el) { var w = el.getAttribute('data-when').split('='), by = box.querySelector('[data-field="' + w[0] + '"]'); el.hidden = !!by && by.value !== w[1]; }); }
+    function run() { fit(); paint(views[slug](read())); }
 
     // odds format
     function convertAll(to) {
@@ -864,7 +909,7 @@
         row.className = withRes ? 'leg pick' : 'leg';
         row.innerHTML = withRes ? '<label><span>' + word + ' ' + n + '</span><input type="text" inputmode="text" autocomplete="off" data-leg id="f-leg' + n + '"></label><select data-res aria-label="Result of ' + word.toLowerCase() + ' ' + n + '">' + (legsBox.getAttribute('data-results') || '').split(',').map(function (o) { o = o.split(':'); return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select>'
           : '<span>' + word + ' ' + n + '</span><input type="text" inputmode="text" autocomplete="off" data-leg id="f-leg' + n + '">';
-        row.querySelector('input').value = showOdds(withRes ? 3 : amToDec(-110), fmt);
+        row.querySelector('input').value = showOdds(withRes && word !== 'Leg' ? 3 : amToDec(-110), fmt);
         legsBox.appendChild(row);
       };
       var dropLeg = function () { var rows = legsBox.querySelectorAll('.leg'); legsBox.removeChild(rows[rows.length - 1]); };
@@ -913,9 +958,11 @@
         var i = kv.indexOf('='); if (i < 0) return; var k = decodeURIComponent(kv.slice(0, i)), val = kv.slice(i + 1);
         if (k === 'legs') { legs = val.split(',').map(decodeURIComponent); return; } if (k === 'res') { res = val.split(','); return; }
         var el = box.querySelector('[data-field="' + k.replace(/[^a-zA-Z0-9_-]/g, '') + '"]'); if (!el || el.tagName === 'TEXTAREA') return;
-        val = decodeURIComponent(val).slice(0, 40);
+        val = decodeURIComponent(val).slice(0, 160);
         if (el.tagName === 'SELECT') { if ([].some.call(el.options, function (o) { return o.value === val; })) { el.value = val; if (k === 'fmt') fmt = val; if (k === 'type') el.dispatchEvent(new Event('change')); } } else el.value = val;
       });
+      // Links made before the fee schedules were built in carry a typed fee and no platform.
+      var venue = box.querySelector('[data-field="venue"]'); if (venue && /(^|&)fees=/.test(q) && !/(^|&)venue=/.test(q)) venue.value = 'own';
       if (legs && legApi) { while (legApi.count() < Math.min(legs.length, legApi.max)) legApi.add(); while (legApi.count() > Math.max(legs.length, legApi.min)) legApi.drop(); legApi.sync(); [].forEach.call(box.querySelectorAll('[data-leg]'), function (el, i) { if (legs[i] != null) el.value = legs[i].slice(0, 16); }); }
       if (res) [].forEach.call(box.querySelectorAll('[data-res]'), function (el, i) { if (res[i] && [].some.call(el.options, function (o) { return o.value === res[i]; })) el.value = res[i]; });
     }
@@ -1012,16 +1059,20 @@
     host.appendChild(bar);
     function addRow(name, bet, pay) {
       var r = document.createElement('div'); r.className = 'hunt-row';
-      r.innerHTML = '<input type="text" aria-label="Slot name" placeholder="Slot name" maxlength="60"><input type="number" aria-label="Bet" min="0" step="0.1" inputmode="decimal"><input type="number" aria-label="Payout" min="0" step="0.01" inputmode="decimal" placeholder="unopened"><output></output><button type="button" aria-label="Remove this bonus" data-h="del">\u00d7</button>';
+      r.innerHTML = '<input type="text" aria-label="Slot name" placeholder="Slot name" maxlength="60"><input type="number" aria-label="Bet" min="0" step="0.1" inputmode="decimal"><input type="number" aria-label="Payout" min="0" step="0.01" inputmode="decimal" placeholder="unopened"><output></output><small aria-hidden="true">Bet</small><small aria-hidden="true">Payout</small><small aria-hidden="true">Multiplier</small><button type="button" aria-label="Remove this bonus" data-h="del">\u00d7</button>';
       var i = r.querySelectorAll('input'); i[0].value = name || ''; i[1].value = bet == null ? '' : bet; i[2].value = pay == null ? '' : pay;
       list.appendChild(r); return r;
     }
     function rows() { return [].map.call(list.children, function (r) { var i = r.querySelectorAll('input'); return { el: r, name: i[0].value.replace(/[;\n\t]/g, ' ').trim(), bet: i[1].value.trim(), pay: i[2].value.trim() }; }); }
+    // The stream overlay (/overlay/bonus-hunt/) reads the saved hunt and is told of every change.
+    var air = typeof BroadcastChannel === 'function' ? new BroadcastChannel(SAVE) : null, now = '';
+    if (air) air.onmessage = function (e) { if (e.data && e.data.hello) air.postMessage(now); };
     function sync(andRun) {
       var all = rows();
       all.forEach(function (r) { var b = parseFloat(r.bet), p = parseFloat(r.pay); r.el.querySelector('output').textContent = b > 0 && p >= 0 ? num(p / b, 1) + 'x' : ''; });
       area.value = all.filter(function (r) { return r.name || r.bet || r.pay; }).map(function (r) { return (r.name || 'Slot') + '; ' + r.bet + '; ' + r.pay; }).join('\n');
-      store(SAVE, JSON.stringify({ rows: area.value, start: startEl.value, kept: keptEl.value }));
+      now = JSON.stringify({ rows: area.value, start: startEl.value, kept: keptEl.value });
+      store(SAVE, now); if (air) air.postMessage(now);
       if (andRun) run();
     }
     area.value.split(/\n/).forEach(function (line) { var p = line.split(/\s*;\s*/); if (line.trim()) addRow(p[0], p[1], p[2] === '' ? null : p[2]); });
@@ -1046,6 +1097,13 @@
       }
     });
     sync(true);
+    // The address of the overlay follows the three choices next to it.
+    var panel = document.querySelector('[data-stream]'); if (!panel) return;
+    var adr = panel.querySelector('#overlay-address'), base = adr.value.split('#')[0], pick = panel.querySelectorAll('[data-ov]');
+    function address(bg) { return '#' + [].map.call(pick, function (el) { return el.getAttribute('data-ov') + '=' + encodeURIComponent(el.value); }).join('&') + (bg ? '&bg=' + bg : ''); }
+    function refresh() { adr.value = base + address(); }
+    [].forEach.call(pick, function (el) { el.addEventListener('change', refresh); }); refresh();
+    panel.querySelector('[data-open-overlay]').addEventListener('click', function () { window.open(this.getAttribute('data-open-overlay') + address('green'), 'dc-overlay', 'width=480,height=640'); });
   }
   function bench(box, read) {
     var go = box.querySelector('[data-sim]'), svg = box.querySelector('[data-chart]'), note = box.querySelector('[data-simnote]'), busy = false, token = 0;
