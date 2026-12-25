@@ -829,3 +829,11 @@ body.bare.overlay { padding: 0; overflow: hidden; }
 .home-first ~ .band .head-row > p > a:only-child { white-space: nowrap; }
 /* Petits téléphones : « Connexion » est plus long que « Sign in » */
 @media (max-width: 24rem) { .top .wrap { gap: .35rem; } .top-side { gap: .15rem; } .top .btn, .top .acc-btn { padding-inline: .6rem; font-size: .8125rem; } .top .brand svg { max-width: 8rem; } }
+
+/* The two gauges: Return in gold, Thrills from green to red */
+.gauges { padding: 1.1rem 0 1rem; border-bottom: 1px solid var(--line); } .gauge + .gauge { margin-top: 1.1rem; }
+.gauge > p:first-child { display: flex; justify-content: space-between; align-items: baseline; margin: 0; color: #fff; } .gauge b { font: 600 .9375rem/1.2 var(--display); } .gauge span { font: 600 1.5rem/1 var(--display); font-variant-numeric: tabular-nums; } .gauge span small { font-size: .8125rem; color: var(--t3); font-weight: 500; } .demo-facts .gauge > p:first-child { font-size: 1rem; }
+.gauge svg { display: block; width: 100%; height: .5rem; margin-top: .55rem; border-radius: 99px; } .gauge rect:first-child { fill: rgba(255, 255, 255, .09); } .demo-facts .gauge > p:last-child { margin: .5rem 0 0; line-height: 1.45; color: var(--t2); } .gauge i { font-style: normal; font-weight: 600; color: #fff; } .gauges > a { display: inline-block; margin-top: .9rem; font-size: .8125rem; }
+.ret { --c: var(--gold); } .th1 { --c: #4ADE80; } .th2 { --c: #F1CA4B; } .th3 { --c: #F97316; } .th4 { --c: #EF4444; } .gauge rect + rect { fill: var(--c); }
+.demo-name em { display: inline-flex; align-items: center; gap: .4rem; margin-top: .45rem; font: 500 .8125rem/1.2 var(--body); color: var(--t2); } .demo-name em::before, .chips.thrill button::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--c); }
+.chips.thrill { align-items: center; margin-top: .75rem; } .chips.thrill > span { font-size: .875rem; color: var(--t3); margin-right: .25rem; } .chips.thrill button { display: inline-flex; align-items: center; gap: .45rem; } #gauges { scroll-margin-top: 6rem; }

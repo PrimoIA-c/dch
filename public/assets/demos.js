@@ -26,11 +26,11 @@
 
   var filter = doc.querySelector('[data-demo-filter]');
   if (filter) {
-    var tiles = [].slice.call(doc.querySelectorAll('.demo-tile')), chips = [].slice.call(doc.querySelectorAll('[data-demo-studio]')), none = doc.querySelector('[data-demo-none]'), studio = '', more = doc.querySelector('[data-demo-more]'), FIRST = 36, open = tiles.length <= FIRST;
+    var tiles = [].slice.call(doc.querySelectorAll('.demo-tile')), chips = [].slice.call(doc.querySelectorAll('[data-demo-studio]')), none = doc.querySelector('[data-demo-none]'), studio = '', thrills = [].slice.call(doc.querySelectorAll('[data-demo-thrill]')), thrill = '', more = doc.querySelector('[data-demo-more]'), FIRST = 36, open = tiles.length <= FIRST;
     var apply = function () {
-      var words = filter.value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0, cut = !open && !studio && !words.length;
+      var words = filter.value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0, cut = !open && !studio && !thrill && !words.length;
       tiles.forEach(function (t) {
-        var ok = (!studio || t.getAttribute('data-studio') === studio) && words.every(function (w) { return t.getAttribute('data-text').indexOf(w) >= 0; });
+        var ok = (!studio || t.getAttribute('data-studio') === studio) && (!thrill || t.getAttribute('data-thrill') === thrill) && words.every(function (w) { return t.getAttribute('data-text').indexOf(w) >= 0; });
         if (ok) n++; t.hidden = !ok || (cut && n > FIRST);
       });
       none.hidden = n > 0; more.hidden = !cut;
@@ -38,6 +38,8 @@
     more.querySelector('button').addEventListener('click', function () { open = true; apply(); tiles[FIRST].focus(); });
     apply();
     filter.addEventListener('input', apply);
+    // a second click on the same level shows every game again
+    thrills.forEach(function (c) { c.addEventListener('click', function () { var v = c.getAttribute('data-demo-thrill'); thrill = thrill === v ? '' : v; thrills.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-demo-thrill') === thrill ? 'true' : 'false'); }); apply(); }); });
     chips.forEach(function (c) { c.addEventListener('click', function () { studio = c.getAttribute('data-demo-studio'); chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); }); apply(); }); });
   }
 })();
