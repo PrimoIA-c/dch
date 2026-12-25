@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-root="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bankroll management: units, Kelly and risk of ruin</title>
+<meta name="description" content="Bankroll management in betting, with numbers: how big a unit should be, what the Kelly formula says to stake, and how unit size sets your risk of ruin.">
+<link rel="canonical" href="https://degenclubhouse.com/guides/bankroll-management/">
+<meta property="og:site_name" content="Degen Clubhouse">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bankroll management: units, Kelly and risk of ruin">
+<meta property="og:description" content="Bankroll management in betting, with numbers: how big a unit should be, what the Kelly formula says to stake, and how unit size sets your risk of ruin.">
+<meta property="og:url" content="https://degenclubhouse.com/guides/bankroll-management/">
+<meta property="og:image" content="https://degenclubhouse.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Degen Clubhouse: a parlay calculator showing the payout in gold and the share of the house in red">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0D15">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Degen Clubhouse guides" href="https://degenclubhouse.com/guides/feed.xml">
+<link rel="stylesheet" href="/assets/style.css?v=68553473">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Bankroll management: units, Kelly and risk of ruin","description":"Bankroll management in betting, with numbers: how big a unit should be, what the Kelly formula says to stake, and how unit size sets your risk of ruin.","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":"https://degenclubhouse.com/guides/bankroll-management/","author":{"@type":"Organization","name":"Degen Clubhouse","url":"https://degenclubhouse.com/"},"publisher":{"@type":"Organization","name":"Degen Clubhouse"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://degenclubhouse.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://degenclubhouse.com/guides/"},{"@type":"ListItem","position":3,"name":"Bankroll management: units, Kelly and risk of ruin","item":"https://degenclubhouse.com/guides/bankroll-management/"}]}</script>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient>
+<linearGradient id="g-fire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A4F"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+<linearGradient id="g-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9C2D8"/></linearGradient>
+<linearGradient id="g-j" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+<linearGradient id="g-q" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<linearGradient id="g-k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93C5FD"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+<linearGradient id="g-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDA4AF"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+<linearGradient id="g-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3046"/><stop offset="1" stop-color="#141722"/></linearGradient>
+</defs><symbol id="s-J" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#0A5A54">J</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-j)">J</text></symbol><symbol id="s-Q" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#4C1D95">Q</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-q)">Q</text></symbol><symbol id="s-K" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#1E3A8A">K</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-k)">K</text></symbol><symbol id="s-A" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#881337">A</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-a)">A</text></symbol><symbol id="s-DI" viewBox="0 0 96 96"><g transform="rotate(-10 48 48)"><rect x="18" y="22" width="60" height="60" rx="14" fill="#6B7590"/><rect x="18" y="16" width="60" height="60" rx="14" fill="url(#g-ice)"/><g fill="#141722"><circle cx="34" cy="32" r="5.500"/><circle cx="62" cy="32" r="5.500"/><circle cx="48" cy="46" r="5.500"/><circle cx="34" cy="60" r="5.500"/><circle cx="62" cy="60" r="5.500"/></g></g></symbol><symbol id="s-CH" viewBox="0 0 96 96"><circle cx="48" cy="51" r="36" fill="#9A2A12"/><circle cx="48" cy="47" r="36" fill="url(#g-fire)"/><circle cx="48" cy="47" r="30.500" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="12 12" opacity=".95"/><circle cx="48" cy="47" r="21" fill="#141722"/><g transform="translate(48 46) scale(0.95)" fill="url(#g-gold)"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></symbol><symbol id="s-CR" viewBox="0 0 96 96"><path d="M12 78V34l18 15 18-29 18 29 18-15v44z" fill="#8A5A0C"/><path d="M12 73V30l18 15 18-29 18 29 18-15v43z" fill="url(#g-gold)"/><rect x="12" y="62" width="72" height="11" fill="#B67A14"/><circle cx="48" cy="52" r="6" fill="#EF4444"/><circle cx="28" cy="56" r="4" fill="#fff" opacity=".9"/><circle cx="68" cy="56" r="4" fill="#fff" opacity=".9"/><circle cx="12" cy="30" r="5" fill="#FBE58A"/><circle cx="48" cy="16" r="5" fill="#FBE58A"/><circle cx="84" cy="30" r="5" fill="#FBE58A"/></symbol><symbol id="s-S7" viewBox="0 0 96 96"><path d="M16 15h66v15L52 90H27l27-56H16z" fill="#7F1D1D"/><path d="M16 10h66v15L52 85H27l27-56H16z" fill="url(#g-fire)" stroke="#FBE58A" stroke-width="3" stroke-linejoin="round"/><path d="M23 17h52" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".7"/></symbol><symbol id="s-WILD" viewBox="0 0 96 96"><path d="M48 7 81 18v26c0 19-14 31-33 38C29 75 15 63 15 44V18z" fill="#8A5A0C"/><path d="M48 4 81 15v26c0 19-14 31-33 38C29 72 15 60 15 41V15z" fill="url(#g-gold)"/><path d="M48 12 73 20.500v20.500c0 14-10.500 23.500-25 29.500-14.500-6-25-15.500-25-29.500V20.500z" fill="url(#g-night)"/><g transform="translate(48 34) scale(1.05)" fill="url(#g-gold)"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g><rect x="12" y="60" width="72" height="21" rx="10.500" fill="url(#g-gold)"/><text x="48" y="75" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="12.500" letter-spacing="1.500" fill="#141722">WILD</text></symbol><symbol id="s-SCAT" viewBox="0 0 96 96"><circle cx="48" cy="42" r="34" fill="#4C1D95"/><circle cx="48" cy="39" r="34" fill="url(#g-q)"/><circle cx="48" cy="39" r="27" fill="url(#g-night)"/><g transform="rotate(-40 48 39)"><path d="M46 35h34v8h-5v8h-7v-8h-4v6h-7v-6H46z" fill="url(#g-gold)"/><circle cx="35" cy="39" r="13" fill="url(#g-gold)"/><circle cx="32.500" cy="39" r="5" fill="#141722"/></g><rect x="12" y="68" width="72" height="21" rx="10.500" fill="url(#g-fire)"/><text x="48" y="83" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="12.500" letter-spacing="1.500" fill="#fff">BONUS</text></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="m-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs><path d="M24 4.500 43 19.800V39.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V19.800Z" fill="url(#m-gold)" stroke="url(#m-gold)" stroke-width="2.500" stroke-linejoin="round"/><g transform="translate(24 27.5) scale(0.8)" fill="#0B0D15"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></svg><span>Degen <b>Clubhouse</b></span></a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Calculators</a><a href="/studio/">Studio</a><a href="/guides/" aria-current="page">Guides</a><a href="/glossary/">Glossary</a></nav>
+<div class="top-side"><button class="search-btn" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button><a class="age" href="/play-safe/" title="Adults only. Play safe.">18+</a><a class="btn brass small" href="/tools/slot-rtp-calculator/">Free slot RTP tool</a></div>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="/guides/">Guides</a></p>
+<h1>Bankroll management: units, Kelly and risk of ruin</h1><p class="lead">Bankroll management does not make a losing bettor win. It decides how long the money lasts and whether a winning bettor survives long enough to be paid.</p>
+<div class="section with-aside"><article class="prose printed">
+<h2 id="what-is-bankroll-management">What is bankroll management?</h2>
+<p>Bankroll management is deciding how much money you can afford to lose at betting, keeping it apart from everything else, and staking a small fixed share of it on each bet, usually 1% to 2%. It does not make a losing bettor win. It decides how long the money lasts and whether a winning bettor survives long enough to be paid.</p>
+<h2 id="bet-in-units">Bet in units</h2>
+<p>A bankroll is money set aside for betting that you can lose without it touching rent, bills or savings. A unit is a fixed slice of it, commonly 1% to 2%. With $1,000 and 2% units, a standard bet is $20.</p>
+<p>Units do two jobs. They stop a single result from doing real damage, and they make your record readable. “Up 14 units” means the same thing at any bankroll.</p>
+<p>The size of the slice is what protects you. Ten losses in a row with $20 units leaves $800 of the $1,000. With $50 units it leaves $500. With $100 units it leaves nothing.</p>
+<h3>Flat staking or percentage staking</h3>
+<p>Flat staking keeps the unit at the same dollar amount: $20 every bet. Percentage staking recalculates it from the current bankroll: 2% of whatever is left. After ten straight losses, the flat bettor has $800 and still stakes $20. The percentage bettor has $817.07 and stakes $16.34. Percentage staking cannot reach zero, and it slows down exactly when results are bad.</p>
+<h3>How to set up a bankroll</h3>
+<ol>
+<li>Fix the amount. It should be money whose loss changes nothing else in your month.</li>
+<li>Choose the unit: 1% if you are cautious or new, 2% at most.</li>
+<li>Record every bet in units, with the price you took.</li>
+<li>Resize the unit on a schedule, for example monthly, not after a good or bad night.</li>
+</ol>
+<h2 id="how-much-to-bet-the-kelly-formula">How much to bet: the Kelly formula</h2>
+<p>The <a class="term" href="/glossary/#kelly-criterion" title="A formula for the stake that grows a bankroll fastest, given the odds and your true chance of winning. Most people who use it bet half or less of what it says.">Kelly criterion</a> answers a narrow question: given the odds and your true chance of winning, what stake grows the bankroll fastest? The formula is (b × p − q) ÷ b, with b the profit per unit staked, p the chance of winning and q the chance of losing. It comes from a 1956 paper by J. L. Kelly Jr. in the Bell System Technical Journal.</p>
+<p>At even money with a 52% chance, Kelly says 4% of bankroll. At 50% it says zero. Below that it says do not bet, which is the answer for most bets most people make.</p>
+<h3>Kelly examples on a $1,000 bankroll</h3>
+<ul>
+<li><strong>Even money, 52% chance.</strong> (1 × 0.52 − 0.48) ÷ 1 = 4%. The stake is $40.</li>
+<li><strong>-110, 55% chance.</strong> Here b is 0.909. (0.909 × 0.55 − 0.45) ÷ 0.909 = 5.5%. The stake is $55. Half Kelly is $27.50 and quarter Kelly $13.75.</li>
+<li><strong>+150, 45% chance.</strong> (1.5 × 0.45 − 0.55) ÷ 1.5 = 8.3%. The stake is $83.33.</li>
+</ul>
+<p>The catch is that nobody knows their true chance of winning. Overestimate it and full Kelly overbets badly. Half Kelly and quarter Kelly exist for that reason: they give up some growth to survive your own optimism.</p>
+<p>The trade is a fair one. In the even-money example, staking half of Kelly, 2%, keeps 75% of the growth rate. Staking double, 8%, brings the growth rate to about zero. And suppose you believe you win 57% at -110 when the truth is 53%. Kelly on your belief says 9.7%, $97. Kelly on the truth says 1.3%, $13. At 9.7% a bankroll shrinks over time, even though every bet has a real edge.</p>
+<p>The <a href="/tools/kelly-criterion-calculator/">Kelly criterion calculator</a> works out the stake for any price, and <a href="/guides/kelly-criterion-explained/">the Kelly criterion explained</a> goes through the reasoning.</p>
+<h2 id="respect-variance">Respect variance</h2>
+<p>A real edge does not arrive on schedule. A bettor who wins 53% of bets at -110 has an edge of about 1.2% per bet, which is good. Over 1,000 bets the average result is about +12 units. The spread around that average is roughly 30 units either way.</p>
+<p>So the same skilled bettor can be up 40 units or down 20 after a thousand bets, and with a small bankroll can be wiped out before the average shows. That outcome has a name, <a class="term" href="/glossary/#risk-of-ruin" title="The chance of losing an entire bankroll before the edge has time to show.">risk of ruin</a>, and the only defences are a deeper bankroll or smaller stakes.</p>
+<p>Losing runs are part of the same picture. Over 1,000 bets, a 53% winner has a 72% chance of losing eight in a row at least once, and a 24% chance of losing ten in a row. The <a href="/tools/losing-streak-calculator/">losing streak calculator</a> gives the figure for any win rate.</p>
+<h2 id="risk-of-ruin-by-unit-size">Risk of ruin by unit size</h2>
+<p>The table shows how often a bankroll is gone within 1,000 bets at -110, staking one flat unit each time. Each figure comes from 200,000 simulated runs. One column is the 53% winner. The other is a bettor who wins half the time and so pays the full margin.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Unit size</th><th class="n">Bankroll in units</th><th class="n">53% winner goes broke</th><th class="n">50% bettor goes broke</th></tr></thead>
+<tbody>
+<tr><td>10% of bankroll</td><td class="n">10</td><td class="n">65%</td><td class="n">97%</td></tr>
+<tr><td>5% of bankroll</td><td class="n">20</td><td class="n">39%</td><td class="n">91%</td></tr>
+<tr><td>2% of bankroll</td><td class="n">50</td><td class="n">5%</td><td class="n">56%</td></tr>
+<tr><td>1% of bankroll</td><td class="n">100</td><td class="n">under 0.1%</td><td class="n">5%</td></tr>
+</tbody>
+</table></div>
+<p>Two readings. A winning bettor on 10% units goes broke about two times in three: the edge is real and the stakes still sink it. And small units do not rescue a bettor without an edge. They slow the loss down. At 50% and -110, each $20 bet costs about 91 cents on average, so 500 bets cost about $455 whatever the unit plan. Try your own numbers in the <a href="/tools/risk-of-ruin-calculator/">risk of ruin calculator</a>.</p>
+<h2 id="why-losses-are-harder-to-win-back">Why losses are harder to win back</h2>
+<p>A loss shrinks the base you rebuild from. Lose 20% of a bankroll and you need a 25% gain to get back. Lose 50% and you need 100%. Lose 75% and you need 300%. Small units keep you in the part of that curve where recovery is realistic. The <a href="/tools/loss-recovery-calculator/">loss recovery calculator</a> shows the gain needed after any drawdown.</p>
+<h2 id="what-it-cannot-do">What it cannot do</h2>
+<p>No staking plan turns a negative edge positive. Doubling after losses, raising stakes when “due”, and every other progression rearrange when you lose. They do not change how much. If the price is against you, the best stake is small, and the sound reason to place it is that you enjoy the game.</p>
+<p>Doubling shows the problem in numbers. Start at $10 and double after each loss. After seven losses you are down $1,270 and the next bet is $1,280, placed to end $10 ahead. Seven coin-flip losses in a row is a 1 in 128 event at any given moment. Over 200 bets it happens at least once 54% of the time.</p>
+<h2 id="common-bankroll-mistakes">Common bankroll mistakes</h2>
+<ul>
+<li><strong>Units that are too big.</strong> At 5% or more, ordinary losing runs end the bankroll, as the table shows.</li>
+<li><strong>Raising the stake to win it back.</strong> A larger bet after a loss carries the same edge as any other bet, on more money.</li>
+<li><strong>Resizing only upward.</strong> If units grow after a good month, they should shrink after a bad one. A unit is a share of the bankroll you have now.</li>
+<li><strong>Full Kelly on a guess.</strong> The formula is exact and your probability is not.</li>
+<li><strong>Topping up from money that had another job.</strong> Once that happens the bankroll has stopped being a limit. The <a href="/play-safe/">play safe page</a> lists tools and support for that situation.</li>
+</ul>
+<h2 id="questions">Questions</h2>
+<h3>How much of my bankroll should I bet?</h3>
+<p>One unit of 1% to 2% per bet is the common range. If you have a measured edge, a fraction of the Kelly stake is the upper bound. Staking more than full Kelly lowers long-run growth and raises the risk of going broke.</p>
+<h3>What is a unit in betting?</h3>
+<p>A fixed share of your bankroll used as the standard stake. With $1,000 and 2% units, one unit is $20. Records kept in units can be compared across bankrolls of any size.</p>
+<h3>How big should a betting bankroll be?</h3>
+<p>No bigger than an amount you could lose completely. In units, the table above is the guide: 50 units still fails a 53% winner about 1 time in 20 over 1,000 bets, and 100 units almost never does.</p>
+<h3>Does bankroll management beat the house edge?</h3>
+<p>No. It changes how long the money lasts and how rough the ride is. The expected cost per dollar staked is set by the price, and no staking plan alters it.</p>
+<h2>Sources</h2><ul><li><a href="https://homepage.sns.it/marmi/esameIUE/kelly.pdf" rel="noopener">Bell System Technical Journal: J. L. Kelly Jr., “A New Interpretation of Information Rate” (1956)</a></li></ul>
+<div class="box"><p><strong>Run it yourself.</strong> Enter your bankroll in units, your win rate and the odds you bet at. The calculator plays the run 2,000 times and reports how often the bankroll hits zero.</p><p><a class="btn" href="/tools/risk-of-ruin-calculator/">Open the risk of ruin calculator</a></p></div>
+<p class="crumbs">Published 24 December 2026.</p>
+</article>
+<aside class="aside"><h2>On this page</h2><ul class="minor toc"><li><a href="#what-is-bankroll-management">What is bankroll management?</a></li><li><a href="#bet-in-units">Bet in units</a></li><li><a href="#how-much-to-bet-the-kelly-formula">How much to bet: the Kelly formula</a></li><li><a href="#respect-variance">Respect variance</a></li><li><a href="#risk-of-ruin-by-unit-size">Risk of ruin by unit size</a></li><li><a href="#why-losses-are-harder-to-win-back">Why losses are harder to win back</a></li><li><a href="#what-it-cannot-do">What it cannot do</a></li><li><a href="#common-bankroll-mistakes">Common bankroll mistakes</a></li><li><a href="#questions">Questions</a></li></ul><h2>The calculator</h2><a class="rel" href="/tools/risk-of-ruin-calculator/"><b>Risk of ruin calculator</b><span>How likely am I to go broke before the edge shows up?</span></a><h2>More guides</h2><a class="rel" href="/guides/risk-of-ruin-explained/"><b>Risk of ruin: the chance of losing your whole bankroll</b><span>Risk of ruin explained: the even-money formula, where it stops working, and simulated tables by bankroll size, edge and price, plus losing streaks.</span></a><a class="rel" href="/guides/pot-odds-explained/"><b>Pot odds explained: when a call is worth it</b><span>Pot odds explained with the formula, an outs chart, the rule of 2 and 4 against exact figures, and worked hands in dollars with the EV of each call.</span></a><a class="rel" href="/guides/does-the-martingale-work/"><b>Does the martingale work? The maths of doubling up</b><span>Does the martingale work? See the stake ladder, the bankroll each losing run needs, what table limits do and the chance of the run that breaks the system.</span></a><a class="promo" href="/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg" alt="" width="720" height="960" loading="lazy"><span><small>Keep the record</small><b>Clubhouse Logbook</b><span>A bankroll tracker that does not flatter.</span><em>$12</em></span></a></aside></div>
+
+</div></main>
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="m-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs><path d="M24 4.500 43 19.800V39.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V19.800Z" fill="url(#m-gold)" stroke="url(#m-gold)" stroke-width="2.500" stroke-linejoin="round"/><g transform="translate(24 27.5) scale(0.8)" fill="#0B0D15"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></svg><span>Degen <b>Clubhouse</b></span></a><p style="margin-top:.8rem;max-width:22rem">Calculators for people who bet on everything. Kits for people who would rather build the game.</p></div>
+<div><h2>Calculators</h2><ul><li><a href="/tools/#sportsbook">Sportsbook</a></li><li><a href="/tools/#casino">Casino floor</a></li><li><a href="/tools/#trading">Trading desk</a></li><li><a href="/tools/#markets">Markets</a></li><li><a href="/tools/#bankroll">Bankroll</a></li><li><a href="/tools/#cardroom">Card room</a></li><li><a href="/tools/#workshop">Slot workshop</a></li></ul></div>
+<div><h2>Reference tables</h2><ul><li><a href="/odds/">American odds chart</a></li><li><a href="/parlay/">Parlay payout table</a></li><li><a href="/leverage/">Leverage and liquidation table</a></li><li><a href="/wagering/">Wagering requirement table</a></li><li><a href="/prediction-market-odds/">Prediction market prices as odds</a></li><li><a href="/rtp/">Slot RTP table</a></li><li><a href="/bets/">Bet types: Trixie to Goliath</a></li></ul></div>
+<div><h2>Studio</h2><ul><li><a href="/studio/slot-launch-playbook/">Slot Launch Playbook</a></li><li><a href="/studio/slot-math-kit/">Slot Math Kit</a></li><li><a href="/studio/ai-slot-stack/">The AI Slot Stack</a></li><li><a href="/studio/studio-bundle/">Studio Bundle</a></li><li><a href="/studio/clubhouse-logbook/">Clubhouse Logbook</a></li></ul><h2 style="margin-top:1.5rem">The clubhouse</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/kit/">The Kit</a></li><li><a href="/about/">About</a></li><li><a href="/methodology/">How we calculate</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/sitemap/">Sitemap</a></li><li><a href="/play-safe/">Play safe</a></li><li><a href="/legal/imprint/">Imprint</a></li><li><a href="/legal/privacy/">Privacy</a></li><li><a href="/legal/terms/">Terms</a></li><li><a href="/legal/disclosure/">Disclosure</a></li></ul></div>
+</div>
+<p class="warn"><span><strong>18+.</strong> For education only. Not advice. Most bets lose money on average. <a href="/play-safe/" style="text-decoration:underline">Play safe</a>.</span><span>© 2026 Degen Clubhouse</span></p>
+</div></footer>
+<dialog class="search" data-search-box aria-label="Search the site"><div class="search-in"><input type="search" placeholder="Search calculators, guides and terms" aria-label="Search" autocomplete="off" spellcheck="false"><div data-search-list></div><p class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></p></div></dialog>
+<div class="progress" aria-hidden="true"><i data-progress></i></div>
+<script src="/assets/site.js?v=68553473" defer></script>
+
+
+
+
+</body>
+</html>

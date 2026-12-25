@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-root="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbitrage betting explained: the maths of a sure bet</title>
+<meta name="description" content="How arbitrage betting works: the under-100% test, the stake split formula, two-way and three-way worked examples, and the limits that cost money.">
+<link rel="canonical" href="https://degenclubhouse.com/guides/arbitrage-betting-explained/">
+<meta property="og:site_name" content="Degen Clubhouse">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Arbitrage betting explained: the maths of a sure bet">
+<meta property="og:description" content="How arbitrage betting works: the under-100% test, the stake split formula, two-way and three-way worked examples, and the limits that cost money.">
+<meta property="og:url" content="https://degenclubhouse.com/guides/arbitrage-betting-explained/">
+<meta property="og:image" content="https://degenclubhouse.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Degen Clubhouse: a parlay calculator showing the payout in gold and the share of the house in red">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0D15">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Degen Clubhouse guides" href="https://degenclubhouse.com/guides/feed.xml">
+<link rel="stylesheet" href="/assets/style.css?v=68553473">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Arbitrage betting explained: the maths of a sure bet","description":"How arbitrage betting works: the under-100% test, the stake split formula, two-way and three-way worked examples, and the limits that cost money.","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":"https://degenclubhouse.com/guides/arbitrage-betting-explained/","author":{"@type":"Organization","name":"Degen Clubhouse","url":"https://degenclubhouse.com/"},"publisher":{"@type":"Organization","name":"Degen Clubhouse"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://degenclubhouse.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://degenclubhouse.com/guides/"},{"@type":"ListItem","position":3,"name":"Arbitrage betting explained: the maths of a sure bet","item":"https://degenclubhouse.com/guides/arbitrage-betting-explained/"}]}</script>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient>
+<linearGradient id="g-fire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A4F"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+<linearGradient id="g-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9C2D8"/></linearGradient>
+<linearGradient id="g-j" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+<linearGradient id="g-q" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<linearGradient id="g-k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93C5FD"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+<linearGradient id="g-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDA4AF"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+<linearGradient id="g-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3046"/><stop offset="1" stop-color="#141722"/></linearGradient>
+</defs><symbol id="s-J" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#0A5A54">J</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-j)">J</text></symbol><symbol id="s-Q" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#4C1D95">Q</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-q)">Q</text></symbol><symbol id="s-K" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#1E3A8A">K</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-k)">K</text></symbol><symbol id="s-A" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#881337">A</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-a)">A</text></symbol><symbol id="s-DI" viewBox="0 0 96 96"><g transform="rotate(-10 48 48)"><rect x="18" y="22" width="60" height="60" rx="14" fill="#6B7590"/><rect x="18" y="16" width="60" height="60" rx="14" fill="url(#g-ice)"/><g fill="#141722"><circle cx="34" cy="32" r="5.500"/><circle cx="62" cy="32" r="5.500"/><circle cx="48" cy="46" r="5.500"/><circle cx="34" cy="60" r="5.500"/><circle cx="62" cy="60" r="5.500"/></g></g></symbol><symbol id="s-CH" viewBox="0 0 96 96"><circle cx="48" cy="51" r="36" fill="#9A2A12"/><circle cx="48" cy="47" r="36" fill="url(#g-fire)"/><circle cx="48" cy="47" r="30.500" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="12 12" opacity=".95"/><circle cx="48" cy="47" r="21" fill="#141722"/><g transform="translate(48 46) scale(0.95)" fill="url(#g-gold)"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></symbol><symbol id="s-CR" viewBox="0 0 96 96"><path d="M12 78V34l18 15 18-29 18 29 18-15v44z" fill="#8A5A0C"/><path d="M12 73V30l18 15 18-29 18 29 18-15v43z" fill="url(#g-gold)"/><rect x="12" y="62" width="72" height="11" fill="#B67A14"/><circle cx="48" cy="52" r="6" fill="#EF4444"/><circle cx="28" cy="56" r="4" fill="#fff" opacity=".9"/><circle cx="68" cy="56" r="4" fill="#fff" opacity=".9"/><circle cx="12" cy="30" r="5" fill="#FBE58A"/><circle cx="48" cy="16" r="5" fill="#FBE58A"/><circle cx="84" cy="30" r="5" fill="#FBE58A"/></symbol><symbol id="s-S7" viewBox="0 0 96 96"><path d="M16 15h66v15L52 90H27l27-56H16z" fill="#7F1D1D"/><path d="M16 10h66v15L52 85H27l27-56H16z" fill="url(#g-fire)" stroke="#FBE58A" stroke-width="3" stroke-linejoin="round"/><path d="M23 17h52" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".7"/></symbol><symbol id="s-WILD" viewBox="0 0 96 96"><path d="M48 7 81 18v26c0 19-14 31-33 38C29 75 15 63 15 44V18z" fill="#8A5A0C"/><path d="M48 4 81 15v26c0 19-14 31-33 38C29 72 15 60 15 41V15z" fill="url(#g-gold)"/><path d="M48 12 73 20.500v20.500c0 14-10.500 23.500-25 29.500-14.500-6-25-15.500-25-29.500V20.500z" fill="url(#g-night)"/><g transform="translate(48 34) scale(1.05)" fill="url(#g-gold)"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g><rect x="12" y="60" width="72" height="21" rx="10.500" fill="url(#g-gold)"/><text x="48" y="75" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="12.500" letter-spacing="1.500" fill="#141722">WILD</text></symbol><symbol id="s-SCAT" viewBox="0 0 96 96"><circle cx="48" cy="42" r="34" fill="#4C1D95"/><circle cx="48" cy="39" r="34" fill="url(#g-q)"/><circle cx="48" cy="39" r="27" fill="url(#g-night)"/><g transform="rotate(-40 48 39)"><path d="M46 35h34v8h-5v8h-7v-8h-4v6h-7v-6H46z" fill="url(#g-gold)"/><circle cx="35" cy="39" r="13" fill="url(#g-gold)"/><circle cx="32.500" cy="39" r="5" fill="#141722"/></g><rect x="12" y="68" width="72" height="21" rx="10.500" fill="url(#g-fire)"/><text x="48" y="83" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="12.500" letter-spacing="1.500" fill="#fff">BONUS</text></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="m-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs><path d="M24 4.500 43 19.800V39.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V19.800Z" fill="url(#m-gold)" stroke="url(#m-gold)" stroke-width="2.500" stroke-linejoin="round"/><g transform="translate(24 27.5) scale(0.8)" fill="#0B0D15"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></svg><span>Degen <b>Clubhouse</b></span></a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Calculators</a><a href="/studio/">Studio</a><a href="/guides/" aria-current="page">Guides</a><a href="/glossary/">Glossary</a></nav>
+<div class="top-side"><button class="search-btn" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button><a class="age" href="/play-safe/" title="Adults only. Play safe.">18+</a><a class="btn brass small" href="/tools/slot-rtp-calculator/">Free slot RTP tool</a></div>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="/guides/">Guides</a></p>
+<h1>Arbitrage betting explained: the maths of a sure bet</h1><p class="lead">An arbitrage exists when the best prices on every outcome, taken from different bookmakers, imply chances that add up to less than 100%. Split the stake in proportion to those chances and every result pays the same.</p>
+<div class="section with-aside"><article class="prose printed">
+<h2 id="what-is-arbitrage-betting">What is arbitrage betting</h2>
+<p>Arbitrage betting, also called a sure bet or arbing, means backing every outcome of an event at different bookmakers, at prices generous enough that the payout is larger than the total staked whichever outcome wins. The test is one sum: convert each price to an <a class="term" href="/glossary/#implied-probability" title="The chance of winning that a price represents: 1 divided by the decimal odds. It includes the book’s margin.">implied probability</a> and add them up. Under 100%, there is an arbitrage. At 100% or more, there is none.</p>
+<p>Take one side at +110 with one book and the other side at +105 with another. They imply 47.62% and 48.78%, a total of 96.40%. Split $1,000 as $493.98 and $506.02 and either result pays $1,037.35, a profit of $37.35. The <a href="/tools/arbitrage-calculator/">arbitrage calculator</a> runs the same sum for any two prices.</p>
+<p>The arithmetic is exact. The profit is only certain if both bets are accepted at those prices and both are settled as placed. The last section covers where that breaks down.</p>
+<h2 id="how-to-find-an-arbitrage-from-two-prices">How to find an arbitrage from two prices</h2>
+<ol>
+<li>Take the best available price on each side, from any book.</li>
+<li>Convert each one to an <a href="/guides/implied-probability-explained/">implied probability</a>: 1 divided by the decimal odds.</li>
+<li>Add them. Under 100% is an arbitrage.</li>
+</ol>
+<p>The two prices have to come from different books. One book’s own prices carry its margin on both sides, so they total more than 100%: two sides at -110 come to 104.76%. The guide on <a href="/guides/how-to-remove-the-vig/">how to remove the vig</a> explains that surplus. An arbitrage appears only when two books disagree by more than the margin.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Side A</th><th>Side B</th><th class="n">Implied chances total</th><th>Arbitrage</th><th class="n">Return on total stake</th></tr></thead>
+<tbody>
+<tr><td>-110</td><td>-110</td><td class="n">104.76%</td><td>No</td><td class="n">−4.55%</td></tr>
+<tr><td>-105</td><td>-105</td><td class="n">102.44%</td><td>No</td><td class="n">−2.38%</td></tr>
+<tr><td>-105</td><td>+105</td><td class="n">100.00%</td><td>No</td><td class="n">0.00%</td></tr>
+<tr><td>-110</td><td>+115</td><td class="n">98.89%</td><td>Yes</td><td class="n">+1.12%</td></tr>
+<tr><td>-105</td><td>+110</td><td class="n">98.84%</td><td>Yes</td><td class="n">+1.18%</td></tr>
+<tr><td>-120</td><td>+130</td><td class="n">98.02%</td><td>Yes</td><td class="n">+2.02%</td></tr>
+<tr><td>+110</td><td>+105</td><td class="n">96.40%</td><td>Yes</td><td class="n">+3.73%</td></tr>
+</tbody>
+</table></div>
+<p>The last column is what you get back, above or below your total stake, if you split the money so both sides pay the same. In the first two rows that is a certain loss.</p>
+<h2 id="arbitrage-stake-formula">Arbitrage stake formula</h2>
+<p>Each stake is proportional to the implied probability of its price.</p>
+<ul>
+<li><strong>Stake on a side</strong> = total stake × that side’s implied probability ÷ the sum of the implied probabilities.</li>
+<li><strong>Payout on any outcome</strong> = total stake ÷ the sum.</li>
+<li><strong>Profit</strong> = payout − total stake.</li>
+</ul>
+<p>The shorter price gets the bigger stake, so that stake × decimal odds comes to the same amount on every side.</p>
+<p>If the first bet is already placed, work from its payout. A $500 bet at -105 returns $976.19. With +110 (2.10) on the other side, the second stake is $976.19 ÷ 2.10 = $464.85, and the profit is $11.34 either way. This is the same sum as <a href="/guides/hedging-a-bet/">hedging a bet</a>, done at once and not later.</p>
+<h2 id="two-way-arbitrage-example">Two-way arbitrage example</h2>
+<p>A tennis match. Book A has one player at -105. Book B has the opponent at +110. You have $1,000 to stake.</p>
+<ol>
+<li>Decimal prices: -105 is 1.9524 and +110 is 2.10.</li>
+<li>Implied probabilities: 51.22% and 47.62%. The total is 98.84%, so there is an arbitrage.</li>
+<li>Stake at Book A: $1,000 × 51.22% ÷ 98.84% = $518.21.</li>
+<li>Stake at Book B: $1,000 × 47.62% ÷ 98.84% = $481.79.</li>
+<li>Payout: stake × decimal price, which is $1,011.75 on either result, give or take a cent of rounding.</li>
+</ol>
+<p>The profit is $11.75 on $1,000, whoever wins. Whole-dollar stakes change little: with $518 and $482 the profit is $11.33 one way and $12.20 the other.</p>
+<p>The profit does not have to be equal. Stake $512.20 at -105 and $487.80 at +110 and you break even if the first player wins and make $24.38 if the second does.</p>
+<h2 id="three-way-arbitrage-example">Three-way arbitrage example</h2>
+<p>A football match has three outcomes, and all three have to be covered. Suppose the best prices are 2.60 on the home win, 3.50 on the draw and 3.20 on the away win, each at a different book.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Outcome</th><th class="n">Decimal price</th><th class="n">Implied probability</th><th class="n">Stake</th><th class="n">Payout if it wins</th></tr></thead>
+<tbody>
+<tr><td>Home win</td><td class="n">2.60</td><td class="n">38.46%</td><td class="n">$391.33</td><td class="n">$1,017.47</td></tr>
+<tr><td>Draw</td><td class="n">3.50</td><td class="n">28.57%</td><td class="n">$290.71</td><td class="n">$1,017.47</td></tr>
+<tr><td>Away win</td><td class="n">3.20</td><td class="n">31.25%</td><td class="n">$317.96</td><td class="n">$1,017.47</td></tr>
+<tr><td>Total</td><td class="n"></td><td class="n">98.28%</td><td class="n">$1,000.00</td><td class="n"></td></tr>
+</tbody>
+</table></div>
+<p>The total is 98.28%, so $1,000 returns $1,017.47 on any result, a profit of $17.47. Stakes are shown to the cent, which moves each payout by a cent or two. The arbitrage calculator takes two sides. For three, the <a href="/tools/dutching-calculator/">dutching calculator</a> makes the same equal-payout split across up to four picks.</p>
+<h2 id="what-is-the-return-on-stake-in-arbitrage-betting">What is the return on stake in arbitrage betting</h2>
+<p>The return on the total stake is 1 ÷ the sum of the implied probabilities, minus 1. It depends only on the prices, not on the amount staked.</p>
+<div class="table-scroll"><table>
+<thead><tr><th class="n">Implied chances total</th><th class="n">Return on total stake</th><th class="n">Profit on $1,000</th></tr></thead>
+<tbody>
+<tr><td class="n">99.5%</td><td class="n">0.50%</td><td class="n">$5.03</td></tr>
+<tr><td class="n">99%</td><td class="n">1.01%</td><td class="n">$10.10</td></tr>
+<tr><td class="n">98%</td><td class="n">2.04%</td><td class="n">$20.41</td></tr>
+<tr><td class="n">97%</td><td class="n">3.09%</td><td class="n">$30.93</td></tr>
+<tr><td class="n">95%</td><td class="n">5.26%</td><td class="n">$52.63</td></tr>
+</tbody>
+</table></div>
+<p>Read the figure with two things in mind. It is a return on money that sits at two or three books until the event is settled, so you need enough balance at each one to place your side. And it is earned only when every leg goes through. If a book or a payment method charges to move money, that cost comes out of the same thin margin.</p>
+<h2 id="the-practical-limits-of-arbitrage-betting">The practical limits of arbitrage betting</h2>
+<p>The sum assumes bets placed at the same instant, accepted in full and settled as written. Each assumption can fail.</p>
+<ul>
+<li><strong>The second price moves.</strong> In the tennis example, suppose $518.21 is on at -105 and the +110 has become +100 by the time you reach Book B. Covering now takes $505.88. You have staked $1,024.09 for a payout of $1,011.75: a loss of $12.34 on either result. At +105 you only break even. One slipped price costs more than one clean arbitrage earns.</li>
+<li><strong>A stake is refused or cut.</strong> BetMGM’s Massachusetts house rules, for example, reserve the right to refuse any wager before it is accepted. If Book B takes only $200 of the $481.79, you are $293.54 up if the first player wins and $298.21 down if the second does. That is an ordinary bet.</li>
+<li><strong>A leg is voided or re-priced.</strong> The same rules count odds “materially different from those available in the general betting market” as an obvious error. The book may settle such a wager at a corrected price or, with the regulator’s approval, void it. An arbitrage needs one book to be out of line with another, so read each book’s error rule before relying on a price. If the +110 leg is voided and its stake returned, what remains is $518.21 at -105: a win of $493.54 or a loss of $518.21.</li>
+<li><strong>The two books settle differently.</strong> Each book settles under its own house rules. BetMGM’s cancel straight wagers on an event called off before a minimum length of play. Check that both books treat your market the same way. If one cancels and the other settles, you hold one live bet.</li>
+<li><strong>Accounts get restricted.</strong> The Gambling Commission, the British regulator, asked some of the largest online betting operators for their 2024 figures. Of 14.9 million active accounts, 643,779 were restricted in some form, a rate of 4.31%. The most common restriction was a cut to the maximum stake, and 58.63% of the accounts with a cut stake were held below 10% of the normal maximum. Among restricted customers 46.78% were in profit, against 25.42% of all active customers. The Commission says it could not get a full picture of how and why operators apply restrictions, and that telling them how to manage their commercial liabilities is outside its remit. Check your bookmaker’s terms.</li>
+</ul>
+<p>This guide covers the arithmetic, not the law or any one bookmaker’s policy. Whether your accounts’ terms allow this kind of betting, and what the rules are where you live, are things to check in your bookmaker’s terms before you stake anything.</p>
+<h2 id="questions">Questions</h2>
+<h3>Is arbitrage betting risk-free?</h3>
+<p>The sum is. The execution is not. A price that moves before the second bet, a stake that is refused or a leg that is voided each turn the position into an ordinary bet or a small certain loss, such as the $12.34 in the example above.</p>
+<h3>How much can you make from arbitrage betting?</h3>
+<p>The return per event is 1 ÷ the total of the implied probabilities, minus 1. At 98.84% that is 1.18%, or $11.75 on $1,000 staked. Ten of those would make $117.50 if every leg went through, and each slipped price like the one above takes $12.34 back.</p>
+<h3>What is the difference between arbitrage and dutching?</h3>
+<p>The stake split is the same formula. An arbitrage covers every outcome at prices that total under 100%. <a class="term" href="/glossary/#dutching" title="Splitting one stake across several picks in the same event so that the payout is the same whichever of them wins.">Dutching</a> covers some of the outcomes, so you lose the whole stake when something you did not back wins.</p>
+<h3>Do the two stakes in an arbitrage have to be equal?</h3>
+<p>No. They are equal only when the two prices are equal. The shorter price takes the bigger stake: at -105 and +110, a $1,000 total splits as $518.21 and $481.79.</p>
+<h2>Sources</h2><ul><li><a href="https://www.gamblingcommission.gov.uk/blog/post/commercial-restrictions-by-betting-operators" rel="noopener">Gambling Commission: Commercial restrictions by betting operators (blog, 23 July 2025)</a></li><li><a href="https://massgaming.com/wp-content/uploads/BetMGM-House-Rules-3.28.25.pdf" rel="noopener">Massachusetts Gaming Commission: BetMGM Massachusetts House Rules (revised 28 March 2025)</a></li></ul>
+<section class="try" id="try-it"><h2>Try it with your own numbers</h2><p>Enter the best price on each side, taken from two different books, and the total you want to stake. The calculator says whether a sure profit exists and how to split the money.</p><div class="calc" data-calc="arbitrage-calculator">
+<div class="ticket-head"><b>Arbitrage calculator</b><span>Sportsbook</span></div>
+<div class="inputs"><label class="field"><span>Odds format</span><select id="f-fmt" data-field="fmt" data-kind="select"><option value="american" selected>American (-110)</option><option value="decimal">Decimal (1.91)</option><option value="fractional">Fractional (10/11)</option></select></label><label class="field"><span>Side A, best price</span><span class="control"><input type="text" autocomplete="off" id="f-a" data-field="a" data-kind="odds" value="+110"></span></label><label class="field"><span>Side B, best price</span><span class="control"><input type="text" autocomplete="off" id="f-b" data-field="b" data-kind="odds" value="+105"></span></label><label class="field"><span>Total stake</span><span class="control"><i class="pre">$</i><input type="number" step="any" inputmode="decimal" id="f-total" data-field="total" data-kind="num" value="1000" min="0"></span></label></div>
+<div class="outputs" aria-live="polite"><p class="msg" data-msg hidden></p><div class="row" data-r="verdict" data-tone="mark" data-tone0="mark"><span class="k">Verdict</span><span class="v" id="r-verdict">Arbitrage: 3.73% return</span></div><div class="row" data-r="stakeA" data-tone="" data-tone0=""><span class="k">Stake on side A</span><span class="v" id="r-stakeA">$493.98</span></div><div class="row" data-r="stakeB" data-tone="" data-tone0=""><span class="k">Stake on side B</span><span class="v" id="r-stakeB">$506.02</span></div><div class="row" data-r="payout" data-tone="" data-tone0=""><span class="k">Payout whichever side wins</span><span class="v" id="r-payout">$1,037.35</span></div><div class="row" data-r="profit" data-tone="" data-tone0=""><span class="k">Profit</span><span class="v" id="r-profit">+$37.35</span></div></div>
+</div><p class="note-line"><a href="/tools/arbitrage-calculator/">Open the full arbitrage calculator</a>, with its formula and its limits.</p></section>
+<p class="crumbs">Published 24 December 2026.</p>
+</article>
+<aside class="aside"><h2>On this page</h2><ul class="minor toc"><li><a href="#what-is-arbitrage-betting">What is arbitrage betting</a></li><li><a href="#how-to-find-an-arbitrage-from-two-prices">How to find an arbitrage from two prices</a></li><li><a href="#arbitrage-stake-formula">Arbitrage stake formula</a></li><li><a href="#two-way-arbitrage-example">Two-way arbitrage example</a></li><li><a href="#three-way-arbitrage-example">Three-way arbitrage example</a></li><li><a href="#what-is-the-return-on-stake-in-arbitrage-betting">What is the return on stake in arbitrage betting</a></li><li><a href="#the-practical-limits-of-arbitrage-betting">The practical limits of arbitrage betting</a></li><li><a href="#questions">Questions</a></li><li><a href="#try-it">Try it with your own numbers</a></li></ul><h2>The calculator</h2><a class="rel" href="/tools/arbitrage-calculator/"><b>Arbitrage calculator</b><span>Do these two prices guarantee a profit?</span></a><h2>More guides</h2><a class="rel" href="/guides/poisson-football-betting-explained/"><b>Poisson distribution football betting: scores to odds</b><span>Poisson distribution football betting explained: the formula, a score grid for one match, 1X2, over 2.5 and both teams to score, and fair odds.</span></a><a class="rel" href="/guides/point-spread-moneyline-totals-explained/"><b>Point spread explained: moneyline, totals and -110</b><span>Point spread explained alongside moneyline and over/under bets: what -110 and +150 mean, worked payouts in dollars, pushes, half points and the 4.5% margin.</span></a><a class="rel" href="/guides/same-game-parlay-explained/"><b>Same game parlay explained: why SGP odds are lower</b><span>A same game parlay combines bets from one match. See why the legs are correlated, why SGP odds are lower than the legs multiplied and what the margin costs.</span></a><a class="promo" href="/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg" alt="" width="720" height="960" loading="lazy"><span><small>Keep the record</small><b>Clubhouse Logbook</b><span>A bankroll tracker that does not flatter.</span><em>$12</em></span></a></aside></div>
+
+</div></main>
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="m-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs><path d="M24 4.500 43 19.800V39.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V19.800Z" fill="url(#m-gold)" stroke="url(#m-gold)" stroke-width="2.500" stroke-linejoin="round"/><g transform="translate(24 27.5) scale(0.8)" fill="#0B0D15"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></svg><span>Degen <b>Clubhouse</b></span></a><p style="margin-top:.8rem;max-width:22rem">Calculators for people who bet on everything. Kits for people who would rather build the game.</p></div>
+<div><h2>Calculators</h2><ul><li><a href="/tools/#sportsbook">Sportsbook</a></li><li><a href="/tools/#casino">Casino floor</a></li><li><a href="/tools/#trading">Trading desk</a></li><li><a href="/tools/#markets">Markets</a></li><li><a href="/tools/#bankroll">Bankroll</a></li><li><a href="/tools/#cardroom">Card room</a></li><li><a href="/tools/#workshop">Slot workshop</a></li></ul></div>
+<div><h2>Reference tables</h2><ul><li><a href="/odds/">American odds chart</a></li><li><a href="/parlay/">Parlay payout table</a></li><li><a href="/leverage/">Leverage and liquidation table</a></li><li><a href="/wagering/">Wagering requirement table</a></li><li><a href="/prediction-market-odds/">Prediction market prices as odds</a></li><li><a href="/rtp/">Slot RTP table</a></li><li><a href="/bets/">Bet types: Trixie to Goliath</a></li></ul></div>
+<div><h2>Studio</h2><ul><li><a href="/studio/slot-launch-playbook/">Slot Launch Playbook</a></li><li><a href="/studio/slot-math-kit/">Slot Math Kit</a></li><li><a href="/studio/ai-slot-stack/">The AI Slot Stack</a></li><li><a href="/studio/studio-bundle/">Studio Bundle</a></li><li><a href="/studio/clubhouse-logbook/">Clubhouse Logbook</a></li></ul><h2 style="margin-top:1.5rem">The clubhouse</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/kit/">The Kit</a></li><li><a href="/about/">About</a></li><li><a href="/methodology/">How we calculate</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/sitemap/">Sitemap</a></li><li><a href="/play-safe/">Play safe</a></li><li><a href="/legal/imprint/">Imprint</a></li><li><a href="/legal/privacy/">Privacy</a></li><li><a href="/legal/terms/">Terms</a></li><li><a href="/legal/disclosure/">Disclosure</a></li></ul></div>
+</div>
+<p class="warn"><span><strong>18+.</strong> For education only. Not advice. Most bets lose money on average. <a href="/play-safe/" style="text-decoration:underline">Play safe</a>.</span><span>© 2026 Degen Clubhouse</span></p>
+</div></footer>
+<dialog class="search" data-search-box aria-label="Search the site"><div class="search-in"><input type="search" placeholder="Search calculators, guides and terms" aria-label="Search" autocomplete="off" spellcheck="false"><div data-search-list></div><p class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></p></div></dialog>
+<div class="progress" aria-hidden="true"><i data-progress></i></div>
+<script src="/assets/site.js?v=68553473" defer></script>
+<script src="/assets/calculators.js?v=68553473" defer></script>
+
+
+
+</body>
+</html>

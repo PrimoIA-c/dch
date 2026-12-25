@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-root="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read betting odds: American, decimal, fractional</title>
+<meta name="description" content="How to read American, decimal and fractional betting odds, convert between them and turn any price into an implied probability, with worked examples.">
+<link rel="canonical" href="https://degenclubhouse.com/guides/how-to-read-odds/">
+<meta property="og:site_name" content="Degen Clubhouse">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to read betting odds: American, decimal, fractional">
+<meta property="og:description" content="How to read American, decimal and fractional betting odds, convert between them and turn any price into an implied probability, with worked examples.">
+<meta property="og:url" content="https://degenclubhouse.com/guides/how-to-read-odds/">
+<meta property="og:image" content="https://degenclubhouse.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Degen Clubhouse: a parlay calculator showing the payout in gold and the share of the house in red">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0D15">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Degen Clubhouse guides" href="https://degenclubhouse.com/guides/feed.xml">
+<link rel="stylesheet" href="/assets/style.css?v=68553473">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to read betting odds: American, decimal, fractional","description":"How to read American, decimal and fractional betting odds, convert between them and turn any price into an implied probability, with worked examples.","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":"https://degenclubhouse.com/guides/how-to-read-odds/","author":{"@type":"Organization","name":"Degen Clubhouse","url":"https://degenclubhouse.com/"},"publisher":{"@type":"Organization","name":"Degen Clubhouse"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://degenclubhouse.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://degenclubhouse.com/guides/"},{"@type":"ListItem","position":3,"name":"How to read betting odds: American, decimal, fractional","item":"https://degenclubhouse.com/guides/how-to-read-odds/"}]}</script>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient>
+<linearGradient id="g-fire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A4F"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+<linearGradient id="g-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9C2D8"/></linearGradient>
+<linearGradient id="g-j" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+<linearGradient id="g-q" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<linearGradient id="g-k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93C5FD"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+<linearGradient id="g-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDA4AF"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+<linearGradient id="g-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3046"/><stop offset="1" stop-color="#141722"/></linearGradient>
+</defs><symbol id="s-J" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#0A5A54">J</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-j)">J</text></symbol><symbol id="s-Q" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#4C1D95">Q</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-q)">Q</text></symbol><symbol id="s-K" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#1E3A8A">K</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-k)">K</text></symbol><symbol id="s-A" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#881337">A</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-a)">A</text></symbol><symbol id="s-DI" viewBox="0 0 96 96"><g transform="rotate(-10 48 48)"><rect x="18" y="22" width="60" height="60" rx="14" fill="#6B7590"/><rect x="18" y="16" width="60" height="60" rx="14" fill="url(#g-ice)"/><g fill="#141722"><circle cx="34" cy="32" r="5.500"/><circle cx="62" cy="32" r="5.500"/><circle cx="48" cy="46" r="5.500"/><circle cx="34" cy="60" r="5.500"/><circle cx="62" cy="60" r="5.500"/></g></g></symbol><symbol id="s-CH" viewBox="0 0 96 96"><circle cx="48" cy="51" r="36" fill="#9A2A12"/><circle cx="48" cy="47" r="36" fill="url(#g-fire)"/><circle cx="48" cy="47" r="30.500" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="12 12" opacity=".95"/><circle cx="48" cy="47" r="21" fill="#141722"/><g transform="translate(48 46) scale(0.95)" fill="url(#g-gold)"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></symbol><symbol id="s-CR" viewBox="0 0 96 96"><path d="M12 78V34l18 15 18-29 18 29 18-15v44z" fill="#8A5A0C"/><path d="M12 73V30l18 15 18-29 18 29 18-15v43z" fill="url(#g-gold)"/><rect x="12" y="62" width="72" height="11" fill="#B67A14"/><circle cx="48" cy="52" r="6" fill="#EF4444"/><circle cx="28" cy="56" r="4" fill="#fff" opacity=".9"/><circle cx="68" cy="56" r="4" fill="#fff" opacity=".9"/><circle cx="12" cy="30" r="5" fill="#FBE58A"/><circle cx="48" cy="16" r="5" fill="#FBE58A"/><circle cx="84" cy="30" r="5" fill="#FBE58A"/></symbol><symbol id="s-S7" viewBox="0 0 96 96"><path d="M16 15h66v15L52 90H27l27-56H16z" fill="#7F1D1D"/><path d="M16 10h66v15L52 85H27l27-56H16z" fill="url(#g-fire)" stroke="#FBE58A" stroke-width="3" stroke-linejoin="round"/><path d="M23 17h52" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".7"/></symbol><symbol id="s-WILD" viewBox="0 0 96 96"><path d="M48 7 81 18v26c0 19-14 31-33 38C29 75 15 63 15 44V18z" fill="#8A5A0C"/><path d="M48 4 81 15v26c0 19-14 31-33 38C29 72 15 60 15 41V15z" fill="url(#g-gold)"/><path d="M48 12 73 20.500v20.500c0 14-10.500 23.500-25 29.500-14.500-6-25-15.500-25-29.500V20.500z" fill="url(#g-night)"/><g transform="translate(48 34) scale(1.05)" fill="url(#g-gold)"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g><rect x="12" y="60" width="72" height="21" rx="10.500" fill="url(#g-gold)"/><text x="48" y="75" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="12.500" letter-spacing="1.500" fill="#141722">WILD</text></symbol><symbol id="s-SCAT" viewBox="0 0 96 96"><circle cx="48" cy="42" r="34" fill="#4C1D95"/><circle cx="48" cy="39" r="34" fill="url(#g-q)"/><circle cx="48" cy="39" r="27" fill="url(#g-night)"/><g transform="rotate(-40 48 39)"><path d="M46 35h34v8h-5v8h-7v-8h-4v6h-7v-6H46z" fill="url(#g-gold)"/><circle cx="35" cy="39" r="13" fill="url(#g-gold)"/><circle cx="32.500" cy="39" r="5" fill="#141722"/></g><rect x="12" y="68" width="72" height="21" rx="10.500" fill="url(#g-fire)"/><text x="48" y="83" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="12.500" letter-spacing="1.500" fill="#fff">BONUS</text></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="m-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs><path d="M24 4.500 43 19.800V39.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V19.800Z" fill="url(#m-gold)" stroke="url(#m-gold)" stroke-width="2.500" stroke-linejoin="round"/><g transform="translate(24 27.5) scale(0.8)" fill="#0B0D15"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></svg><span>Degen <b>Clubhouse</b></span></a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Calculators</a><a href="/studio/">Studio</a><a href="/guides/" aria-current="page">Guides</a><a href="/glossary/">Glossary</a></nav>
+<div class="top-side"><button class="search-btn" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button><a class="age" href="/play-safe/" title="Adults only. Play safe.">18+</a><a class="btn brass small" href="/tools/slot-rtp-calculator/">Free slot RTP tool</a></div>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="/guides/">Guides</a></p>
+<h1>How to read betting odds: American, decimal, fractional</h1><p class="lead">Odds tell you two things at once: what a bet pays, and how likely the bookmaker says it is. The three formats are three spellings of the same number.</p>
+<div class="section with-aside"><article class="prose printed">
+<h2 id="how-to-read-betting-odds">How to read betting odds</h2>
+<p>Betting odds tell you what a bet pays and how likely the bookmaker rates it. In American odds, a minus number is the stake needed to win $100 and a plus number is the profit on a $100 stake. Decimal odds are the total returned for each $1 staked, and fractional odds are profit over stake. The three formats are three spellings of the same price.</p>
+<h2 id="american-odds-how-plus-and-minus-work">American odds: how plus and minus work</h2>
+<p>American odds are built around $100. A minus sign shows the stake needed to win $100: at -150 you risk $150 to win $100. A plus sign shows the profit on a $100 stake: at +150 you risk $100 to win $150.</p>
+<p>The minus side is the favourite. The plus side is the underdog. +100 is even money.</p>
+<p>You do not have to bet $100. The price scales with the stake:</p>
+<ul>
+<li>Minus odds: profit = stake × 100 ÷ the number. $50 at -150 wins $33.33 and returns $83.33.</li>
+<li>Plus odds: profit = stake × the number ÷ 100. $20 at +250 wins $50 and returns $70.</li>
+</ul>
+<h2 id="decimal-odds">Decimal odds</h2>
+<p>Decimal odds are the total returned for each unit staked, your stake included. At 2.50, a $10 bet returns $25: your $10 back plus $15 profit. Anything under 2.00 is a favourite. A $30 bet at 1.80 returns $54, a profit of $24.</p>
+<p>Decimal is the easiest format to compare, since the bigger number is always the better price, and the easiest to multiply, which is how <a class="term" href="/glossary/#parlay" title="A single bet that combines several selections. All must win. Called an accumulator or multi outside North America.">parlays</a> are priced. The <a href="/guides/parlay-math/">parlay maths guide</a> shows that multiplication at work.</p>
+<h2 id="fractional-odds">Fractional odds</h2>
+<p>Fractional odds show profit over stake. At 5/2 you win $5 for every $2 staked, so $20 wins $50 and returns $70. At 10/11 you win $10 for every $11, so $22 wins $20. They are the traditional format in the UK and Ireland, especially in horse racing.</p>
+<p>When the first number is the smaller one, as in 10/11 or 1/2, the selection is a favourite: you stake more than you stand to win.</p>
+<h2 id="how-to-calculate-a-payout-from-odds">How to calculate a payout from odds</h2>
+<p>Take one bet and price it in each format. You stake $40 on an underdog shown as +175, 2.75 or 7/4, depending on the site.</p>
+<ul>
+<li>American: $40 × 175 ÷ 100 = $70 profit.</li>
+<li>Decimal: $40 × 2.75 = $110 returned, which is the $70 profit plus the $40 stake.</li>
+<li>Fractional: $40 × 7 ÷ 4 = $70 profit.</li>
+</ul>
+<p>The answer is the same each time. Only decimal odds include the stake in the figure, which is easy to miss when you move between sites.</p>
+<h2 id="odds-next-to-a-spread-or-a-total">Odds next to a spread or a total</h2>
+<p>A line such as −3.5 (-110) carries two numbers. The −3.5 is the handicap: the team has to win by 4 or more. The -110 in brackets is the price, read like any other American odds. A total works the same way: over 44.5 (-110) is a bet that the combined score is 45 or more, at a price of -110.</p>
+<h2 id="the-same-price-three-ways">The same price, three ways</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>American</th><th class="n">Decimal</th><th class="n">Fractional</th><th class="n">Implied chance</th></tr></thead>
+<tbody>
+<tr><td>-300</td><td class="n">1.33</td><td class="n">1/3</td><td class="n">75.0%</td></tr>
+<tr><td>-200</td><td class="n">1.50</td><td class="n">1/2</td><td class="n">66.7%</td></tr>
+<tr><td>-110</td><td class="n">1.91</td><td class="n">10/11</td><td class="n">52.4%</td></tr>
+<tr><td>+100</td><td class="n">2.00</td><td class="n">1/1</td><td class="n">50.0%</td></tr>
+<tr><td>+150</td><td class="n">2.50</td><td class="n">3/2</td><td class="n">40.0%</td></tr>
+<tr><td>+250</td><td class="n">3.50</td><td class="n">5/2</td><td class="n">28.6%</td></tr>
+<tr><td>+400</td><td class="n">5.00</td><td class="n">4/1</td><td class="n">20.0%</td></tr>
+<tr><td>+900</td><td class="n">10.00</td><td class="n">9/1</td><td class="n">10.0%</td></tr>
+</tbody>
+</table></div>
+<h2 id="how-to-convert-betting-odds">How to convert betting odds</h2>
+<p>Every conversion goes through decimal odds.</p>
+<ul>
+<li><strong>American to decimal.</strong> Plus odds: divide by 100 and add 1, so +250 is 3.50. Minus odds: divide 100 by the number and add 1, so -150 is 100 ÷ 150 + 1 = 1.667.</li>
+<li><strong>Fractional to decimal.</strong> Divide the fraction and add 1. 7/4 is 1.75 + 1 = 2.75.</li>
+<li><strong>Decimal to American.</strong> At 2.00 or above, subtract 1 and multiply by 100: 2.75 is +175. Below 2.00, divide 100 by the decimal minus 1 and put a minus sign in front: 1.80 is 100 ÷ 0.80 = -125.</li>
+</ul>
+<p>The <a href="/tools/odds-converter/">odds converter</a> does all of these at once and adds the implied chance.</p>
+<h2 id="from-odds-to-probability">From odds to probability</h2>
+<p>Divide 1 by the decimal odds. A price of 2.50 implies 40%. That is the win rate at which the bet breaks even, and it is the most useful way to read any price: do you think this happens more often than 40% of the time?</p>
+<p>From American odds there is a shortcut. For a minus price, divide the number by itself plus 100: -150 is 150 ÷ 250 = 60%. For a plus price, divide 100 by the number plus 100: +250 is 100 ÷ 350 = 28.6%.</p>
+<p>The gap between your own estimate and the implied chance is what a bet is worth. If you believe a +150 underdog wins 45% of the time, a $100 bet is worth $12.50 on average: 45% of $150 won, minus 55% of $100 lost. If you believe 40%, it is worth nothing, and below that it costs you. The guide to <a href="/guides/expected-value-in-betting/">expected value in betting</a> takes this further.</p>
+<h2 id="why-the-probabilities-add-up-to-more-than-100">Why the probabilities add up to more than 100%</h2>
+<p>One warning. Add up the implied chances of every outcome in a market and the total is above 100%. Two sides at -110 imply 52.4% each, 104.8% in all. The extra 4.8 points are the bookmaker’s margin, built into the prices. The true chance of each side is a little lower than the price suggests.</p>
+<p>A second example: a favourite at -150 and an underdog at +130. The implied chances are 60.0% and 43.5%, a total of 103.5%. Divide each by that total and the margin comes out: about 58.0% and 42.0%. The method is set out in <a href="/guides/how-to-remove-the-vig/">how to remove the vig</a>, and the <a href="/tools/no-vig-calculator/">no-vig calculator</a> does it for any market.</p>
+<p>The same check works with three outcomes. A football match priced 2.10 for the home win, 3.40 for the draw and 3.60 for the away win implies 47.6%, 29.4% and 27.8%. The total is 104.8%. With the margin taken out, the three chances are about 45.4%, 28.1% and 26.5%.</p>
+<h2 id="why-a-small-difference-in-odds-matters">Why a small difference in odds matters</h2>
+<p>Two books can price the same bet at -110 and -105. A $100 stake wins $90.91 at the first and $95.24 at the second. The break-even win rate falls from 52.4% to 51.2%. Nothing about the game has changed. Only the price has, and the price is the part you control.</p>
+<h2 id="common-mistakes-when-reading-odds">Common mistakes when reading odds</h2>
+<ul>
+<li><strong>Reading decimal odds as profit.</strong> 2.50 returns $25 on a $10 stake, and $10 of that was yours already. The profit is $15.</li>
+<li><strong>Forgetting the stake in the other two formats.</strong> American and fractional odds quote profit only. A winning $100 bet at +150 returns $250 in total.</li>
+<li><strong>Taking the plus sign for the favourite.</strong> Plus is the underdog. The bigger the plus number, the less likely the price says it is.</li>
+<li><strong>Treating the implied chance as the true chance.</strong> It includes the margin, so it overstates every outcome a little.</li>
+<li><strong>Comparing fractions by eye.</strong> 11/8 looks bigger than 6/4. In decimal they are 2.375 and 2.50, so 6/4 pays more.</li>
+</ul>
+<h2 id="questions">Questions</h2>
+<h3>What does +200 mean in betting?</h3>
+<p>A $100 stake wins $200 and returns $300. In decimal that is 3.00, in fractional 2/1, and the implied chance is 33.3%.</p>
+<h3>What does -110 mean?</h3>
+<p>You stake $110 to win $100, or $11 to win $10. In decimal that is 1.91, in fractional 10/11, and the bet needs to win 52.4% of the time to break even.</p>
+<h3>What do odds of 5/1 mean?</h3>
+<p>You win $5 for every $1 staked. A $10 bet returns $60: $50 profit plus the $10 stake. That is 6.00 in decimal, +500 in American, and an implied chance of 16.7%.</p>
+<h3>How do you calculate implied probability from odds?</h3>
+<p>Divide 1 by the decimal odds. 1.667 gives 60%, 2.75 gives 36.4%, 5.00 gives 20%. The result is the share of the time the bet must win to break even, with the bookmaker’s margin still inside it.</p>
+<h3>What does even money mean?</h3>
+<p>A bet that pays a profit equal to the stake: +100, 2.00 or 1/1. Stake $25 and you win $25. The implied chance is 50%.</p>
+<h3>Which odds format is best?</h3>
+<p>None changes the price. Decimal is the simplest for comparing two prices and for multiplying legs. American makes the profit on a round stake easy to see. Use the one your sportsbook shows and convert when you need to compare.</p>
+
+<div class="box"><p><strong>Run it yourself.</strong> Type a price in any box. The other three update, along with what a stake returns at that price.</p><p><a class="btn" href="/tools/odds-converter/">Open the odds converter</a></p></div>
+<p class="crumbs">Published 24 December 2026.</p>
+</article>
+<aside class="aside"><h2>On this page</h2><ul class="minor toc"><li><a href="#how-to-read-betting-odds">How to read betting odds</a></li><li><a href="#american-odds-how-plus-and-minus-work">American odds: how plus and minus work</a></li><li><a href="#decimal-odds">Decimal odds</a></li><li><a href="#fractional-odds">Fractional odds</a></li><li><a href="#how-to-calculate-a-payout-from-odds">How to calculate a payout from odds</a></li><li><a href="#odds-next-to-a-spread-or-a-total">Odds next to a spread or a total</a></li><li><a href="#the-same-price-three-ways">The same price, three ways</a></li><li><a href="#how-to-convert-betting-odds">How to convert betting odds</a></li><li><a href="#from-odds-to-probability">From odds to probability</a></li><li><a href="#why-the-probabilities-add-up-to-more-than-100">Why the probabilities add up to more than 100%</a></li><li><a href="#why-a-small-difference-in-odds-matters">Why a small difference in odds matters</a></li><li><a href="#common-mistakes-when-reading-odds">Common mistakes when reading odds</a></li><li><a href="#questions">Questions</a></li></ul><h2>The calculator</h2><a class="rel" href="/tools/odds-converter/"><b>Odds converter</b><span>What is -110 in decimal, and what chance does it imply?</span></a><h2>More guides</h2><a class="rel" href="/guides/hedging-a-bet/"><b>How to hedge a bet: formula, examples and when it pays</b><span>How to hedge a bet: the hedge stake formula, full and partial hedges, the last leg of a parlay, hedge versus cash-out, and what a hedge costs.</span></a><a class="rel" href="/guides/kelly-criterion-explained/"><b>The Kelly criterion, explained with worked bets</b><span>The Kelly criterion formula for decimal and American odds, with worked bets, full, half and quarter Kelly, and what a wrong win chance costs.</span></a><a class="rel" href="/guides/how-to-remove-the-vig/"><b>How to remove the vig and find fair odds</b><span>Remove the vig from any betting line in three steps. Worked examples at -110/-110, -125/+105 and a three-way soccer market, with the formulas.</span></a><a class="promo" href="/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg" alt="" width="720" height="960" loading="lazy"><span><small>Keep the record</small><b>Clubhouse Logbook</b><span>A bankroll tracker that does not flatter.</span><em>$12</em></span></a></aside></div>
+
+</div></main>
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="m-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs><path d="M24 4.500 43 19.800V39.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V19.800Z" fill="url(#m-gold)" stroke="url(#m-gold)" stroke-width="2.500" stroke-linejoin="round"/><g transform="translate(24 27.5) scale(0.8)" fill="#0B0D15"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></svg><span>Degen <b>Clubhouse</b></span></a><p style="margin-top:.8rem;max-width:22rem">Calculators for people who bet on everything. Kits for people who would rather build the game.</p></div>
+<div><h2>Calculators</h2><ul><li><a href="/tools/#sportsbook">Sportsbook</a></li><li><a href="/tools/#casino">Casino floor</a></li><li><a href="/tools/#trading">Trading desk</a></li><li><a href="/tools/#markets">Markets</a></li><li><a href="/tools/#bankroll">Bankroll</a></li><li><a href="/tools/#cardroom">Card room</a></li><li><a href="/tools/#workshop">Slot workshop</a></li></ul></div>
+<div><h2>Reference tables</h2><ul><li><a href="/odds/">American odds chart</a></li><li><a href="/parlay/">Parlay payout table</a></li><li><a href="/leverage/">Leverage and liquidation table</a></li><li><a href="/wagering/">Wagering requirement table</a></li><li><a href="/prediction-market-odds/">Prediction market prices as odds</a></li><li><a href="/rtp/">Slot RTP table</a></li><li><a href="/bets/">Bet types: Trixie to Goliath</a></li></ul></div>
+<div><h2>Studio</h2><ul><li><a href="/studio/slot-launch-playbook/">Slot Launch Playbook</a></li><li><a href="/studio/slot-math-kit/">Slot Math Kit</a></li><li><a href="/studio/ai-slot-stack/">The AI Slot Stack</a></li><li><a href="/studio/studio-bundle/">Studio Bundle</a></li><li><a href="/studio/clubhouse-logbook/">Clubhouse Logbook</a></li></ul><h2 style="margin-top:1.5rem">The clubhouse</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/kit/">The Kit</a></li><li><a href="/about/">About</a></li><li><a href="/methodology/">How we calculate</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/sitemap/">Sitemap</a></li><li><a href="/play-safe/">Play safe</a></li><li><a href="/legal/imprint/">Imprint</a></li><li><a href="/legal/privacy/">Privacy</a></li><li><a href="/legal/terms/">Terms</a></li><li><a href="/legal/disclosure/">Disclosure</a></li></ul></div>
+</div>
+<p class="warn"><span><strong>18+.</strong> For education only. Not advice. Most bets lose money on average. <a href="/play-safe/" style="text-decoration:underline">Play safe</a>.</span><span>© 2026 Degen Clubhouse</span></p>
+</div></footer>
+<dialog class="search" data-search-box aria-label="Search the site"><div class="search-in"><input type="search" placeholder="Search calculators, guides and terms" aria-label="Search" autocomplete="off" spellcheck="false"><div data-search-list></div><p class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></p></div></dialog>
+<div class="progress" aria-hidden="true"><i data-progress></i></div>
+<script src="/assets/site.js?v=68553473" defer></script>
+
+
+
+
+</body>
+</html>

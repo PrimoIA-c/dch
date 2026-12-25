@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-root="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slot volatility and hit frequency, with a real paytable</title>
+<meta name="description" content="Hit frequency is how often a slot pays. Volatility is how much the result swings. Both formulas, worked on a full paytable that returns 96.37%.">
+<link rel="canonical" href="https://degenclubhouse.com/guides/slot-volatility-and-hit-frequency/">
+<meta property="og:site_name" content="Degen Clubhouse">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Slot volatility and hit frequency, with a real paytable">
+<meta property="og:description" content="Hit frequency is how often a slot pays. Volatility is how much the result swings. Both formulas, worked on a full paytable that returns 96.37%.">
+<meta property="og:url" content="https://degenclubhouse.com/guides/slot-volatility-and-hit-frequency/">
+<meta property="og:image" content="https://degenclubhouse.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Degen Clubhouse: a parlay calculator showing the payout in gold and the share of the house in red">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0D15">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Degen Clubhouse guides" href="https://degenclubhouse.com/guides/feed.xml">
+<link rel="stylesheet" href="/assets/style.css?v=68553473">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Slot volatility and hit frequency, with a real paytable","description":"Hit frequency is how often a slot pays. Volatility is how much the result swings. Both formulas, worked on a full paytable that returns 96.37%.","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":"https://degenclubhouse.com/guides/slot-volatility-and-hit-frequency/","author":{"@type":"Organization","name":"Degen Clubhouse","url":"https://degenclubhouse.com/"},"publisher":{"@type":"Organization","name":"Degen Clubhouse"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://degenclubhouse.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://degenclubhouse.com/guides/"},{"@type":"ListItem","position":3,"name":"Slot volatility and hit frequency, with a real paytable","item":"https://degenclubhouse.com/guides/slot-volatility-and-hit-frequency/"}]}</script>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient>
+<linearGradient id="g-fire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A4F"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+<linearGradient id="g-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9C2D8"/></linearGradient>
+<linearGradient id="g-j" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+<linearGradient id="g-q" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<linearGradient id="g-k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93C5FD"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+<linearGradient id="g-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDA4AF"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+<linearGradient id="g-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3046"/><stop offset="1" stop-color="#141722"/></linearGradient>
+</defs><symbol id="s-J" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#0A5A54">J</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-j)">J</text></symbol><symbol id="s-Q" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#4C1D95">Q</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-q)">Q</text></symbol><symbol id="s-K" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#1E3A8A">K</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-k)">K</text></symbol><symbol id="s-A" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#881337">A</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-a)">A</text></symbol><symbol id="s-DI" viewBox="0 0 96 96"><g transform="rotate(-10 48 48)"><rect x="18" y="22" width="60" height="60" rx="14" fill="#6B7590"/><rect x="18" y="16" width="60" height="60" rx="14" fill="url(#g-ice)"/><g fill="#141722"><circle cx="34" cy="32" r="5.500"/><circle cx="62" cy="32" r="5.500"/><circle cx="48" cy="46" r="5.500"/><circle cx="34" cy="60" r="5.500"/><circle cx="62" cy="60" r="5.500"/></g></g></symbol><symbol id="s-CH" viewBox="0 0 96 96"><circle cx="48" cy="51" r="36" fill="#9A2A12"/><circle cx="48" cy="47" r="36" fill="url(#g-fire)"/><circle cx="48" cy="47" r="30.500" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="12 12" opacity=".95"/><circle cx="48" cy="47" r="21" fill="#141722"/><g transform="translate(48 46) scale(0.95)" fill="url(#g-gold)"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></symbol><symbol id="s-CR" viewBox="0 0 96 96"><path d="M12 78V34l18 15 18-29 18 29 18-15v44z" fill="#8A5A0C"/><path d="M12 73V30l18 15 18-29 18 29 18-15v43z" fill="url(#g-gold)"/><rect x="12" y="62" width="72" height="11" fill="#B67A14"/><circle cx="48" cy="52" r="6" fill="#EF4444"/><circle cx="28" cy="56" r="4" fill="#fff" opacity=".9"/><circle cx="68" cy="56" r="4" fill="#fff" opacity=".9"/><circle cx="12" cy="30" r="5" fill="#FBE58A"/><circle cx="48" cy="16" r="5" fill="#FBE58A"/><circle cx="84" cy="30" r="5" fill="#FBE58A"/></symbol><symbol id="s-S7" viewBox="0 0 96 96"><path d="M16 15h66v15L52 90H27l27-56H16z" fill="#7F1D1D"/><path d="M16 10h66v15L52 85H27l27-56H16z" fill="url(#g-fire)" stroke="#FBE58A" stroke-width="3" stroke-linejoin="round"/><path d="M23 17h52" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".7"/></symbol><symbol id="s-WILD" viewBox="0 0 96 96"><path d="M48 7 81 18v26c0 19-14 31-33 38C29 75 15 63 15 44V18z" fill="#8A5A0C"/><path d="M48 4 81 15v26c0 19-14 31-33 38C29 72 15 60 15 41V15z" fill="url(#g-gold)"/><path d="M48 12 73 20.500v20.500c0 14-10.500 23.500-25 29.500-14.500-6-25-15.500-25-29.500V20.500z" fill="url(#g-night)"/><g transform="translate(48 34) scale(1.05)" fill="url(#g-gold)"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g><rect x="12" y="60" width="72" height="21" rx="10.500" fill="url(#g-gold)"/><text x="48" y="75" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="12.500" letter-spacing="1.500" fill="#141722">WILD</text></symbol><symbol id="s-SCAT" viewBox="0 0 96 96"><circle cx="48" cy="42" r="34" fill="#4C1D95"/><circle cx="48" cy="39" r="34" fill="url(#g-q)"/><circle cx="48" cy="39" r="27" fill="url(#g-night)"/><g transform="rotate(-40 48 39)"><path d="M46 35h34v8h-5v8h-7v-8h-4v6h-7v-6H46z" fill="url(#g-gold)"/><circle cx="35" cy="39" r="13" fill="url(#g-gold)"/><circle cx="32.500" cy="39" r="5" fill="#141722"/></g><rect x="12" y="68" width="72" height="21" rx="10.500" fill="url(#g-fire)"/><text x="48" y="83" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="12.500" letter-spacing="1.500" fill="#fff">BONUS</text></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="m-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs><path d="M24 4.500 43 19.800V39.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V19.800Z" fill="url(#m-gold)" stroke="url(#m-gold)" stroke-width="2.500" stroke-linejoin="round"/><g transform="translate(24 27.5) scale(0.8)" fill="#0B0D15"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></svg><span>Degen <b>Clubhouse</b></span></a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Calculators</a><a href="/studio/">Studio</a><a href="/guides/" aria-current="page">Guides</a><a href="/glossary/">Glossary</a></nav>
+<div class="top-side"><button class="search-btn" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button><a class="age" href="/play-safe/" title="Adults only. Play safe.">18+</a><a class="btn brass small" href="/tools/slot-rtp-calculator/">Free slot RTP tool</a></div>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="/guides/">Guides</a></p>
+<h1>Slot volatility and hit frequency, with a real paytable</h1><p class="lead">Volatility and hit frequency describe how a slot pays, not how much. Here is how each one is computed, worked on a complete game whose reels and paytable you can open.</p>
+<div class="section with-aside"><article class="prose printed">
+<h2 id="what-slot-volatility-and-hit-frequency-are">What slot volatility and hit frequency are</h2>
+<p><strong>Hit frequency</strong> is the share of spins that pay anything at all. <strong>Volatility</strong> is how far the result of a spin swings around its average, and designers measure it as the standard deviation of one spin, in bets. RTP is a third number: the share of all stakes the game pays back in the long run.</p>
+<p>The three move separately. Clubhouse Classic, the example game of the <a href="/studio/slot-math-kit/">Slot Math Kit</a>, returns 96.37%, pays on 33.71% of spins and has a standard deviation of 3.14 bets per spin. Further down, the same reels get a different <a class="term" href="/glossary/#paytable" title="The list of what each symbol combination pays on a slot, usually in multiples of the line bet.">paytable</a> that keeps the RTP and the hit frequency and lifts the standard deviation to 4.97.</p>
+<h2 id="how-they-differ-from-rtp">How they differ from RTP</h2>
+<p>RTP says how much comes back. Hit frequency says how often something comes back. Volatility says in what sizes.</p>
+<p>Take two toy games. The first pays 2 times the bet on 48% of spins. The second pays 96 times the bet on 1% of spins. Both return 96%, so both cost $4 per $100 staked. The first has a hit frequency of 48% and a standard deviation of 1.00 bet. The second has a hit frequency of 1% and a standard deviation of 9.55 bets, and 100 spins on it pay nothing at all 36.6% of the time.</p>
+<p>That is why a paytable is not finished when the RTP is right. <a href="/guides/how-slot-rtp-is-calculated/">How slot RTP is calculated</a> covers the first number. This page covers the other two.</p>
+<h2 id="hit-frequency-formula">Hit frequency formula</h2>
+<p>Hit frequency = paying outcomes ÷ all outcomes. On a reel game the outcomes are the stop combinations. A University of Nevada, Reno presentation on <a class="term" href="/glossary/#par-sheet" title="The maths document of a slot: its reel strips, symbol counts, paytable, return by feature, hit frequency and volatility.">PAR sheets</a> computes it the same way: the combinations that pay, divided by the game cycle.</p>
+<p>Clubhouse Classic has reels of 36, 39, 38, 39 and 38 stops, which makes 79,067,664 combinations. Counted one by one, 26,653,968 of them pay something. That is 33.71%, or about 1 spin in 3.</p>
+<p>Two details change how you read the figure:</p>
+<ul>
+<li><strong>A hit is any payout, even one smaller than the bet.</strong> In the example, 8.87% of spins pay less than the stake. Only 24.84% of spins return the bet or more.</li>
+<li><strong>Per line is not per spin.</strong> One <a class="term" href="/glossary/#payline" title="A fixed path across the reels, one position per reel. A line pays when matching symbols sit on it, usually counted from the left.">payline</a> of the example wins 2.80% of the time, 1 spin in 35.7. Twenty independent lines would hit on 43.36% of spins. The real figure is lower because the lines cross the same symbols, so wins arrive together. Harrigan and Dixon measured the same gap in a commercial game whose design sheets they obtained: 5.25% on one line, 33.52% with all 15 lines played.</li>
+</ul>
+<h2 id="volatility-formula-standard-deviation-per-spin">Volatility formula: standard deviation per spin</h2>
+<p>List every possible result of one paid spin in bets, with the <a class="term" href="/glossary/#free-spins" title="A slot bonus round played without a new bet, usually triggered by scatters and often with a multiplier on every win.">free spins</a> it wins counted in. The standard deviation is the square root of the average squared result minus the RTP squared.</p>
+<p>For the toy games: √(0.48 × 2² − 0.96²) = √0.9984 = 1.00, and √(0.01 × 96² − 0.96²) = √91.24 = 9.55.</p>
+<p>A real game has too many results to list by hand once free spins can retrigger, so the usual method is simulation. Play millions of spins, keep the sum of the results and the sum of their squares, and apply the same formula. The <a href="/tools/slot-rtp-calculator/">slot RTP calculator</a> does this in the browser and prints the standard deviation next to the hit frequency.</p>
+<p>Some PAR sheets print a <strong>volatility index</strong> instead. It is the standard deviation scaled to a confidence level: 1.645 standard deviations for the 90% level used on the sample sheet in the Reno presentation. For the example that is 3.14 × 1.645 = 5.17. Divide it by the square root of the number of spins and you get how far a measured RTP can sit from the true one: after 1,000,000 spins, 0.52 of a point either way. <a href="/guides/what-is-a-par-sheet/">What is a PAR sheet</a> shows where the index sits on the sheet.</p>
+<h2 id="where-the-return-comes-from-by-win-size">Where the return comes from, by win size</h2>
+<p>Standard deviation is one number. A table of win sizes shows what is behind it. This one comes from 3,000,000 simulated spins of Clubhouse Classic with a fixed seed. Free spins are counted in the spin that won them. The sample returned 96.27%, inside the ±0.36 points that 3,000,000 spins allow at 95% confidence.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Result of a spin</th><th class="n">Share of spins</th><th class="n">Return</th></tr></thead>
+<tbody>
+<tr><td>Nothing</td><td class="n">66.33%</td><td class="n">0.00%</td></tr>
+<tr><td>Less than the bet</td><td class="n">8.86%</td><td class="n">5.16%</td></tr>
+<tr><td>1x to under 5x</td><td class="n">20.03%</td><td class="n">40.35%</td></tr>
+<tr><td>5x to under 20x</td><td class="n">4.27%</td><td class="n">34.05%</td></tr>
+<tr><td>20x to under 100x</td><td class="n">0.51%</td><td class="n">16.14%</td></tr>
+<tr><td>100x or more</td><td class="n">0.005%</td><td class="n">0.57%</td></tr>
+</tbody>
+</table></div>
+<p>Wins between 1 and 20 times the bet carry 74.40 of the 96.27 points. Wins of 100 times the bet or more happen about once in 21,000 spins and carry 0.57 of a point. That spread is what a standard deviation of 3.14 looks like.</p>
+<h2 id="what-moves-volatility-and-hit-frequency">What moves volatility and hit frequency</h2>
+<p>Each row changes one thing in the example and recomputes it. RTP comes from the reel counts. Hit frequency comes from counting every stop combination. Standard deviation comes from the full list of base-spin results combined with the free spin rules. A seeded simulation of 3,000,000 spins of each version agrees with every row to within 0.13 points of RTP, 0.07 points of hit frequency and 0.03 of standard deviation.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Change</th><th class="n">RTP</th><th class="n">Hit frequency</th><th class="n">Standard deviation</th></tr></thead>
+<tbody>
+<tr><td>Clubhouse Classic, unchanged</td><td class="n">96.37%</td><td class="n">33.71%</td><td class="n">3.14</td></tr>
+<tr><td>Five S7 pay 5,000 instead of 2,000</td><td class="n">96.54%</td><td class="n">33.71%</td><td class="n">3.25</td></tr>
+<tr><td>Three J pay 0 instead of 10</td><td class="n">90.42%</td><td class="n">29.60%</td><td class="n">3.07</td></tr>
+<tr><td>One wild on reel 4 becomes a J</td><td class="n">92.28%</td><td class="n">33.71%</td><td class="n">2.98</td></tr>
+<tr><td>Free spins pay 3x instead of 2x</td><td class="n">102.71%</td><td class="n">33.71%</td><td class="n">3.92</td></tr>
+<tr><td>Second scatter on reel 3 becomes a J</td><td class="n">92.49%</td><td class="n">33.91%</td><td class="n">2.84</td></tr>
+<tr><td>Top-heavy paytable, described below</td><td class="n">96.37%</td><td class="n">33.71%</td><td class="n">4.97</td></tr>
+</tbody>
+</table></div>
+<h3>Paytable shape</h3>
+<p>The size of a pay cannot move hit frequency. Raising the top prize from 2,000 to 5,000 line bets leaves it at 33.71%, because the same combinations win. The standard deviation goes from 3.14 to 3.25. Setting a pay to zero is different: without the pay for three J, hit frequency falls to 29.60% and RTP loses almost 6 points.</p>
+<h3>Reel strips</h3>
+<p>A line win needs three matching symbols from the left, so hit frequency is decided on reels 1 to 3 and by the scatters. Swapping a wild for a J on reel 4 costs about 4 points of RTP and does not change hit frequency at all. Reels 4 and 5 only decide how long a win is.</p>
+<h3>Bonus weight</h3>
+<p>The bonus is rare and large: it triggers once in 145.5 spins and pays 18.4 times the bet on average. Paying free spins at 3x instead of 2x lifts the standard deviation from 3.14 to 3.92 without touching hit frequency. It also pushes RTP past 100%, so a real design would take the difference back out of the line pays. Removing one scatter from reel 3 works the other way. The trigger drops to 1 spin in 229.1, the free spins’ share of RTP falls from 12.68% to 7.90%, and the standard deviation falls to 2.84. The <a href="/tools/scatter-probability-calculator/">scatter probability calculator</a> gives the trigger rate for any set of reels.</p>
+<h2 id="same-rtp-same-hit-frequency-different-game">Same RTP, same hit frequency, different game</h2>
+<p>The last row reshapes the whole paytable. Every three-of-a-kind pay is cut: 100, 50, 40, 30, 20, 15, 10, 10 become 50, 25, 20, 15, 10, 8, 5, 5. Four of a kind stays. Five of a kind rises from 2,000, 750, 400, 300, 200, 125, 100, 80 to 5,000, 2,000, 1,000, 800, 450, 325, 265, 200. The reels are untouched.</p>
+<p>RTP is still 96.37% and hit frequency is still 33.71%. The table compares 20,000 simulated sessions of 500 spins at $1 on each version: 10,000,000 spins per version, with a fixed seed.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Measure</th><th class="n">Original</th><th class="n">Top-heavy</th></tr></thead>
+<tbody>
+<tr><td>Standard deviation per spin</td><td class="n">3.14</td><td class="n">4.97</td></tr>
+<tr><td>Spins that pay less than the bet</td><td class="n">8.87%</td><td class="n">16.52%</td></tr>
+<tr><td>Median result of a session</td><td class="n">−$23.75</td><td class="n">−$33.05</td></tr>
+<tr><td>Worst 5% of sessions lose at least</td><td class="n">$123.25</td><td class="n">$173.05</td></tr>
+<tr><td>Best 5% of sessions win at least</td><td class="n">$105.75</td><td class="n">$184.25</td></tr>
+<tr><td>Sessions that lose $100 or more</td><td class="n">11.4%</td><td class="n">24.3%</td></tr>
+<tr><td>Sessions that end ahead</td><td class="n">36.5%</td><td class="n">38.4%</td></tr>
+</tbody>
+</table></div>
+<p>Both versions cost the same on average: 500 × $1 × 3.63% = $18.15 a session. In the top-heavy one, nearly half of the hits are smaller than the bet, the median session ends $9.30 lower, and a loss of $100 or more is about twice as likely. In exchange, the rare good session is larger.</p>
+<h2 id="questions">Questions</h2>
+<h3>Is a high volatility slot a low RTP slot?</h3>
+<p>No. The two versions above have the same RTP to two decimals and standard deviations of 3.14 and 4.97. Volatility changes how the <a class="term" href="/glossary/#house-edge" title="The share of each bet a casino keeps on average. European roulette: 2.70%. American roulette: 5.26%.">house edge</a> is collected, not its size. Over enough spins both keep 3.63% of what you stake.</p>
+<h3>What is a good hit frequency for a slot?</h3>
+<p>There is no single target, and the figure depends on whether it is quoted per line or per spin. The design sheets studied by Harrigan and Dixon printed hit frequencies from 4.9% to 16.7%. The three-reel sample sheet in the Reno presentation shows 16.335%. The 20-line example here hits on 33.71% of spins. Compare like with like, and check what share of the hits is smaller than the bet.</p>
+<h3>How many spins does it take to verify a slot’s RTP?</h3>
+<p>More than any session, and more as volatility rises. To pin RTP within half a point at 95% confidence, the original needs 1,515,066 spins and the top-heavy version 3,795,640. The <a href="/tools/rtp-sample-size-calculator/">RTP sample size calculator</a> works it out for any standard deviation.</p>
+<h3>How do you lower a slot’s volatility without changing its RTP?</h3>
+<p>Move return from rare results to common ones, then rebalance. Take pay off five of a kind and put it on three of a kind, or shrink the bonus and give its share back to the line pays. That is the top-heavy rebuild run in reverse. Recompute all three numbers after every change, because one edit can move RTP by several points.</p>
+<h2>Sources</h2><ul><li><a href="https://epe.bac-lac.gc.ca/100/201/300/jrn_gambling_issues/html/2009/no23/issue23/06harrigan.html" rel="noopener">Journal of Gambling Issues: Harrigan and Dixon, “PAR Sheets, probabilities, and slot machine play” (issue 23, 2009)</a></li><li><a href="https://rtip.arizona.edu/sites/rtip.arizona.edu/files/legacy/par_sheet.pdf" rel="noopener">University of Nevada, Reno: Ken Moberly, “Slots 101” (how to read a PAR sheet)</a></li></ul>
+<div class="box"><p><strong>Run it yourself.</strong> Paste your reel strips and your paytable. The calculator works out the exact return of the game and where it comes from, then plays a million spins to check it.</p><p><a class="btn" href="/tools/slot-rtp-calculator/">Open the slot rtp calculator</a></p></div>
+<p class="crumbs">Published 24 December 2026.</p>
+</article>
+<aside class="aside"><h2>On this page</h2><ul class="minor toc"><li><a href="#what-slot-volatility-and-hit-frequency-are">What slot volatility and hit frequency are</a></li><li><a href="#how-they-differ-from-rtp">How they differ from RTP</a></li><li><a href="#hit-frequency-formula">Hit frequency formula</a></li><li><a href="#volatility-formula-standard-deviation-per-spin">Volatility formula: standard deviation per spin</a></li><li><a href="#where-the-return-comes-from-by-win-size">Where the return comes from, by win size</a></li><li><a href="#what-moves-volatility-and-hit-frequency">What moves volatility and hit frequency</a></li><li><a href="#same-rtp-same-hit-frequency-different-game">Same RTP, same hit frequency, different game</a></li><li><a href="#questions">Questions</a></li></ul><h2>The calculator</h2><a class="rel" href="/tools/slot-rtp-calculator/"><b>Slot RTP calculator</b><span>What does my slot return, and where does it come from?</span></a><h2>More guides</h2><a class="rel" href="/guides/what-is-a-par-sheet/"><b>What is a PAR sheet? How to read one</b><span>A PAR sheet lists a slot’s reel strips, pays, RTP, hit frequency and volatility. What each part means, and a minimal one built for a real game.</span></a><a class="rel" href="/guides/how-slot-rtp-is-calculated/"><b>How slot RTP is calculated: formula and worked example</b><span>Slot RTP is every win’s probability times its pay, added up and divided by the bet. The formula, worked on real reel strips that return 96.37%.</span></a><a class="rel" href="/guides/how-to-make-a-slot-game/"><b>How to make a slot game: the eight stages, step by step</b><span>Making a slot game takes eight stages, from choosing where to publish to release. What each one produces, the maths to prove and what a platform asks.</span></a><a class="promo" href="/studio/slot-math-kit/"><img src="/assets/covers/cover-math.jpg" alt="" width="720" height="960" loading="lazy"><span><small>The kit</small><b>Slot Math Kit</b><span>Know what your game pays before you build it.</span><em>$39</em></span></a></aside></div>
+
+</div></main>
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="m-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs><path d="M24 4.500 43 19.800V39.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V19.800Z" fill="url(#m-gold)" stroke="url(#m-gold)" stroke-width="2.500" stroke-linejoin="round"/><g transform="translate(24 27.5) scale(0.8)" fill="#0B0D15"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></svg><span>Degen <b>Clubhouse</b></span></a><p style="margin-top:.8rem;max-width:22rem">Calculators for people who bet on everything. Kits for people who would rather build the game.</p></div>
+<div><h2>Calculators</h2><ul><li><a href="/tools/#sportsbook">Sportsbook</a></li><li><a href="/tools/#casino">Casino floor</a></li><li><a href="/tools/#trading">Trading desk</a></li><li><a href="/tools/#markets">Markets</a></li><li><a href="/tools/#bankroll">Bankroll</a></li><li><a href="/tools/#cardroom">Card room</a></li><li><a href="/tools/#workshop">Slot workshop</a></li></ul></div>
+<div><h2>Reference tables</h2><ul><li><a href="/odds/">American odds chart</a></li><li><a href="/parlay/">Parlay payout table</a></li><li><a href="/leverage/">Leverage and liquidation table</a></li><li><a href="/wagering/">Wagering requirement table</a></li><li><a href="/prediction-market-odds/">Prediction market prices as odds</a></li><li><a href="/rtp/">Slot RTP table</a></li><li><a href="/bets/">Bet types: Trixie to Goliath</a></li></ul></div>
+<div><h2>Studio</h2><ul><li><a href="/studio/slot-launch-playbook/">Slot Launch Playbook</a></li><li><a href="/studio/slot-math-kit/">Slot Math Kit</a></li><li><a href="/studio/ai-slot-stack/">The AI Slot Stack</a></li><li><a href="/studio/studio-bundle/">Studio Bundle</a></li><li><a href="/studio/clubhouse-logbook/">Clubhouse Logbook</a></li></ul><h2 style="margin-top:1.5rem">The clubhouse</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/kit/">The Kit</a></li><li><a href="/about/">About</a></li><li><a href="/methodology/">How we calculate</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/sitemap/">Sitemap</a></li><li><a href="/play-safe/">Play safe</a></li><li><a href="/legal/imprint/">Imprint</a></li><li><a href="/legal/privacy/">Privacy</a></li><li><a href="/legal/terms/">Terms</a></li><li><a href="/legal/disclosure/">Disclosure</a></li></ul></div>
+</div>
+<p class="warn"><span><strong>18+.</strong> For education only. Not advice. Most bets lose money on average. <a href="/play-safe/" style="text-decoration:underline">Play safe</a>.</span><span>© 2026 Degen Clubhouse</span></p>
+</div></footer>
+<dialog class="search" data-search-box aria-label="Search the site"><div class="search-in"><input type="search" placeholder="Search calculators, guides and terms" aria-label="Search" autocomplete="off" spellcheck="false"><div data-search-list></div><p class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></p></div></dialog>
+<div class="progress" aria-hidden="true"><i data-progress></i></div>
+<script src="/assets/site.js?v=68553473" defer></script>
+
+
+
+
+</body>
+</html>

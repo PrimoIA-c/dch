@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-root="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to hedge a bet: formula, examples and when it pays</title>
+<meta name="description" content="How to hedge a bet: the hedge stake formula, full and partial hedges, the last leg of a parlay, hedge versus cash-out, and what a hedge costs.">
+<link rel="canonical" href="https://degenclubhouse.com/guides/hedging-a-bet/">
+<meta property="og:site_name" content="Degen Clubhouse">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to hedge a bet: formula, examples and when it pays">
+<meta property="og:description" content="How to hedge a bet: the hedge stake formula, full and partial hedges, the last leg of a parlay, hedge versus cash-out, and what a hedge costs.">
+<meta property="og:url" content="https://degenclubhouse.com/guides/hedging-a-bet/">
+<meta property="og:image" content="https://degenclubhouse.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Degen Clubhouse: a parlay calculator showing the payout in gold and the share of the house in red">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0D15">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Degen Clubhouse guides" href="https://degenclubhouse.com/guides/feed.xml">
+<link rel="stylesheet" href="/assets/style.css?v=68553473">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to hedge a bet: formula, examples and when it pays","description":"How to hedge a bet: the hedge stake formula, full and partial hedges, the last leg of a parlay, hedge versus cash-out, and what a hedge costs.","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":"https://degenclubhouse.com/guides/hedging-a-bet/","author":{"@type":"Organization","name":"Degen Clubhouse","url":"https://degenclubhouse.com/"},"publisher":{"@type":"Organization","name":"Degen Clubhouse"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://degenclubhouse.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://degenclubhouse.com/guides/"},{"@type":"ListItem","position":3,"name":"How to hedge a bet: formula, examples and when it pays","item":"https://degenclubhouse.com/guides/hedging-a-bet/"}]}</script>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient>
+<linearGradient id="g-fire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A4F"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+<linearGradient id="g-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9C2D8"/></linearGradient>
+<linearGradient id="g-j" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+<linearGradient id="g-q" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<linearGradient id="g-k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93C5FD"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+<linearGradient id="g-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDA4AF"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+<linearGradient id="g-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3046"/><stop offset="1" stop-color="#141722"/></linearGradient>
+</defs><symbol id="s-J" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#0A5A54">J</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-j)">J</text></symbol><symbol id="s-Q" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#4C1D95">Q</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-q)">Q</text></symbol><symbol id="s-K" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#1E3A8A">K</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-k)">K</text></symbol><symbol id="s-A" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#881337">A</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-a)">A</text></symbol><symbol id="s-DI" viewBox="0 0 96 96"><g transform="rotate(-10 48 48)"><rect x="18" y="22" width="60" height="60" rx="14" fill="#6B7590"/><rect x="18" y="16" width="60" height="60" rx="14" fill="url(#g-ice)"/><g fill="#141722"><circle cx="34" cy="32" r="5.500"/><circle cx="62" cy="32" r="5.500"/><circle cx="48" cy="46" r="5.500"/><circle cx="34" cy="60" r="5.500"/><circle cx="62" cy="60" r="5.500"/></g></g></symbol><symbol id="s-CH" viewBox="0 0 96 96"><circle cx="48" cy="51" r="36" fill="#9A2A12"/><circle cx="48" cy="47" r="36" fill="url(#g-fire)"/><circle cx="48" cy="47" r="30.500" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="12 12" opacity=".95"/><circle cx="48" cy="47" r="21" fill="#141722"/><g transform="translate(48 46) scale(0.95)" fill="url(#g-gold)"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></symbol><symbol id="s-CR" viewBox="0 0 96 96"><path d="M12 78V34l18 15 18-29 18 29 18-15v44z" fill="#8A5A0C"/><path d="M12 73V30l18 15 18-29 18 29 18-15v43z" fill="url(#g-gold)"/><rect x="12" y="62" width="72" height="11" fill="#B67A14"/><circle cx="48" cy="52" r="6" fill="#EF4444"/><circle cx="28" cy="56" r="4" fill="#fff" opacity=".9"/><circle cx="68" cy="56" r="4" fill="#fff" opacity=".9"/><circle cx="12" cy="30" r="5" fill="#FBE58A"/><circle cx="48" cy="16" r="5" fill="#FBE58A"/><circle cx="84" cy="30" r="5" fill="#FBE58A"/></symbol><symbol id="s-S7" viewBox="0 0 96 96"><path d="M16 15h66v15L52 90H27l27-56H16z" fill="#7F1D1D"/><path d="M16 10h66v15L52 85H27l27-56H16z" fill="url(#g-fire)" stroke="#FBE58A" stroke-width="3" stroke-linejoin="round"/><path d="M23 17h52" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".7"/></symbol><symbol id="s-WILD" viewBox="0 0 96 96"><path d="M48 7 81 18v26c0 19-14 31-33 38C29 75 15 63 15 44V18z" fill="#8A5A0C"/><path d="M48 4 81 15v26c0 19-14 31-33 38C29 72 15 60 15 41V15z" fill="url(#g-gold)"/><path d="M48 12 73 20.500v20.500c0 14-10.500 23.500-25 29.500-14.500-6-25-15.500-25-29.500V20.500z" fill="url(#g-night)"/><g transform="translate(48 34) scale(1.05)" fill="url(#g-gold)"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g><rect x="12" y="60" width="72" height="21" rx="10.500" fill="url(#g-gold)"/><text x="48" y="75" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="12.500" letter-spacing="1.500" fill="#141722">WILD</text></symbol><symbol id="s-SCAT" viewBox="0 0 96 96"><circle cx="48" cy="42" r="34" fill="#4C1D95"/><circle cx="48" cy="39" r="34" fill="url(#g-q)"/><circle cx="48" cy="39" r="27" fill="url(#g-night)"/><g transform="rotate(-40 48 39)"><path d="M46 35h34v8h-5v8h-7v-8h-4v6h-7v-6H46z" fill="url(#g-gold)"/><circle cx="35" cy="39" r="13" fill="url(#g-gold)"/><circle cx="32.500" cy="39" r="5" fill="#141722"/></g><rect x="12" y="68" width="72" height="21" rx="10.500" fill="url(#g-fire)"/><text x="48" y="83" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="12.500" letter-spacing="1.500" fill="#fff">BONUS</text></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="m-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs><path d="M24 4.500 43 19.800V39.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V19.800Z" fill="url(#m-gold)" stroke="url(#m-gold)" stroke-width="2.500" stroke-linejoin="round"/><g transform="translate(24 27.5) scale(0.8)" fill="#0B0D15"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></svg><span>Degen <b>Clubhouse</b></span></a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Calculators</a><a href="/studio/">Studio</a><a href="/guides/" aria-current="page">Guides</a><a href="/glossary/">Glossary</a></nav>
+<div class="top-side"><button class="search-btn" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button><a class="age" href="/play-safe/" title="Adults only. Play safe.">18+</a><a class="btn brass small" href="/tools/slot-rtp-calculator/">Free slot RTP tool</a></div>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="/guides/">Guides</a></p>
+<h1>How to hedge a bet: formula, examples and when it pays</h1><p class="lead">To hedge a bet, divide the payout of your original bet by the decimal odds on the other side and stake that amount there. Both results then pay the same, and the price of that certainty is the book’s margin, paid a second time.</p>
+<div class="section with-aside"><article class="prose printed">
+<h2 id="the-hedge-bet-formula">The hedge bet formula</h2>
+<p>A hedge is a second bet on the opposite outcome, sized so that you are paid whichever side wins. In decimal odds:</p>
+<ul>
+<li><strong>Original payout</strong> = original stake × original odds</li>
+<li><strong>Hedge stake</strong> = original payout ÷ odds on the other side</li>
+<li><strong>Locked profit</strong> = original payout − original stake − hedge stake</li>
+</ul>
+<p>Take $100 at +400. The decimal price is 5.00, so the ticket pays $500. Your side has done well and the other side is now -150, which is 1.667 in decimal. The hedge stake is 500 ÷ 1.667 = $300. If the original bet wins, you collect $500 and lose the $300 hedge. If the hedge wins, it returns $500 and the original $100 is gone. Either way you get $500 back on $400 staked, a locked profit of $100. The <a href="/tools/hedge-calculator/">hedge calculator</a> runs the same sum for any pair of prices.</p>
+<h2 id="hedge-bet-examples-at-american-odds">Hedge bet examples at American odds</h2>
+<p>Here is the same $100 at +400, hedged at six different prices on the other side. The shorter the other side has become, the more the hedge costs and the less it locks in.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Other side now</th><th class="n">Decimal</th><th class="n">Hedge stake</th><th class="n">Locked profit</th><th class="n">Implied chances add up to</th></tr></thead>
+<tbody>
+<tr><td>+100</td><td class="n">2.000</td><td class="n">$250.00</td><td class="n">+$150.00</td><td class="n">70.0%</td></tr>
+<tr><td>-150</td><td class="n">1.667</td><td class="n">$300.00</td><td class="n">+$100.00</td><td class="n">80.0%</td></tr>
+<tr><td>-200</td><td class="n">1.500</td><td class="n">$333.33</td><td class="n">+$66.67</td><td class="n">86.7%</td></tr>
+<tr><td>-300</td><td class="n">1.333</td><td class="n">$375.00</td><td class="n">+$25.00</td><td class="n">95.0%</td></tr>
+<tr><td>-400</td><td class="n">1.250</td><td class="n">$400.00</td><td class="n">$0.00</td><td class="n">100.0%</td></tr>
+<tr><td>-500</td><td class="n">1.200</td><td class="n">$416.67</td><td class="n">−$16.67</td><td class="n">103.3%</td></tr>
+</tbody>
+</table></div>
+<p>The last column is the test. A hedge locks in a profit only when the implied chance of your original price and the implied chance of the hedge price add up to less than 100%. +400 implies 20%, so the hedge works at any price longer than -400, which implies 80%. At -500 the full hedge locks in a loss of $16.67. That is smaller than the $100 you lose if you do nothing and the bet fails, and it is still a loss.</p>
+<p>The upside you give up always equals the hedge stake. At -150 a winning ticket is worth $100 where it would have been worth $400.</p>
+<h2 id="how-a-partial-hedge-works">How a partial hedge works</h2>
+<p>Any stake between zero and the full hedge is a partial hedge. You keep more of the win and cover part of the loss. One size is worth knowing: <strong>original stake ÷ (hedge odds − 1)</strong> gets your stake back if the original bet loses. A bet at -150 pays two thirds of its stake in profit, so here that is 100 ÷ ⅔ = $150.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Hedge stake at -150</th><th class="n">Profit if the original bet wins</th><th class="n">Profit if the hedge wins</th><th class="n">Average result</th></tr></thead>
+<tbody>
+<tr><td>No hedge</td><td class="n">+$400.00</td><td class="n">−$100.00</td><td class="n">+$110.08</td></tr>
+<tr><td>$75</td><td class="n">+$325.00</td><td class="n">−$50.00</td><td class="n">+$107.56</td></tr>
+<tr><td>$150</td><td class="n">+$250.00</td><td class="n">$0.00</td><td class="n">+$105.04</td></tr>
+<tr><td>$225</td><td class="n">+$175.00</td><td class="n">+$50.00</td><td class="n">+$102.52</td></tr>
+<tr><td>$300, the full hedge</td><td class="n">+$100.00</td><td class="n">+$100.00</td><td class="n">+$100.00</td></tr>
+</tbody>
+</table></div>
+<p>Profit if the original bet wins is $400 minus the hedge stake. Profit if the hedge wins is two thirds of the hedge stake, minus the $100 original stake. The last column is explained in the section on cost below.</p>
+<h2 id="how-to-hedge-the-last-leg-of-a-parlay">How to hedge the last leg of a parlay</h2>
+<p>Once every other leg has won, treat the <a class="term" href="/glossary/#parlay" title="A single bet that combines several selections. All must win. Called an accumulator or multi outside North America.">parlay</a> as a single bet: its stake, its combined price, and the other side of the final game. A $25 <a href="/parlay/4-leg/">four-leg parlay</a> at -110 a leg is priced at +1228 and pays $332.08. With three legs in and the opponent in the last game at -110, the hedge stake is 332.08 ÷ 1.909 = $173.95. You lock in 332.08 − 25 − 173.95 = $133.13.</p>
+<p>Without the hedge, the last game is worth +$307.08 or −$25. Note the size of the second bet: $173.95 is about seven times the original stake, because the hedge insures the $332.08 payout, not the $25. If the opponent is +120, the hedge is $150.95 and the lock is $156.14. At -140 it is $193.71 and $113.37.</p>
+<h2 id="hedge-or-cash-out-how-to-compare">Hedge or cash out: how to compare</h2>
+<p>A cash-out offer does the same job as a full hedge: a fixed amount now in place of a result later. Compare them with one subtraction. Your profit from cashing out is the offer minus your original stake. Your profit from hedging is the locked profit. Take the larger.</p>
+<p>On the $100 at +400 ticket, a cash-out offer of $180 is a profit of $80. The hedge at -150 locks in $100, so the hedge is $20 better. The break-even offer is <strong>original payout × (1 − 1 ÷ hedge odds)</strong>: 500 × (1 − 0.6) = $200. Any offer above $200 beats that hedge. For the parlay the line is the $133.13 lock plus the $25 stake: $158.13.</p>
+<p>One practical difference is cash. The hedge needs $300 for the second bet. A cash-out needs nothing.</p>
+<h2 id="what-a-hedge-costs-in-expected-value">What a hedge costs in expected value</h2>
+<p>A hedge is a bet, and the price you take has the book’s margin in it. You paid margin once on the original bet. The hedge pays it again, on a larger stake.</p>
+<p>Put numbers on the example. Say the live market is +130 on your side and -150 on the other. <a href="/guides/how-to-remove-the-vig/">Removing the vig</a> gives fair chances of 42.02% and 57.98%, and a hold of 3.36%. Letting the bet ride means +$400 with a chance of 42.02% and −$100 with a chance of 57.98%. On the unrounded chances that averages +$110.08. The full hedge locks in $100. The gap of $10.08 is the <a href="/guides/expected-value-in-betting/">expected value</a> of the hedge bet itself: $300 × −3.36%.</p>
+<p>That is the last column of the partial hedge table. Every $75 hedged at -150 takes $2.52 off the average result. The first margin works the same way. If the market was +400 and -600 when you placed the bet, the hold was 5.41% and the $100 stake cost $5.41 on average. Original bet plus full hedge comes to $15.49 of margin on a position that started as a $100 bet.</p>
+<p>A hedge at the fair price, -138 here, would cost nothing on average and lock in $110.08. So shop for the hedge price. At -140 with another book the lock is $108.33 in place of $100.</p>
+<h2 id="when-hedging-pays">When hedging pays</h2>
+<p>On average it does not. The table shows the average result falling with every dollar hedged. What a hedge buys is a narrower range of outcomes. That is worth paying for when the swing is large next to your <a class="term" href="/glossary/#bankroll" title="Money set aside for betting or trading that you can lose without touching rent, bills or savings.">bankroll</a>, and not when it is small.</p>
+<p>The reasoning behind the <a href="/guides/kelly-criterion-explained/">Kelly criterion</a> puts a figure on “large”. It picks the hedge that makes a bankroll grow fastest over many decisions of this kind. For the example, a $500 payout hedged at -150 with a fair chance of 42.02%, the answer depends on how much money you have besides this ticket.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Bankroll besides this bet</th><th class="n">Growth-optimal hedge</th><th class="n">Share of the full hedge</th></tr></thead>
+<tbody>
+<tr><td>$500</td><td class="n">$264.71</td><td class="n">88%</td></tr>
+<tr><td>$1,000</td><td class="n">$239.50</td><td class="n">80%</td></tr>
+<tr><td>$2,000</td><td class="n">$189.08</td><td class="n">63%</td></tr>
+<tr><td>$5,000</td><td class="n">$37.82</td><td class="n">13%</td></tr>
+<tr><td>$5,750 or more</td><td class="n">$0</td><td class="n">0%</td></tr>
+</tbody>
+</table></div>
+<p>With $500 behind you, the ticket pays as much as everything else you have, and most of the full hedge is right. With $5,750 or more, the same ticket is small enough to ride. The figures lean on the fair chance being correct, so read them as a direction, not a prescription.</p>
+<h2 id="questions">Questions</h2>
+<h3>Does a hedge always lock in a profit?</h3>
+<p>No. It does only when the implied chances of the two prices add up to less than 100%. Back one side at -110, then put $100 on the other side at -110, and you lose $9.09 whichever side wins.</p>
+<h3>How do you hedge a futures bet?</h3>
+<p>With the same formula, once the bet is one result from winning. $50 at +600 before the season pays $350. If the opponent in the final is -200, the hedge stake is 350 ÷ 1.5 = $233.33 and the lock is 350 − 50 − 233.33 = $66.67.</p>
+<h3>Can you hedge a bet with three possible results?</h3>
+<p>Yes, by covering both of the other results. Divide the original payout by each price. $100 at +400 with the draw at +250 (3.50) and the other team at +120 (2.20) needs $142.86 and $227.27. The lock is 500 − 100 − 370.13 = $29.87. Hedge one side only and the third result is uncovered.</p>
+<h3>Is hedging the same as arbitrage?</h3>
+<p>The arithmetic is the same: two bets that cover both sides. The timing differs. An <a class="term" href="/glossary/#arbitrage" title="Backing every outcome of an event at different books so the prices guarantee a profit. Rare, thin and short-lived.">arbitrage</a> is placed in one go, at two books whose prices add up to less than 100%. A hedge comes later, after the price has moved your way. <a href="/guides/arbitrage-betting-explained/">Arbitrage betting explained</a> covers the first case.</p>
+
+<section class="try" id="try-it"><h2>Try it with your own numbers</h2><p>Enter your original bet and the price now available on the other side. You get the hedge stake that pays the same whatever happens.</p><div class="calc" data-calc="hedge-calculator">
+<div class="ticket-head"><b>Hedge calculator</b><span>Sportsbook</span></div>
+<div class="inputs"><label class="field"><span>Odds format</span><select id="f-fmt" data-field="fmt" data-kind="select"><option value="american" selected>American (-110)</option><option value="decimal">Decimal (1.91)</option><option value="fractional">Fractional (10/11)</option></select></label><label class="field"><span>Original stake</span><span class="control"><i class="pre">$</i><input type="number" step="any" inputmode="decimal" id="f-stake" data-field="stake" data-kind="num" value="100" min="0"></span></label><label class="field"><span>Original odds</span><span class="control"><input type="text" autocomplete="off" id="f-odds" data-field="odds" data-kind="odds" value="+400"></span></label><label class="field"><span>Odds on the other side now</span><span class="control"><input type="text" autocomplete="off" id="f-hedge" data-field="hedge" data-kind="odds" value="-150"></span></label></div>
+<div class="outputs" aria-live="polite"><p class="msg" data-msg hidden></p><div class="row" data-r="hstake" data-tone="mark" data-tone0="mark"><span class="k">Hedge stake</span><span class="v" id="r-hstake">$300.00</span></div><div class="row" data-r="locked" data-tone="" data-tone0=""><span class="k">Profit whichever side wins</span><span class="v" id="r-locked">+$100.00</span></div><div class="row" data-r="nohedge" data-tone="" data-tone0=""><span class="k">Profit if you let it ride and win</span><span class="v" id="r-nohedge">+$400.00</span></div><div class="row" data-r="giveup" data-tone="red" data-tone0="red"><span class="k">Upside you give up</span><span class="v" id="r-giveup">$300.00</span></div></div>
+</div><p class="note-line"><a href="/tools/hedge-calculator/">Open the full hedge calculator</a>, with its formula and its limits.</p></section>
+<p class="crumbs">Published 24 December 2026.</p>
+</article>
+<aside class="aside"><h2>On this page</h2><ul class="minor toc"><li><a href="#the-hedge-bet-formula">The hedge bet formula</a></li><li><a href="#hedge-bet-examples-at-american-odds">Hedge bet examples at American odds</a></li><li><a href="#how-a-partial-hedge-works">How a partial hedge works</a></li><li><a href="#how-to-hedge-the-last-leg-of-a-parlay">How to hedge the last leg of a parlay</a></li><li><a href="#hedge-or-cash-out-how-to-compare">Hedge or cash out: how to compare</a></li><li><a href="#what-a-hedge-costs-in-expected-value">What a hedge costs in expected value</a></li><li><a href="#when-hedging-pays">When hedging pays</a></li><li><a href="#questions">Questions</a></li><li><a href="#try-it">Try it with your own numbers</a></li></ul><h2>The calculator</h2><a class="rel" href="/tools/hedge-calculator/"><b>Hedge calculator</b><span>How much do I bet on the other side to lock in a profit?</span></a><h2>More guides</h2><a class="rel" href="/guides/kelly-criterion-explained/"><b>The Kelly criterion, explained with worked bets</b><span>The Kelly criterion formula for decimal and American odds, with worked bets, full, half and quarter Kelly, and what a wrong win chance costs.</span></a><a class="rel" href="/guides/how-to-remove-the-vig/"><b>How to remove the vig and find fair odds</b><span>Remove the vig from any betting line in three steps. Worked examples at -110/-110, -125/+105 and a three-way soccer market, with the formulas.</span></a><a class="rel" href="/guides/expected-value-in-betting/"><b>Expected value in betting: the one number that matters</b><span>Expected value (EV) is what a bet earns or costs on average. The formula, break-even win rates, the link to the house margin and worked examples.</span></a><a class="promo" href="/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg" alt="" width="720" height="960" loading="lazy"><span><small>Keep the record</small><b>Clubhouse Logbook</b><span>A bankroll tracker that does not flatter.</span><em>$12</em></span></a></aside></div>
+
+</div></main>
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="m-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs><path d="M24 4.500 43 19.800V39.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V19.800Z" fill="url(#m-gold)" stroke="url(#m-gold)" stroke-width="2.500" stroke-linejoin="round"/><g transform="translate(24 27.5) scale(0.8)" fill="#0B0D15"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></svg><span>Degen <b>Clubhouse</b></span></a><p style="margin-top:.8rem;max-width:22rem">Calculators for people who bet on everything. Kits for people who would rather build the game.</p></div>
+<div><h2>Calculators</h2><ul><li><a href="/tools/#sportsbook">Sportsbook</a></li><li><a href="/tools/#casino">Casino floor</a></li><li><a href="/tools/#trading">Trading desk</a></li><li><a href="/tools/#markets">Markets</a></li><li><a href="/tools/#bankroll">Bankroll</a></li><li><a href="/tools/#cardroom">Card room</a></li><li><a href="/tools/#workshop">Slot workshop</a></li></ul></div>
+<div><h2>Reference tables</h2><ul><li><a href="/odds/">American odds chart</a></li><li><a href="/parlay/">Parlay payout table</a></li><li><a href="/leverage/">Leverage and liquidation table</a></li><li><a href="/wagering/">Wagering requirement table</a></li><li><a href="/prediction-market-odds/">Prediction market prices as odds</a></li><li><a href="/rtp/">Slot RTP table</a></li><li><a href="/bets/">Bet types: Trixie to Goliath</a></li></ul></div>
+<div><h2>Studio</h2><ul><li><a href="/studio/slot-launch-playbook/">Slot Launch Playbook</a></li><li><a href="/studio/slot-math-kit/">Slot Math Kit</a></li><li><a href="/studio/ai-slot-stack/">The AI Slot Stack</a></li><li><a href="/studio/studio-bundle/">Studio Bundle</a></li><li><a href="/studio/clubhouse-logbook/">Clubhouse Logbook</a></li></ul><h2 style="margin-top:1.5rem">The clubhouse</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/kit/">The Kit</a></li><li><a href="/about/">About</a></li><li><a href="/methodology/">How we calculate</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/sitemap/">Sitemap</a></li><li><a href="/play-safe/">Play safe</a></li><li><a href="/legal/imprint/">Imprint</a></li><li><a href="/legal/privacy/">Privacy</a></li><li><a href="/legal/terms/">Terms</a></li><li><a href="/legal/disclosure/">Disclosure</a></li></ul></div>
+</div>
+<p class="warn"><span><strong>18+.</strong> For education only. Not advice. Most bets lose money on average. <a href="/play-safe/" style="text-decoration:underline">Play safe</a>.</span><span>© 2026 Degen Clubhouse</span></p>
+</div></footer>
+<dialog class="search" data-search-box aria-label="Search the site"><div class="search-in"><input type="search" placeholder="Search calculators, guides and terms" aria-label="Search" autocomplete="off" spellcheck="false"><div data-search-list></div><p class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></p></div></dialog>
+<div class="progress" aria-hidden="true"><i data-progress></i></div>
+<script src="/assets/site.js?v=68553473" defer></script>
+<script src="/assets/calculators.js?v=68553473" defer></script>
+
+
+
+</body>
+</html>

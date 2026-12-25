@@ -1,0 +1,84 @@
+window.DC_GAME = {"name":"Clubhouse Classic","rows":3,"lines":[[2,2,2,2,2],[1,1,1,1,1],[3,3,3,3,3],[1,2,3,2,1],[3,2,1,2,3],[1,1,2,3,3],[3,3,2,1,1],[2,1,1,1,2],[2,3,3,3,2],[1,2,2,2,1],[3,2,2,2,3],[2,1,2,3,2],[2,3,2,1,2],[1,2,1,2,1],[3,2,3,2,3],[2,2,1,2,2],[2,2,3,2,2],[1,1,3,1,1],[3,3,1,3,3],[1,3,3,3,1]],"wild":"WILD","scatter":"SCAT","pays":{"S7":{"3":100,"4":500,"5":2000},"CR":{"3":50,"4":200,"5":750},"CH":{"3":40,"4":120,"5":400},"DI":{"3":30,"4":80,"5":300},"A":{"3":20,"4":50,"5":200},"K":{"3":15,"4":40,"5":125},"Q":{"3":10,"4":30,"5":100},"J":{"3":10,"4":25,"5":80}},"scatterPays":{"3":2,"4":10,"5":50},"freeSpins":{"3":10,"4":15,"5":25},"freeSpinMultiplier":2,"retrigger":true,"reels":[["SCAT","S7","Q","K","K","K","A","J","CH","Q","Q","K","J","J","Q","CR","CH","DI","CH","CR","DI","A","CR","Q","K","CR","A","A","J","Q","DI","K","DI","J","J","DI"],["CR","SCAT","CR","K","A","Q","J","S7","K","Q","J","A","K","J","J","J","DI","Q","K","CH","Q","CH","CR","A","DI","CH","Q","J","A","CH","CH","K","DI","CR","Q","K","J","DI","WILD"],["J","J","SCAT","CH","WILD","CH","A","K","CR","K","J","CR","J","S7","Q","Q","CR","CH","A","A","CH","SCAT","J","J","K","A","Q","S7","Q","K","A","K","WILD","Q","DI","DI","Q","DI"],["SCAT","A","Q","J","Q","J","Q","Q","DI","K","WILD","A","K","A","CH","A","CH","DI","K","Q","J","J","S7","S7","K","J","WILD","CR","K","CR","J","J","Q","WILD","Q","DI","CH","A","J"],["K","SCAT","CH","A","A","J","A","J","Q","J","K","K","J","DI","Q","A","CH","CH","J","DI","DI","K","CR","Q","Q","CR","CH","J","Q","J","CR","K","S7","K","Q","A","DI","CR"]]};
+// Demo of Clubhouse Classic, the example game of the Slot Math Kit. The build puts the game file in DC_GAME above this script.
+// Same rules as the kit's simulator: 20 fixed lines read from the left, wild on reels 2 to 4, scatter pays on the total bet
+// and awards free spins at a multiplier. Demo credits only.
+(function () {
+  'use strict';
+  var G = window.DC_GAME;
+  if (!G) return;
+  var ROWS = 3, BET = G.lines.length, START = 1000;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+  var cell = function (s) { return '<div class="cell"><svg viewBox="0 0 96 96" aria-hidden="true"><use href="#s-' + s + '"/></svg></div>'; };
+  var at = function (r, i) { var strip = G.reels[r]; return strip[((i % strip.length) + strip.length) % strip.length]; };
+
+  function evaluate(stops) {
+    var grid = [], scatters = 0, hot = {}, units = 0, r, row;
+    for (r = 0; r < 5; r++) { grid[r] = []; for (row = 0; row < ROWS; row++) { grid[r][row] = at(r, stops[r] + row); if (grid[r][row] === G.scatter) scatters++; } }
+    G.lines.forEach(function (line) {
+      var first = grid[0][line[0] - 1];
+      if (first === G.scatter || first === G.wild) return;
+      var k = 1;
+      while (k < 5 && (grid[k][line[k] - 1] === first || grid[k][line[k] - 1] === G.wild)) k++;
+      var pay = k >= 3 ? G.pays[first][k] || 0 : 0;
+      if (pay) { units += pay; for (var i = 0; i < k; i++) hot[i + '-' + (line[i] - 1)] = 1; }
+    });
+    scatters = Math.min(scatters, 5);
+    if (scatters >= 3) for (r = 0; r < 5; r++) for (row = 0; row < ROWS; row++) if (grid[r][row] === G.scatter) hot[r + '-' + row] = 1;
+    return { win: units + (G.scatterPays[scatters] || 0) * BET, free: G.freeSpins[scatters] || 0, hot: hot };
+  }
+
+  window.DC_SLOT = { evaluate: evaluate, bet: BET };
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-slot]'), function (root) {
+    var reels = root.querySelectorAll('.reel'), btn = root.querySelector('[data-spin]');
+    var elBal = root.querySelector('[data-bal]'), elWin = root.querySelector('[data-win]'), elNote = root.querySelector('[data-note]');
+    var s = { bal: START, free: 0, stops: JSON.parse(root.getAttribute('data-stops')), busy: false, staked: 0, back: 0 };
+
+    function label() { btn.textContent = s.free > 0 ? 'Free spin (' + s.free + ' left)' : s.bal < BET ? 'Refill demo credits' : 'Spin (' + BET + ' credits)'; }
+    function settle(next, res, won, free) {
+      Array.prototype.forEach.call(reels, function (reel, r) {
+        var strip = reel.querySelector('.strip');
+        strip.style.transition = 'none'; strip.style.transform = 'translateY(0)';
+        strip.innerHTML = [0, 1, 2].map(function (row) { return cell(at(r, next[r] + row)); }).join('');
+        Array.prototype.forEach.call(strip.children, function (c, row) { if (res.hot[r + '-' + row]) c.className = 'cell win'; });
+      });
+      root.querySelector('.reels').className = 'reels' + (Object.keys(res.hot).length ? ' has-win' : '');
+      s.stops = next; s.bal += won; s.back += won; s.busy = false; btn.disabled = false;
+      if (res.free && (!free || G.retrigger)) s.free += res.free;
+      elBal.textContent = fmt(s.bal); elWin.textContent = fmt(won);
+      var parts = [];
+      if (res.free && (!free || G.retrigger)) parts.push(res.free + ' free spins at x' + G.freeSpinMultiplier + '.');
+      else if (won) parts.push((free ? 'Free spin, x' + G.freeSpinMultiplier + ': won ' : 'Won ') + fmt(won) + ' credits.');
+      else parts.push('No win.');
+      parts.push('Returned so far: ' + (s.back / s.staked * 100).toFixed(1) + '% of ' + fmt(s.staked) + ' credits staked. The long-run figure is 96.37%.');
+      elNote.textContent = parts.join(' ');
+      label();
+    }
+    function spin() {
+      if (s.busy) return;
+      if (s.free === 0 && s.bal < BET) { s.bal = START; elBal.textContent = fmt(s.bal); elNote.textContent = 'Demo credits refilled. They are free and worth nothing.'; label(); return; }
+      var free = s.free > 0;
+      if (free) s.free--; else { s.bal -= BET; s.staked += BET; }
+      var next = G.reels.map(function (strip) { return Math.floor(Math.random() * strip.length); });
+      var res = evaluate(next), won = res.win * (free ? G.freeSpinMultiplier : 1);
+      root.querySelector('.reels').className = 'reels';
+      s.busy = true; btn.disabled = true; elBal.textContent = fmt(s.bal); elWin.textContent = '0';
+      if (still) { settle(next, res, won, free); return; }
+      Array.prototype.forEach.call(reels, function (reel, r) {
+        var strip = reel.querySelector('.strip'), n = 18 + r * 5, html = '', i;
+        for (i = 0; i < n - 3; i++) html += cell(at(r, next[r] + i));
+        for (i = 0; i < 3; i++) html += cell(at(r, s.stops[r] + i));
+        strip.style.transition = 'none';
+        strip.innerHTML = html;
+        strip.style.transform = 'translateY(-' + ((n - 3) / n * 100) + '%)';
+        void strip.offsetHeight;
+        strip.style.transition = 'transform ' + (0.75 + r * 0.2) + 's cubic-bezier(.2,.75,.25,1)';
+        strip.style.transform = 'translateY(0)';
+      });
+      setTimeout(function () { settle(next, res, won, free); }, 750 + 4 * 200 + 60);
+    }
+    btn.addEventListener('click', spin);
+    label();
+  });
+})();

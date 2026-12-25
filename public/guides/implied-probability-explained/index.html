@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-root="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implied probability: how to convert odds to a percentage</title>
+<meta name="description" content="Implied probability formulas for American, decimal and fractional odds, the reverse conversion, a table of common prices and the break-even win rate.">
+<link rel="canonical" href="https://degenclubhouse.com/guides/implied-probability-explained/">
+<meta property="og:site_name" content="Degen Clubhouse">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Implied probability: how to convert odds to a percentage">
+<meta property="og:description" content="Implied probability formulas for American, decimal and fractional odds, the reverse conversion, a table of common prices and the break-even win rate.">
+<meta property="og:url" content="https://degenclubhouse.com/guides/implied-probability-explained/">
+<meta property="og:image" content="https://degenclubhouse.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Degen Clubhouse: a parlay calculator showing the payout in gold and the share of the house in red">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0D15">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Degen Clubhouse guides" href="https://degenclubhouse.com/guides/feed.xml">
+<link rel="stylesheet" href="/assets/style.css?v=68553473">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Implied probability: how to convert odds to a percentage","description":"Implied probability formulas for American, decimal and fractional odds, the reverse conversion, a table of common prices and the break-even win rate.","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":"https://degenclubhouse.com/guides/implied-probability-explained/","author":{"@type":"Organization","name":"Degen Clubhouse","url":"https://degenclubhouse.com/"},"publisher":{"@type":"Organization","name":"Degen Clubhouse"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://degenclubhouse.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://degenclubhouse.com/guides/"},{"@type":"ListItem","position":3,"name":"Implied probability: how to convert odds to a percentage","item":"https://degenclubhouse.com/guides/implied-probability-explained/"}]}</script>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient>
+<linearGradient id="g-fire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A4F"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+<linearGradient id="g-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9C2D8"/></linearGradient>
+<linearGradient id="g-j" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+<linearGradient id="g-q" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<linearGradient id="g-k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93C5FD"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+<linearGradient id="g-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDA4AF"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+<linearGradient id="g-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3046"/><stop offset="1" stop-color="#141722"/></linearGradient>
+</defs><symbol id="s-J" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#0A5A54">J</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-j)">J</text></symbol><symbol id="s-Q" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#4C1D95">Q</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-q)">Q</text></symbol><symbol id="s-K" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#1E3A8A">K</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-k)">K</text></symbol><symbol id="s-A" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#881337">A</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-a)">A</text></symbol><symbol id="s-DI" viewBox="0 0 96 96"><g transform="rotate(-10 48 48)"><rect x="18" y="22" width="60" height="60" rx="14" fill="#6B7590"/><rect x="18" y="16" width="60" height="60" rx="14" fill="url(#g-ice)"/><g fill="#141722"><circle cx="34" cy="32" r="5.500"/><circle cx="62" cy="32" r="5.500"/><circle cx="48" cy="46" r="5.500"/><circle cx="34" cy="60" r="5.500"/><circle cx="62" cy="60" r="5.500"/></g></g></symbol><symbol id="s-CH" viewBox="0 0 96 96"><circle cx="48" cy="51" r="36" fill="#9A2A12"/><circle cx="48" cy="47" r="36" fill="url(#g-fire)"/><circle cx="48" cy="47" r="30.500" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="12 12" opacity=".95"/><circle cx="48" cy="47" r="21" fill="#141722"/><g transform="translate(48 46) scale(0.95)" fill="url(#g-gold)"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></symbol><symbol id="s-CR" viewBox="0 0 96 96"><path d="M12 78V34l18 15 18-29 18 29 18-15v44z" fill="#8A5A0C"/><path d="M12 73V30l18 15 18-29 18 29 18-15v43z" fill="url(#g-gold)"/><rect x="12" y="62" width="72" height="11" fill="#B67A14"/><circle cx="48" cy="52" r="6" fill="#EF4444"/><circle cx="28" cy="56" r="4" fill="#fff" opacity=".9"/><circle cx="68" cy="56" r="4" fill="#fff" opacity=".9"/><circle cx="12" cy="30" r="5" fill="#FBE58A"/><circle cx="48" cy="16" r="5" fill="#FBE58A"/><circle cx="84" cy="30" r="5" fill="#FBE58A"/></symbol><symbol id="s-S7" viewBox="0 0 96 96"><path d="M16 15h66v15L52 90H27l27-56H16z" fill="#7F1D1D"/><path d="M16 10h66v15L52 85H27l27-56H16z" fill="url(#g-fire)" stroke="#FBE58A" stroke-width="3" stroke-linejoin="round"/><path d="M23 17h52" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".7"/></symbol><symbol id="s-WILD" viewBox="0 0 96 96"><path d="M48 7 81 18v26c0 19-14 31-33 38C29 75 15 63 15 44V18z" fill="#8A5A0C"/><path d="M48 4 81 15v26c0 19-14 31-33 38C29 72 15 60 15 41V15z" fill="url(#g-gold)"/><path d="M48 12 73 20.500v20.500c0 14-10.500 23.500-25 29.500-14.500-6-25-15.500-25-29.500V20.500z" fill="url(#g-night)"/><g transform="translate(48 34) scale(1.05)" fill="url(#g-gold)"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g><rect x="12" y="60" width="72" height="21" rx="10.500" fill="url(#g-gold)"/><text x="48" y="75" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="12.500" letter-spacing="1.500" fill="#141722">WILD</text></symbol><symbol id="s-SCAT" viewBox="0 0 96 96"><circle cx="48" cy="42" r="34" fill="#4C1D95"/><circle cx="48" cy="39" r="34" fill="url(#g-q)"/><circle cx="48" cy="39" r="27" fill="url(#g-night)"/><g transform="rotate(-40 48 39)"><path d="M46 35h34v8h-5v8h-7v-8h-4v6h-7v-6H46z" fill="url(#g-gold)"/><circle cx="35" cy="39" r="13" fill="url(#g-gold)"/><circle cx="32.500" cy="39" r="5" fill="#141722"/></g><rect x="12" y="68" width="72" height="21" rx="10.500" fill="url(#g-fire)"/><text x="48" y="83" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="12.500" letter-spacing="1.500" fill="#fff">BONUS</text></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="m-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs><path d="M24 4.500 43 19.800V39.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V19.800Z" fill="url(#m-gold)" stroke="url(#m-gold)" stroke-width="2.500" stroke-linejoin="round"/><g transform="translate(24 27.5) scale(0.8)" fill="#0B0D15"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></svg><span>Degen <b>Clubhouse</b></span></a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Calculators</a><a href="/studio/">Studio</a><a href="/guides/" aria-current="page">Guides</a><a href="/glossary/">Glossary</a></nav>
+<div class="top-side"><button class="search-btn" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button><a class="age" href="/play-safe/" title="Adults only. Play safe.">18+</a><a class="btn brass small" href="/tools/slot-rtp-calculator/">Free slot RTP tool</a></div>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="/guides/">Guides</a></p>
+<h1>Implied probability: how to convert odds to a percentage</h1><p class="lead">Implied probability is a betting price written as a percentage: the share of the time the bet has to win for you to break even. Divide 1 by the decimal odds to get it.</p>
+<div class="section with-aside"><article class="prose printed">
+<h2 id="what-is-implied-probability">What is implied probability</h2>
+<p>Implied probability is the chance of winning that a price needs in order to break even. The formula is 1 divided by the decimal odds, written as a percentage. It turns three odds formats into one number you can compare with your own view of the event.</p>
+<p>At decimal odds of 2.50 the implied probability is 1 ÷ 2.50 = 40%. At -110, which is 1.909 in decimal, it is 52.38%. The <a href="/tools/odds-converter/">odds converter</a> shows the percentage for a price typed in any format. If the formats themselves are new to you, start with <a href="/guides/how-to-read-odds/">how to read betting odds</a>.</p>
+<h2 id="implied-probability-formula-for-american-odds">Implied probability formula for American odds</h2>
+<p>American odds need one of two formulas, depending on the sign.</p>
+<ul>
+<li><strong>Minus odds:</strong> odds ÷ (odds + 100), ignoring the minus sign. At -150 that is 150 ÷ 250 = 60%.</li>
+<li><strong>Plus odds:</strong> 100 ÷ (odds + 100). At +150 that is 100 ÷ 250 = 40%.</li>
+</ul>
+<p>Both formulas say the same thing: the amount you risk, divided by the total that comes back if you win. At -150 you risk $150 and get $250 back. At +150 you risk $100 and get $250 back.</p>
+<p>Two more to check your working. -250 implies 250 ÷ 350 = 71.43%. +120 implies 100 ÷ 220 = 45.45%.</p>
+<h2 id="implied-probability-from-decimal-and-fractional-odds">Implied probability from decimal and fractional odds</h2>
+<p><strong>Decimal odds:</strong> 1 ÷ decimal. A price of 1.80 implies 1 ÷ 1.80 = 55.56%. A price of 4.00 implies 25%.</p>
+<p><strong>Fractional odds:</strong> the bottom number divided by the sum of both numbers. At 5/2 that is 2 ÷ (5 + 2) = 28.57%. At 10/11 it is 11 ÷ 21 = 52.38%. That matches -110, because 10/11 and -110 are the same price.</p>
+<h2 id="odds-to-implied-probability-table">Odds to implied probability table</h2>
+<p>Each row is one price in three formats, with the percentage it implies.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>American</th><th class="n">Decimal</th><th class="n">Fractional</th><th class="n">Implied probability</th></tr></thead>
+<tbody>
+<tr><td>-500</td><td class="n">1.20</td><td class="n">1/5</td><td class="n">83.33%</td></tr>
+<tr><td>-200</td><td class="n">1.50</td><td class="n">1/2</td><td class="n">66.67%</td></tr>
+<tr><td>-150</td><td class="n">1.667</td><td class="n">2/3</td><td class="n">60.00%</td></tr>
+<tr><td>-110</td><td class="n">1.909</td><td class="n">10/11</td><td class="n">52.38%</td></tr>
+<tr><td>+100</td><td class="n">2.00</td><td class="n">1/1</td><td class="n">50.00%</td></tr>
+<tr><td>+150</td><td class="n">2.50</td><td class="n">3/2</td><td class="n">40.00%</td></tr>
+<tr><td>+200</td><td class="n">3.00</td><td class="n">2/1</td><td class="n">33.33%</td></tr>
+<tr><td>+400</td><td class="n">5.00</td><td class="n">4/1</td><td class="n">20.00%</td></tr>
+</tbody>
+</table></div>
+<p>The pages in the odds section, such as <a href="/odds/minus-110/">-110 odds</a>, work through a single price in more detail.</p>
+<h2 id="how-to-convert-implied-probability-to-odds">How to convert implied probability to odds</h2>
+<p>The reverse conversion starts from a percentage, for example your own estimate of a team’s chance, and returns the price that breaks even at that chance.</p>
+<ul>
+<li><strong>Decimal:</strong> 1 ÷ probability. A 40% chance is 1 ÷ 0.40 = 2.50.</li>
+<li><strong>American, above 50%:</strong> −100 × probability ÷ (1 − probability). A 60% chance is −100 × 0.60 ÷ 0.40 = -150.</li>
+<li><strong>American, below 50%:</strong> 100 × (1 − probability) ÷ probability. A 25% chance is 100 × 0.75 ÷ 0.25 = +300.</li>
+</ul>
+<div class="table-scroll"><table>
+<thead><tr><th class="n">Probability</th><th class="n">Decimal</th><th class="n">American</th><th class="n">Fractional</th></tr></thead>
+<tbody>
+<tr><td class="n">10%</td><td class="n">10.00</td><td class="n">+900</td><td class="n">9/1</td></tr>
+<tr><td class="n">25%</td><td class="n">4.00</td><td class="n">+300</td><td class="n">3/1</td></tr>
+<tr><td class="n">40%</td><td class="n">2.50</td><td class="n">+150</td><td class="n">3/2</td></tr>
+<tr><td class="n">50%</td><td class="n">2.00</td><td class="n">+100</td><td class="n">1/1</td></tr>
+<tr><td class="n">60%</td><td class="n">1.667</td><td class="n">-150</td><td class="n">2/3</td></tr>
+<tr><td class="n">75%</td><td class="n">1.333</td><td class="n">-300</td><td class="n">1/3</td></tr>
+<tr><td class="n">90%</td><td class="n">1.111</td><td class="n">-900</td><td class="n">1/9</td></tr>
+</tbody>
+</table></div>
+<p>Use it to price your own opinion. If you rate a side at 40%, +150 is the break-even price. Anything longer than +150 pays more than your estimate requires. Anything shorter pays less.</p>
+<h2 id="why-implied-probabilities-add-up-to-more-than-100">Why implied probabilities add up to more than 100%</h2>
+<p>The real chances of every outcome of an event add up to exactly 100%. The implied probabilities in a bookmaker’s market add up to more. The surplus is the bookmaker’s margin, also called the vig or the <a class="term" href="/glossary/#overround" title="The amount by which the implied chances in a market exceed 100%. It is the bookmaker’s margin seen from the price side.">overround</a>.</p>
+<p>A point spread priced at -110 on both sides implies 52.38% twice, a total of 104.76%. A three-way football market at 2.10, 3.40 and 3.60 implies 47.62%, 29.41% and 27.78%, a total of 104.81%.</p>
+<p>So an implied probability is not the bookmaker’s forecast. It is the forecast with a charge on top. For a rough view of the chance the market assigns, divide each implied probability by the total. In the three-way market that gives 45.43%, 28.06% and 26.50%, which add up to 100%. The guide on <a href="/guides/how-to-remove-the-vig/">how to remove the vig</a> covers this method, the alternatives and their limits.</p>
+<p>The total can fall below 100% only when you take the best price on each outcome from different bookmakers. That is the test for an <a class="term" href="/glossary/#arbitrage" title="Backing every outcome of an event at different books so the prices guarantee a profit. Rare, thin and short-lived.">arbitrage</a>, and <a href="/guides/arbitrage-betting-explained/">arbitrage betting explained</a> works through the stakes.</p>
+<h2 id="implied-probability-is-your-break-even-win-rate">Implied probability is your break-even win rate</h2>
+<p>This is the most practical reading of the number. Win more often than the implied probability and bets at that price make money over time. Win less often and they lose it.</p>
+<p>At +150 the implied probability is 40%. Place 100 bets of $100 and win 40: the winners bring in 40 × $150 = $6,000 and the losers cost 60 × $100 = $6,000. You are level. Win 42 and you are $500 up. Win 38 and you are $500 down.</p>
+<p>At -110 you risk $110 to win $100, and the break-even rate is 52.38%. Over 100 bets you stake $11,000.</p>
+<div class="table-scroll"><table>
+<thead><tr><th class="n">Wins out of 100</th><th class="n">Won</th><th class="n">Lost</th><th class="n">Result</th></tr></thead>
+<tbody>
+<tr><td class="n">50</td><td class="n">$5,000</td><td class="n">$5,500</td><td class="n">−$500</td></tr>
+<tr><td class="n">52</td><td class="n">$5,200</td><td class="n">$5,280</td><td class="n">−$80</td></tr>
+<tr><td class="n">53</td><td class="n">$5,300</td><td class="n">$5,170</td><td class="n">+$130</td></tr>
+<tr><td class="n">55</td><td class="n">$5,500</td><td class="n">$4,950</td><td class="n">+$550</td></tr>
+<tr><td class="n">60</td><td class="n">$6,000</td><td class="n">$4,400</td><td class="n">+$1,600</td></tr>
+</tbody>
+</table></div>
+<p>A bettor who picks winners half the time at -110 loses $500 per 100 bets. Being right as often as wrong is not enough, because the price asks for 52.38%.</p>
+<p>Comparing your own estimate with the implied probability is the whole of <a href="/guides/expected-value-in-betting/">expected value in betting</a>. If your true chance is 55% at a price that implies 52.38%, a $100 bet is worth +$5.00 on average. If your true chance is 50%, the same bet is worth −$4.55. The difficulty is never the conversion. It is knowing whether your 55% is real.</p>
+<h2 id="implied-probability-example-two-prices-on-the-same-bet">Implied probability example: two prices on the same bet</h2>
+<p>Percentages make small price differences visible. Say one book has a team at -120 and another has the same team at -110. A $100 stake returns $183.33 at the first and $190.91 at the second, which does not look like much.</p>
+<p>In implied probability, -120 is 54.55% and -110 is 52.38%. The first book asks you to win about two points more often for the same bet. Suppose you win 54 of 100 bets at $100 each. At -110 you finish $309.09 up. At -120 you finish $100 down. The same record is a profit at one price and a loss at the other, because 54% sits between the two break-even rates.</p>
+<h2 id="common-mistakes-with-implied-probability">Common mistakes with implied probability</h2>
+<ul>
+<li><strong>Using the plus formula on minus odds.</strong> 100 ÷ (110 + 100) gives 47.62%, which is the answer for +110. For -110 the 110 goes on top.</li>
+<li><strong>Dividing a fraction straight through.</strong> 5/2 is not 2 ÷ 5 = 40%. The stake belongs in the bottom line: 2 ÷ 7 = 28.57%.</li>
+<li><strong>Reading the result as a forecast.</strong> Every price carries the bookmaker’s margin, so it overstates the chance behind it.</li>
+</ul>
+<h2 id="questions">Questions</h2>
+<h3>What is the implied probability of -110?</h3>
+<p>52.38%. The sum is 110 ÷ 210. You need to win 52.38% of bets at -110 to break even, and when both sides of a market are -110 the two implied probabilities total 104.76%.</p>
+<h3>What is the implied probability of +200?</h3>
+<p>33.33%. The sum is 100 ÷ 300. A bet at +200 breaks even if it wins one time in three.</p>
+<h3>Is implied probability the real chance of winning?</h3>
+<p>No. It includes the bookmaker’s margin, so it overstates the chance the market assigns. Even with the margin taken out, what is left is the market’s opinion of the event, not a measured fact about it.</p>
+<h3>How do you calculate the implied probability of a parlay?</h3>
+<p>Multiply the implied probabilities of the legs. Two legs at -110 give 52.38% × 52.38% = 27.44%, which is the +264 the <a class="term" href="/glossary/#parlay" title="A single bet that combines several selections. All must win. Called an accumulator or multi outside North America.">parlay</a> pays. The margin in each leg is multiplied along with it, so the gap between the price and the real chance widens with every leg you add.</p>
+
+<div class="box"><p><strong>Run it yourself.</strong> Type a price in any box. The other three update, along with what a stake returns at that price.</p><p><a class="btn" href="/tools/odds-converter/">Open the odds converter</a></p></div>
+<p class="crumbs">Published 24 December 2026.</p>
+</article>
+<aside class="aside"><h2>On this page</h2><ul class="minor toc"><li><a href="#what-is-implied-probability">What is implied probability</a></li><li><a href="#implied-probability-formula-for-american-odds">Implied probability formula for American odds</a></li><li><a href="#implied-probability-from-decimal-and-fractional-odds">Implied probability from decimal and fractional odds</a></li><li><a href="#odds-to-implied-probability-table">Odds to implied probability table</a></li><li><a href="#how-to-convert-implied-probability-to-odds">How to convert implied probability to odds</a></li><li><a href="#why-implied-probabilities-add-up-to-more-than-100">Why implied probabilities add up to more than 100%</a></li><li><a href="#implied-probability-is-your-break-even-win-rate">Implied probability is your break-even win rate</a></li><li><a href="#implied-probability-example-two-prices-on-the-same-bet">Implied probability example: two prices on the same bet</a></li><li><a href="#common-mistakes-with-implied-probability">Common mistakes with implied probability</a></li><li><a href="#questions">Questions</a></li></ul><h2>The calculator</h2><a class="rel" href="/tools/odds-converter/"><b>Odds converter</b><span>What is -110 in decimal, and what chance does it imply?</span></a><h2>More guides</h2><a class="rel" href="/guides/arbitrage-betting-explained/"><b>Arbitrage betting explained: the maths of a sure bet</b><span>How arbitrage betting works: the under-100% test, the stake split formula, two-way and three-way worked examples, and the limits that cost money.</span></a><a class="rel" href="/guides/poisson-football-betting-explained/"><b>Poisson distribution football betting: scores to odds</b><span>Poisson distribution football betting explained: the formula, a score grid for one match, 1X2, over 2.5 and both teams to score, and fair odds.</span></a><a class="rel" href="/guides/point-spread-moneyline-totals-explained/"><b>Point spread explained: moneyline, totals and -110</b><span>Point spread explained alongside moneyline and over/under bets: what -110 and +150 mean, worked payouts in dollars, pushes, half points and the 4.5% margin.</span></a><a class="promo" href="/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg" alt="" width="720" height="960" loading="lazy"><span><small>Keep the record</small><b>Clubhouse Logbook</b><span>A bankroll tracker that does not flatter.</span><em>$12</em></span></a></aside></div>
+
+</div></main>
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="m-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs><path d="M24 4.500 43 19.800V39.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V19.800Z" fill="url(#m-gold)" stroke="url(#m-gold)" stroke-width="2.500" stroke-linejoin="round"/><g transform="translate(24 27.5) scale(0.8)" fill="#0B0D15"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></svg><span>Degen <b>Clubhouse</b></span></a><p style="margin-top:.8rem;max-width:22rem">Calculators for people who bet on everything. Kits for people who would rather build the game.</p></div>
+<div><h2>Calculators</h2><ul><li><a href="/tools/#sportsbook">Sportsbook</a></li><li><a href="/tools/#casino">Casino floor</a></li><li><a href="/tools/#trading">Trading desk</a></li><li><a href="/tools/#markets">Markets</a></li><li><a href="/tools/#bankroll">Bankroll</a></li><li><a href="/tools/#cardroom">Card room</a></li><li><a href="/tools/#workshop">Slot workshop</a></li></ul></div>
+<div><h2>Reference tables</h2><ul><li><a href="/odds/">American odds chart</a></li><li><a href="/parlay/">Parlay payout table</a></li><li><a href="/leverage/">Leverage and liquidation table</a></li><li><a href="/wagering/">Wagering requirement table</a></li><li><a href="/prediction-market-odds/">Prediction market prices as odds</a></li><li><a href="/rtp/">Slot RTP table</a></li><li><a href="/bets/">Bet types: Trixie to Goliath</a></li></ul></div>
+<div><h2>Studio</h2><ul><li><a href="/studio/slot-launch-playbook/">Slot Launch Playbook</a></li><li><a href="/studio/slot-math-kit/">Slot Math Kit</a></li><li><a href="/studio/ai-slot-stack/">The AI Slot Stack</a></li><li><a href="/studio/studio-bundle/">Studio Bundle</a></li><li><a href="/studio/clubhouse-logbook/">Clubhouse Logbook</a></li></ul><h2 style="margin-top:1.5rem">The clubhouse</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/kit/">The Kit</a></li><li><a href="/about/">About</a></li><li><a href="/methodology/">How we calculate</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/sitemap/">Sitemap</a></li><li><a href="/play-safe/">Play safe</a></li><li><a href="/legal/imprint/">Imprint</a></li><li><a href="/legal/privacy/">Privacy</a></li><li><a href="/legal/terms/">Terms</a></li><li><a href="/legal/disclosure/">Disclosure</a></li></ul></div>
+</div>
+<p class="warn"><span><strong>18+.</strong> For education only. Not advice. Most bets lose money on average. <a href="/play-safe/" style="text-decoration:underline">Play safe</a>.</span><span>© 2026 Degen Clubhouse</span></p>
+</div></footer>
+<dialog class="search" data-search-box aria-label="Search the site"><div class="search-in"><input type="search" placeholder="Search calculators, guides and terms" aria-label="Search" autocomplete="off" spellcheck="false"><div data-search-list></div><p class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></p></div></dialog>
+<div class="progress" aria-hidden="true"><i data-progress></i></div>
+<script src="/assets/site.js?v=68553473" defer></script>
+
+
+
+
+</body>
+</html>

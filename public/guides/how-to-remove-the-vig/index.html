@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-root="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to remove the vig and find fair odds | Degen Clubhouse</title>
+<meta name="description" content="Remove the vig from any betting line in three steps. Worked examples at -110/-110, -125/+105 and a three-way soccer market, with the formulas.">
+<link rel="canonical" href="https://degenclubhouse.com/guides/how-to-remove-the-vig/">
+<meta property="og:site_name" content="Degen Clubhouse">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to remove the vig and find fair odds">
+<meta property="og:description" content="Remove the vig from any betting line in three steps. Worked examples at -110/-110, -125/+105 and a three-way soccer market, with the formulas.">
+<meta property="og:url" content="https://degenclubhouse.com/guides/how-to-remove-the-vig/">
+<meta property="og:image" content="https://degenclubhouse.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Degen Clubhouse: a parlay calculator showing the payout in gold and the share of the house in red">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0D15">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Degen Clubhouse guides" href="https://degenclubhouse.com/guides/feed.xml">
+<link rel="stylesheet" href="/assets/style.css?v=68553473">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to remove the vig and find fair odds","description":"Remove the vig from any betting line in three steps. Worked examples at -110/-110, -125/+105 and a three-way soccer market, with the formulas.","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":"https://degenclubhouse.com/guides/how-to-remove-the-vig/","author":{"@type":"Organization","name":"Degen Clubhouse","url":"https://degenclubhouse.com/"},"publisher":{"@type":"Organization","name":"Degen Clubhouse"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://degenclubhouse.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://degenclubhouse.com/guides/"},{"@type":"ListItem","position":3,"name":"How to remove the vig and find fair odds","item":"https://degenclubhouse.com/guides/how-to-remove-the-vig/"}]}</script>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient>
+<linearGradient id="g-fire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A4F"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+<linearGradient id="g-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9C2D8"/></linearGradient>
+<linearGradient id="g-j" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+<linearGradient id="g-q" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<linearGradient id="g-k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93C5FD"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+<linearGradient id="g-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDA4AF"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+<linearGradient id="g-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3046"/><stop offset="1" stop-color="#141722"/></linearGradient>
+</defs><symbol id="s-J" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#0A5A54">J</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-j)">J</text></symbol><symbol id="s-Q" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#4C1D95">Q</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-q)">Q</text></symbol><symbol id="s-K" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#1E3A8A">K</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-k)">K</text></symbol><symbol id="s-A" viewBox="0 0 96 96"><text x="48" y="72" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="#881337">A</text><text x="48" y="68" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="70" fill="url(#g-a)">A</text></symbol><symbol id="s-DI" viewBox="0 0 96 96"><g transform="rotate(-10 48 48)"><rect x="18" y="22" width="60" height="60" rx="14" fill="#6B7590"/><rect x="18" y="16" width="60" height="60" rx="14" fill="url(#g-ice)"/><g fill="#141722"><circle cx="34" cy="32" r="5.500"/><circle cx="62" cy="32" r="5.500"/><circle cx="48" cy="46" r="5.500"/><circle cx="34" cy="60" r="5.500"/><circle cx="62" cy="60" r="5.500"/></g></g></symbol><symbol id="s-CH" viewBox="0 0 96 96"><circle cx="48" cy="51" r="36" fill="#9A2A12"/><circle cx="48" cy="47" r="36" fill="url(#g-fire)"/><circle cx="48" cy="47" r="30.500" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="12 12" opacity=".95"/><circle cx="48" cy="47" r="21" fill="#141722"/><g transform="translate(48 46) scale(0.95)" fill="url(#g-gold)"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></symbol><symbol id="s-CR" viewBox="0 0 96 96"><path d="M12 78V34l18 15 18-29 18 29 18-15v44z" fill="#8A5A0C"/><path d="M12 73V30l18 15 18-29 18 29 18-15v43z" fill="url(#g-gold)"/><rect x="12" y="62" width="72" height="11" fill="#B67A14"/><circle cx="48" cy="52" r="6" fill="#EF4444"/><circle cx="28" cy="56" r="4" fill="#fff" opacity=".9"/><circle cx="68" cy="56" r="4" fill="#fff" opacity=".9"/><circle cx="12" cy="30" r="5" fill="#FBE58A"/><circle cx="48" cy="16" r="5" fill="#FBE58A"/><circle cx="84" cy="30" r="5" fill="#FBE58A"/></symbol><symbol id="s-S7" viewBox="0 0 96 96"><path d="M16 15h66v15L52 90H27l27-56H16z" fill="#7F1D1D"/><path d="M16 10h66v15L52 85H27l27-56H16z" fill="url(#g-fire)" stroke="#FBE58A" stroke-width="3" stroke-linejoin="round"/><path d="M23 17h52" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".7"/></symbol><symbol id="s-WILD" viewBox="0 0 96 96"><path d="M48 7 81 18v26c0 19-14 31-33 38C29 75 15 63 15 44V18z" fill="#8A5A0C"/><path d="M48 4 81 15v26c0 19-14 31-33 38C29 72 15 60 15 41V15z" fill="url(#g-gold)"/><path d="M48 12 73 20.500v20.500c0 14-10.500 23.500-25 29.500-14.500-6-25-15.500-25-29.500V20.500z" fill="url(#g-night)"/><g transform="translate(48 34) scale(1.05)" fill="url(#g-gold)"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g><rect x="12" y="60" width="72" height="21" rx="10.500" fill="url(#g-gold)"/><text x="48" y="75" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="12.500" letter-spacing="1.500" fill="#141722">WILD</text></symbol><symbol id="s-SCAT" viewBox="0 0 96 96"><circle cx="48" cy="42" r="34" fill="#4C1D95"/><circle cx="48" cy="39" r="34" fill="url(#g-q)"/><circle cx="48" cy="39" r="27" fill="url(#g-night)"/><g transform="rotate(-40 48 39)"><path d="M46 35h34v8h-5v8h-7v-8h-4v6h-7v-6H46z" fill="url(#g-gold)"/><circle cx="35" cy="39" r="13" fill="url(#g-gold)"/><circle cx="32.500" cy="39" r="5" fill="#141722"/></g><rect x="12" y="68" width="72" height="21" rx="10.500" fill="url(#g-fire)"/><text x="48" y="83" text-anchor="middle" font-family="Sora, Arial Black, Arial, sans-serif" font-weight="800" font-size="12.500" letter-spacing="1.500" fill="#fff">BONUS</text></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="m-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs><path d="M24 4.500 43 19.800V39.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V19.800Z" fill="url(#m-gold)" stroke="url(#m-gold)" stroke-width="2.500" stroke-linejoin="round"/><g transform="translate(24 27.5) scale(0.8)" fill="#0B0D15"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></svg><span>Degen <b>Clubhouse</b></span></a>
+<nav class="nav" aria-label="Main"><a href="/tools/">Calculators</a><a href="/studio/">Studio</a><a href="/guides/" aria-current="page">Guides</a><a href="/glossary/">Glossary</a></nav>
+<div class="top-side"><button class="search-btn" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button><a class="age" href="/play-safe/" title="Adults only. Play safe.">18+</a><a class="btn brass small" href="/tools/slot-rtp-calculator/">Free slot RTP tool</a></div>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumbs"><a href="/guides/">Guides</a></p>
+<h1>How to remove the vig and find fair odds</h1><p class="lead">The vig is the bookmaker’s margin, built into the odds. Removing it takes three steps and shows the price the market would offer with no margin in it.</p>
+<div class="section with-aside"><article class="prose printed">
+<h2 id="how-to-remove-the-vig">How to remove the vig</h2>
+<p>Convert each price to an <a class="term" href="/glossary/#implied-probability" title="The chance of winning that a price represents: 1 divided by the decimal odds. It includes the book’s margin.">implied probability</a>, add them up, then divide each one by the total. The results add up to 100%. They are the no-vig, or fair, probabilities. Turn them back into odds to get the fair price.</p>
+<p>At -110 on both sides, each price implies 52.38%. The total is 104.76%. Divide 52.38% by 104.76% and each side comes to 50%, a fair price of +100. The 4.76 points above 100% are the vig.</p>
+<h2 id="what-vig-juice-and-overround-mean">What vig, juice and overround mean</h2>
+<p>Vig is short for vigorish. Juice is another word for it, and margin is the plain one. All three name the bookmaker’s charge for taking the bet. It is not a fee added to your slip. It sits inside the odds: every price pays a little less than the chance behind it deserves.</p>
+<p>Two numbers measure it, and they are often mixed up.</p>
+<ul>
+<li><strong>Overround</strong> is how far the implied probabilities exceed 100%. At -110/-110 it is 4.76%.</li>
+<li><strong>Hold</strong> is the share of all stakes the book keeps if money comes in on each side in proportion to the prices. It equals 1 − 1 ÷ total. At -110/-110 that is 1 − 1 ÷ 1.0476 = 4.55%.</li>
+</ul>
+<p>The hold is the one that describes your cost: on average, a dollar staked on that market loses 4.55 cents. It is a theoretical figure for the book. The book keeps exactly that share only when the stakes are balanced in proportion to the prices. When the money piles onto one side, its result depends on who wins.</p>
+<p>Removing the vig matters because a single price overstates the chance behind it. A price of -125 implies 55.56%. With the margin taken out, the same market puts that side at 53.25%. Read the first number as the chance of the event and you overrate that side by 2.31 points. It is the win rate the bet needs to break even, not the win rate the market expects.</p>
+<h2 id="how-to-calculate-the-vig-on-a-two-way-market">How to calculate the vig on a two-way market</h2>
+<p>Take a line of -125 and +105.</p>
+<ol>
+<li>Convert each price to decimal odds. -125 is 1.80 and +105 is 2.05. The guide to <a href="/guides/how-to-read-odds/">reading betting odds</a> covers the conversion.</li>
+<li>Divide 1 by each decimal price. 1 ÷ 1.80 = 55.56% and 1 ÷ 2.05 = 48.78%.</li>
+<li>Add the results. 55.56% + 48.78% = 104.34%, so the overround is 4.34%.</li>
+<li>Work out the hold. 1 − 1 ÷ 1.0434 = 4.16%.</li>
+</ol>
+<p>The same four steps work when both sides carry the same price, as spreads and totals often do.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Both sides priced</th><th class="n">Implied chance, each side</th><th class="n">Total</th><th class="n">Overround</th><th class="n">Hold</th></tr></thead>
+<tbody>
+<tr><td>-105</td><td class="n">51.22%</td><td class="n">102.44%</td><td class="n">2.44%</td><td class="n">2.38%</td></tr>
+<tr><td>-110</td><td class="n">52.38%</td><td class="n">104.76%</td><td class="n">4.76%</td><td class="n">4.55%</td></tr>
+<tr><td>-115</td><td class="n">53.49%</td><td class="n">106.98%</td><td class="n">6.98%</td><td class="n">6.52%</td></tr>
+<tr><td>-120</td><td class="n">54.55%</td><td class="n">109.09%</td><td class="n">9.09%</td><td class="n">8.33%</td></tr>
+</tbody>
+</table></div>
+<p>Moving both sides from -110 to -120 looks like ten cents. It almost doubles what the market costs you.</p>
+<h2 id="the-proportional-method-step-by-step">The proportional method, step by step</h2>
+<p>The proportional method, also called the multiplicative method or basic normalisation, assumes the book has scaled every probability up by the same factor. You undo it by dividing each implied probability by the total.</p>
+<p>For -125 and +105 the total is 104.34%.</p>
+<ol>
+<li>Favourite: 55.56% ÷ 104.34% = 53.25%.</li>
+<li>Underdog: 48.78% ÷ 104.34% = 46.75%.</li>
+<li>Check that they add up to 100%.</li>
+<li>Convert back to odds. 1 ÷ 0.5325 = 1.878, which is -114. 1 ÷ 0.4675 = 2.139, which is +114.</li>
+</ol>
+<p>The favourite gives up 2.31 points and the underdog 2.03. The proportional method takes the most points from the largest probability. The method works in any odds format, because the first step turns every price into a decimal.</p>
+<p>A fair two-way market is always symmetrical: the minus price on one side is the plus price on the other. The <a href="/tools/no-vig-calculator/">no-vig calculator</a> runs these steps for any two or three prices.</p>
+<h2 id="removing-the-vig-from-a-three-way-soccer-line">Removing the vig from a three-way soccer line</h2>
+<p>A soccer match has three results, so there are three prices to add. Take a home win at +110, the draw at +240 and an away win at +260.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Outcome</th><th class="n">Price</th><th class="n">Decimal</th><th class="n">Implied chance</th><th class="n">Fair chance</th><th class="n">Fair odds</th></tr></thead>
+<tbody>
+<tr><td>Home win</td><td class="n">+110</td><td class="n">2.10</td><td class="n">47.6%</td><td class="n">45.4%</td><td class="n">+120</td></tr>
+<tr><td>Draw</td><td class="n">+240</td><td class="n">3.40</td><td class="n">29.4%</td><td class="n">28.1%</td><td class="n">+256</td></tr>
+<tr><td>Away win</td><td class="n">+260</td><td class="n">3.60</td><td class="n">27.8%</td><td class="n">26.5%</td><td class="n">+277</td></tr>
+<tr><td>Total</td><td class="n"></td><td class="n"></td><td class="n">104.8%</td><td class="n">100.0%</td><td class="n"></td></tr>
+</tbody>
+</table></div>
+<p>The implied chances total 104.8%, so the overround is 4.8% and the hold is 1 − 1 ÷ 1.048 = 4.6%. Each fair chance is the implied chance divided by 1.048. The method does not change with the number of outcomes. Only the addition gets longer.</p>
+<h2 id="other-ways-to-remove-the-vig">Other ways to remove the vig</h2>
+<p>The proportional method is the simplest, and it is the one our calculator uses. It is not the only one. A book does not have to spread its margin evenly, and each alternative makes a different assumption about where the margin sits.</p>
+<ul>
+<li><strong>Additive.</strong> Subtract the same number of points from every outcome: the overround divided by the number of outcomes. It is easy to do by hand, but in a market with many runners it can push a longshot’s probability below zero.</li>
+<li><strong>Power.</strong> Raise every implied probability to the same exponent, chosen so the results add up to 100%. It trims longshots proportionally more than favourites and never goes negative.</li>
+<li><strong>Shin.</strong> A model from two papers by Hyun Song Shin in 1992 and 1993. It assumes a small share of bettors have inside knowledge and that the book sets prices to maximise its profit with them in the market, then estimates that share from the odds. With two outcomes it gives the same answer as the additive method.</li>
+</ul>
+<p>Here are the methods side by side on a lopsided line of -400 and +300.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Method</th><th class="n">Fair chance, favourite</th><th class="n">Fair chance, underdog</th><th class="n">Fair odds, underdog</th></tr></thead>
+<tbody>
+<tr><td>Proportional</td><td class="n">76.19%</td><td class="n">23.81%</td><td class="n">+320</td></tr>
+<tr><td>Additive, and Shin</td><td class="n">77.50%</td><td class="n">22.50%</td><td class="n">+344</td></tr>
+<tr><td>Power</td><td class="n">78.24%</td><td class="n">21.76%</td><td class="n">+359</td></tr>
+</tbody>
+</table></div>
+<p>On a balanced line the methods agree. At -125/+105 they put the favourite between 53.25% and 53.46%. On a lopsided line they do not. Say another book offers that underdog at +330. The proportional method rates the bet at +2.38% of the stake. The additive method rates the same bet at −3.25%.</p>
+<p>No method recovers the true probability. The documentation of the R package that implements all of them rates the basic method as usually the least accurate of the set. It adds that odds stay biased after the margin is removed, most often by the favourite-longshot bias. A thin edge on a longshot, found with the proportional method alone, deserves suspicion.</p>
+<h2 id="what-to-do-with-a-fair-price">What to do with a fair price</h2>
+<p>A fair price is a benchmark, and its use is comparison. Take the no-vig price from a market you trust and set it against the best price you can find elsewhere. If a book pays more than the fair odds, the bet has positive <a href="/guides/expected-value-in-betting/">expected value</a>, and the <a href="/tools/expected-value-calculator/">expected value calculator</a> puts a dollar figure on it. If it pays less, which is the usual case, you now know what the bet costs.</p>
+<p>The margin also explains why multi-leg bets are expensive: it compounds with every leg, as the <a href="/guides/parlay-math/">parlay maths</a> shows.</p>
+<h2 id="questions">Questions</h2>
+<h3>What is the vig on -110?</h3>
+<p>With -110 on both sides the implied probabilities total 104.76%. The overround is 4.76% and the hold is 4.55%, so the book keeps about $4.55 of every $100 staked across the two sides. You need to win 52.38% of your bets at -110 to break even.</p>
+<h3>What are no-vig odds?</h3>
+<p>The odds a market would show if its probabilities added up to exactly 100%. They are also called fair odds. They are the bookmaker’s opinion with the margin taken out, not the real chance of the event.</p>
+<h3>Which no-vig method should you use?</h3>
+<p>On a two-way market near even money, any of them: the answers differ by a fraction of a point. On heavy favourites and longshots, run the proportional and additive methods and treat the gap between them as the uncertainty in your fair price.</p>
+<h3>Can the implied probabilities add up to less than 100%?</h3>
+<p>Not at one book. Across two books it can happen. A side at -105 with one book and the other side at +110 with another total 51.22% + 47.62% = 98.84%. That is an <a class="term" href="/glossary/#arbitrage" title="Backing every outcome of an event at different books so the prices guarantee a profit. Rare, thin and short-lived.">arbitrage</a>, worth 1.18% of the total stake, and the <a href="/tools/arbitrage-calculator/">arbitrage calculator</a> splits the money.</p>
+<h2>Sources</h2><ul><li><a href="https://search.r-project.org/CRAN/packages/implied/vignettes/introduction.html" rel="noopener">CRAN: Introduction to the implied package (methods for converting bookmaker odds to probabilities)</a></li></ul>
+<section class="try" id="try-it"><h2>Try it with your own numbers</h2><p>Enter the price of each side of a market. The calculator removes the margin and shows the fair chance, the fair price and what the book holds.</p><div class="calc" data-calc="no-vig-calculator">
+<div class="ticket-head"><b>No-vig calculator</b><span>Sportsbook</span></div>
+<div class="inputs"><label class="field"><span>Odds format</span><select id="f-fmt" data-field="fmt" data-kind="select"><option value="american" selected>American (-110)</option><option value="decimal">Decimal (1.91)</option><option value="fractional">Fractional (10/11)</option></select></label><label class="field"><span>Side A</span><span class="control"><input type="text" autocomplete="off" id="f-a" data-field="a" data-kind="odds" value="-125"></span></label><label class="field"><span>Side B</span><span class="control"><input type="text" autocomplete="off" id="f-b" data-field="b" data-kind="odds" value="+105"></span></label><label class="field"><span>Draw or third outcome</span><span class="control"><input type="text" autocomplete="off" id="f-c" data-field="c" data-kind="odds" value="" data-optional></span><small>Leave empty for a two-way market.</small></label></div>
+<div class="outputs" aria-live="polite"><p class="msg" data-msg hidden></p><div class="row" data-r="fairA" data-tone="mark" data-tone0="mark"><span class="k">Fair chance, side A</span><span class="v" id="r-fairA">53.25%</span></div><div class="row" data-r="fairB" data-tone="" data-tone0=""><span class="k">Fair chance, side B</span><span class="v" id="r-fairB">46.75%</span></div><div class="row" data-r="fairC" data-tone="" data-tone0="" hidden><span class="k">Fair chance, third outcome</span><span class="v" id="r-fairC">—</span></div><div class="row" data-r="oddsA" data-tone="" data-tone0=""><span class="k">Fair odds, side A</span><span class="v" id="r-oddsA">-114</span></div><div class="row" data-r="oddsB" data-tone="" data-tone0=""><span class="k">Fair odds, side B</span><span class="v" id="r-oddsB">+114</span></div><div class="row" data-r="total" data-tone="" data-tone0=""><span class="k">Implied chances add up to</span><span class="v" id="r-total">104.34%</span></div><div class="row" data-r="hold" data-tone="red" data-tone0="red"><span class="k">The house keeps</span><span class="v" id="r-hold">4.16% of the money bet</span></div></div>
+</div><p class="note-line"><a href="/tools/no-vig-calculator/">Open the full no-vig calculator</a>, with its formula and its limits.</p></section>
+<p class="crumbs">Published 24 December 2026.</p>
+</article>
+<aside class="aside"><h2>On this page</h2><ul class="minor toc"><li><a href="#how-to-remove-the-vig">How to remove the vig</a></li><li><a href="#what-vig-juice-and-overround-mean">What vig, juice and overround mean</a></li><li><a href="#how-to-calculate-the-vig-on-a-two-way-market">How to calculate the vig on a two-way market</a></li><li><a href="#the-proportional-method-step-by-step">The proportional method, step by step</a></li><li><a href="#removing-the-vig-from-a-three-way-soccer-line">Removing the vig from a three-way soccer line</a></li><li><a href="#other-ways-to-remove-the-vig">Other ways to remove the vig</a></li><li><a href="#what-to-do-with-a-fair-price">What to do with a fair price</a></li><li><a href="#questions">Questions</a></li><li><a href="#try-it">Try it with your own numbers</a></li></ul><h2>The calculator</h2><a class="rel" href="/tools/no-vig-calculator/"><b>No-vig calculator</b><span>What are the fair odds once the margin is removed?</span></a><h2>More guides</h2><a class="rel" href="/guides/expected-value-in-betting/"><b>Expected value in betting: the one number that matters</b><span>Expected value (EV) is what a bet earns or costs on average. The formula, break-even win rates, the link to the house margin and worked examples.</span></a><a class="rel" href="/guides/implied-probability-explained/"><b>Implied probability: how to convert odds to a percentage</b><span>Implied probability formulas for American, decimal and fractional odds, the reverse conversion, a table of common prices and the break-even win rate.</span></a><a class="rel" href="/guides/arbitrage-betting-explained/"><b>Arbitrage betting explained: the maths of a sure bet</b><span>How arbitrage betting works: the under-100% test, the stake split formula, two-way and three-way worked examples, and the limits that cost money.</span></a><a class="promo" href="/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg" alt="" width="720" height="960" loading="lazy"><span><small>Keep the record</small><b>Clubhouse Logbook</b><span>A bankroll tracker that does not flatter.</span><em>$12</em></span></a></aside></div>
+
+</div></main>
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="m-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE58A"/><stop offset=".55" stop-color="#F1CA4B"/><stop offset="1" stop-color="#C98A1B"/></linearGradient></defs><path d="M24 4.500 43 19.800V39.500a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V19.800Z" fill="url(#m-gold)" stroke="url(#m-gold)" stroke-width="2.500" stroke-linejoin="round"/><g transform="translate(24 27.5) scale(0.8)" fill="#0B0D15"><circle cx="0" cy="-9" r="8.4"/><circle cx="-9.4" cy="3.4" r="8.4"/><circle cx="9.4" cy="3.4" r="8.4"/><circle cx="0" cy="-1" r="5"/><path d="M-2.600 2h5.200l4.600 15.500h-14.400z"/></g></svg><span>Degen <b>Clubhouse</b></span></a><p style="margin-top:.8rem;max-width:22rem">Calculators for people who bet on everything. Kits for people who would rather build the game.</p></div>
+<div><h2>Calculators</h2><ul><li><a href="/tools/#sportsbook">Sportsbook</a></li><li><a href="/tools/#casino">Casino floor</a></li><li><a href="/tools/#trading">Trading desk</a></li><li><a href="/tools/#markets">Markets</a></li><li><a href="/tools/#bankroll">Bankroll</a></li><li><a href="/tools/#cardroom">Card room</a></li><li><a href="/tools/#workshop">Slot workshop</a></li></ul></div>
+<div><h2>Reference tables</h2><ul><li><a href="/odds/">American odds chart</a></li><li><a href="/parlay/">Parlay payout table</a></li><li><a href="/leverage/">Leverage and liquidation table</a></li><li><a href="/wagering/">Wagering requirement table</a></li><li><a href="/prediction-market-odds/">Prediction market prices as odds</a></li><li><a href="/rtp/">Slot RTP table</a></li><li><a href="/bets/">Bet types: Trixie to Goliath</a></li></ul></div>
+<div><h2>Studio</h2><ul><li><a href="/studio/slot-launch-playbook/">Slot Launch Playbook</a></li><li><a href="/studio/slot-math-kit/">Slot Math Kit</a></li><li><a href="/studio/ai-slot-stack/">The AI Slot Stack</a></li><li><a href="/studio/studio-bundle/">Studio Bundle</a></li><li><a href="/studio/clubhouse-logbook/">Clubhouse Logbook</a></li></ul><h2 style="margin-top:1.5rem">The clubhouse</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/kit/">The Kit</a></li><li><a href="/about/">About</a></li><li><a href="/methodology/">How we calculate</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/sitemap/">Sitemap</a></li><li><a href="/play-safe/">Play safe</a></li><li><a href="/legal/imprint/">Imprint</a></li><li><a href="/legal/privacy/">Privacy</a></li><li><a href="/legal/terms/">Terms</a></li><li><a href="/legal/disclosure/">Disclosure</a></li></ul></div>
+</div>
+<p class="warn"><span><strong>18+.</strong> For education only. Not advice. Most bets lose money on average. <a href="/play-safe/" style="text-decoration:underline">Play safe</a>.</span><span>© 2026 Degen Clubhouse</span></p>
+</div></footer>
+<dialog class="search" data-search-box aria-label="Search the site"><div class="search-in"><input type="search" placeholder="Search calculators, guides and terms" aria-label="Search" autocomplete="off" spellcheck="false"><div data-search-list></div><p class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></p></div></dialog>
+<div class="progress" aria-hidden="true"><i data-progress></i></div>
+<script src="/assets/site.js?v=68553473" defer></script>
+<script src="/assets/calculators.js?v=68553473" defer></script>
+
+
+
+</body>
+</html>
