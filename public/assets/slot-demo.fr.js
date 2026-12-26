@@ -34,7 +34,8 @@ window.DC_GAME = {"name":"Clubhouse Classic","rows":3,"lines":[[2,2,2,2,2],[1,1,
     // the ten pictures are fetched when the game comes near the screen, so the first spin never shows a blank
     var fetchArt = function () { Object.keys(G.pays).concat(G.wild, G.scatter).forEach(function (s) { new Image().src = art + s + '.webp'; }); };
     if (window.IntersectionObserver) { var near = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { near.disconnect(); fetchArt(); } }, { rootMargin: '300px' }); near.observe(root); } else fetchArt();
-    var reels = root.querySelectorAll('.reel'), btn = root.querySelector('[data-spin]');
+    var reels = root.querySelectorAll('.reel'), btn = root.querySelector('[data-spin]'), mate = root.parentNode.querySelector('[data-mood]');
+    function mood(m) { if (mate) mate.setAttribute('data-mood', m); }
     var elBal = root.querySelector('[data-bal]'), elWin = root.querySelector('[data-win]'), elNote = root.querySelector('[data-note]');
     var s = { bal: START, free: 0, stops: JSON.parse(root.getAttribute('data-stops')), busy: false, staked: 0, back: 0 };
 
@@ -50,6 +51,7 @@ window.DC_GAME = {"name":"Clubhouse Classic","rows":3,"lines":[[2,2,2,2,2],[1,1,
       s.stops = next; s.bal += won; s.back += won; s.busy = false; btn.disabled = false;
       if (res.free && (!free || G.retrigger)) s.free += res.free;
       elBal.textContent = fmt(s.bal); elWin.textContent = fmt(won);
+      mood(won >= BET * 10 || res.free ? 'seven' : won > BET ? 'win' : s.free === 0 && s.bal < BET ? 'rekt' : 'dealer');
       var parts = [];
       if (res.free && (!free || G.retrigger)) parts.push(res.free + ' tours gratuits à x' + G.freeSpinMultiplier + '.');
       else if (won) parts.push((free ? 'Tour gratuit, x' + G.freeSpinMultiplier + ' : gain de ' : 'Gain de ') + fmt(won) + ' crédits.');

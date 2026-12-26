@@ -458,6 +458,12 @@
       return { need: need, equity: eq, ev: eq * pot - (1 - eq) * call, ratio: pot / call };
     },
     // Monte Carlo: flat one-unit stakes, a run stops when it cannot cover a unit.
+    // Face of the mascot next to a result: lost (cannot be calculated), rekt (more likely broke than not, or liquidated), tilt (chasing losses), smirk (the house keeps a tenth or more), doubt (the rest)
+    mood: function (slug, out) {
+      var big = 0; if (out.error) return 'lost';
+      for (var k in out) if (out[k] && out[k].cut > big) big = out[k].cut;
+      return out._broke >= 0.5 ? 'rekt' : slug === 'martingale-calculator' ? 'tilt' : big >= 0.1 ? 'smirk' : 'doubt';
+    },
     ruin: function (o) {
       var seed = o.seed == null ? (Math.random() * 4294967296) >>> 0 : o.seed >>> 0;
       function rnd() { seed = (seed + 0x6D2B79F5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
@@ -713,7 +719,7 @@
       if (!ok(v.entry, v.exit, v.margin, v.lev, v.fee) || v.entry <= 0 || v.exit <= 0 || v.margin <= 0 || v.lev < 1 || v.lev > 1000 || v.fee < 0 || v.fee >= 10) return BAD;
       var r = core.futures(v.side !== 'short', v.entry, v.exit, v.margin, v.lev, v.fee / 100);
       return { net: { v: signed(r.net), tone: r.net < 0 ? 'red' : '' }, roe: { v: (r.roe > 0 ? '+' : '') + pct(r.roe, 2) + ' de la marge', tone: r.roe < 0 ? 'red' : '' }, gross: signed(r.gross), fees: money(r.fees), size: money(r.size),
-        move: (r.move > 0 ? '+' : '') + pct(r.move, 2), even: money(r.even), wipe: r.roe <= -1 ? 'Ce mouvement dépasse la marge : la position serait liquidée avant' : pct(1 / v.lev, 2) + ' contre toi, avant frais et marge de maintien' };
+        move: (r.move > 0 ? '+' : '') + pct(r.move, 2), even: money(r.even), _broke: r.roe <= -1 ? 1 : 0, wipe: r.roe <= -1 ? 'Ce mouvement dépasse la marge : la position serait liquidée avant' : pct(1 / v.lev, 2) + ' contre toi, avant frais et marge de maintien' };
     },
     'slot-bankroll-simulator': function (v) {
       if (!ok(v.bankroll, v.bet, v.spins, v.rtp) || v.bankroll <= 0 || v.bet <= 0 || v.spins < 1 || v.rtp <= 0 || v.rtp > 100 || v.bet > v.bankroll) return BAD;
@@ -721,7 +727,7 @@
       if (m.error) return { error: m.error };
       var spins = Math.min(5000, Math.floor(v.spins)), base = core.slotExact(m).total, sims = Math.max(200, Math.min(2000, Math.floor(1500000 / spins)));
       var r = core.slotSessions(m, { bankroll: v.bankroll, bet: v.bet, spins: spins, scale: v.rtp / 100 / base, sims: sims, seed: v.seed });
-      return { ruin: { v: pct(r.ruin, 1), tone: 'red' }, median: money(r.median), range: money(r.low) + ' à ' + money(r.high), ahead: pct(r.ahead, 1), mean: money(r.mean), cost: { v: money(r.staked * (1 - v.rtp / 100)) + ' sur ' + money(r.staked) + ' misés', tone: 'red' }, runs: num(sims, 0) + ' sessions d’au plus ' + num(spins, 0) + ' tours',
+      return { _broke: r.ruin, ruin: { v: pct(r.ruin, 1), tone: 'red' }, median: money(r.median), range: money(r.low) + ' à ' + money(r.high), ahead: pct(r.ahead, 1), mean: money(r.mean), cost: { v: money(r.staked * (1 - v.rtp / 100)) + ' sur ' + money(r.staked) + ' misés', tone: 'red' }, runs: num(sims, 0) + ' sessions d’au plus ' + num(spins, 0) + ' tours',
         _chart: { r: r, units: v.bankroll, bets: spins, word: 'Tour' } };
     },
     'stake-engine-math-checker': function (v) {
@@ -873,7 +879,7 @@
       var r = core.ruin({ units: v.units, d: v.odds, p: v.p / 100, bets: bets, sims: 2000 });
       return {
         median: units(r.median), range: num(r.low, 1) + ' et ' + units(r.high),
-        evu: (r.evPerBet > 0 ? '+' : '') + num(r.evPerBet, 3) + ' unités', ruin: pct(r.ruin),
+        evu: (r.evPerBet > 0 ? '+' : '') + num(r.evPerBet, 3) + ' unités', _broke: r.ruin, ruin: pct(r.ruin),
         _chart: { r: r, units: v.units, bets: bets },
       };
     },
@@ -930,7 +936,11 @@
     }
     var cur = box.getAttribute('data-cur');
     function priced(s) { return !cur ? s : cur === '€' ? s.replace(/\$([\d,]*\d(?:\.\d+)?)/g, '$1\u00a0€') : s.replace(/\$/g, cur); }   // the euro stands after the amount, as in the French pages
+    // The mascot on the edge of the card: its face follows the result
+    var mate = box.parentNode && box.parentNode.querySelector('[data-mood]');
+    function mood(m) { if (mate && mate.querySelector('[data-face="' + m + '"]')) mate.setAttribute('data-mood', m); }
     function paint(out) {
+      mood(core.mood(slug, out));
       var err = out.error || '';
       if (msg) { msg.textContent = err; msg.hidden = !err; }
       [].forEach.call(box.querySelectorAll('[data-r]'), function (row) {
@@ -947,7 +957,7 @@
       if (out._chart) drawRuin(box.querySelector('[data-chart]'), out._chart);
       if (out._plot) drawPlot(box.querySelector('[data-plot]'), out._plot, cur);
     }
-    var host = box.querySelector('[data-game]'), play = host ? (host.getAttribute('data-game') === 'mines' ? minesGame : diceGame)(host, box, run, priced) : null;
+    var host = box.querySelector('[data-game]'), play = host ? (host.getAttribute('data-game') === 'mines' ? minesGame : diceGame)(host, box, run, priced, mood) : null;
     // A field that only matters for one choice of a list shows up with that choice.
     function fit() { [].forEach.call(box.querySelectorAll('[data-when]'), function (el) { var w = el.getAttribute('data-when').split('='), by = box.querySelector('[data-field="' + w[0] + '"]'); el.hidden = !!by && by.value !== w[1]; }); }
     function run() { fit(); paint(views[slug](read())); peek(); }
@@ -1054,7 +1064,7 @@
 
   function fair(n) { var a; if (window.crypto && crypto.getRandomValues) { a = new Uint32Array(1); crypto.getRandomValues(a); return Math.floor(a[0] / 4294967296 * n); } return Math.floor(Math.random() * n); }
   // Mines, on the page. Planning: the tiles you tap are taken as safe. A free round: the mines are really hidden.
-  function minesGame(host, box, run, priced) {
+  function minesGame(host, box, run, priced, mood) {
     var grid = host.querySelector('[data-grid]'), strip = host.querySelector('[data-strip]'), say = host.querySelector('[data-game-say]'), main = host.querySelector('[data-play]'), any = host.querySelector('[data-any]'), wipe = host.querySelector('[data-wipe]');
     var field = box.querySelector('[data-field="picks"]'), open = [12, 6, 18], hidden = null, over = false, g = null, key = '', hello = say.textContent, label = main.textContent;
     function free() { var l = [], i; for (i = 0; i < g.tiles; i++) if (open.indexOf(i) < 0) l.push(i); return l; }
@@ -1071,13 +1081,13 @@
       main.disabled = !!hidden && !over && !open.length; any.disabled = over || (!hidden && open.length >= g.pays.length); wipe.textContent = hidden ? 'Quitter la partie' : 'Effacer';
     }
     function start() { over = false; open = []; hidden = []; while (hidden.length < g.mines) { var i = fair(g.tiles); if (hidden.indexOf(i) < 0) hidden.push(i); } say.textContent = 'Les mines sont cachées. Choisis une case.'; set(0); }
-    function cash() { over = true; say.textContent = priced('Tu t’arrêtes avec ' + open.length + (open.length === 1 ? ' choix : ' : ' choix : ') + signed(g.bet * (g.pays[open.length - 1] - 1)) + '. Aucun argent réel.'); draw(); }
+    function cash() { over = true; say.textContent = priced('Tu t’arrêtes avec ' + open.length + (open.length === 1 ? ' choix : ' : ' choix : ') + signed(g.bet * (g.pays[open.length - 1] - 1)) + '. Aucun argent réel.'); mood('win'); draw(); }
     function tap(i) {
       if (over) return;
       var at = open.indexOf(i);
       if (!hidden) { if (at >= 0) open.splice(at, 1); else if (open.length < g.pays.length) open.push(i); else return; say.textContent = hello; return set(open.length); }
       if (at >= 0) return;
-      if (hidden.indexOf(i) >= 0) { over = true; say.textContent = priced('Mine au choix n° ' + (open.length + 1) + ' : la mise de ' + money(g.bet) + ' est perdue. Aucun argent réel.'); return draw(i); }
+      if (hidden.indexOf(i) >= 0) { over = true; say.textContent = priced('Mine au choix n° ' + (open.length + 1) + ' : la mise de ' + money(g.bet) + ' est perdue. Aucun argent réel.'); mood('rekt'); return draw(i); }
       open.push(i); say.textContent = 'Case sûre. Encaisse ou choisis une autre case.'; set(open.length); if (open.length === g.pays.length) cash();
     }
     grid.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (b) tap(+b.getAttribute('data-i')); });
@@ -1097,7 +1107,7 @@
     };
   }
   // Dice, on the page: the handle is the win chance, and a free roll shows where the dice falls.
-  function diceGame(host, box, run, priced) {
+  function diceGame(host, box, run, priced, mood) {
     var track = host.querySelector('.gm-track'), bar = host.querySelector('[data-over]'), text = host.querySelector('[data-over-text]'), hit = host.querySelector('[data-hit]'), rolls = host.querySelector('[data-rolls]'), say = host.querySelector('[data-game-say]'), field = box.querySelector('[data-field="chance"]'), g = null, hello = say.innerHTML;
     bar.addEventListener('input', function (e) { e.stopPropagation(); field.value = +(100 - bar.value).toFixed(2); run(); });
     host.querySelector('[data-play]').addEventListener('click', function () {
@@ -1105,7 +1115,7 @@
       var x = fair(10000) / 100, won = x >= g.over, chip = document.createElement('span');
       hit.hidden = false; hit.textContent = x.toFixed(2); hit.className = 'gm-hit ' + (won ? 'won' : 'lost'); hit.style.setProperty('--x', x);
       chip.className = won ? 'won' : 'lost'; chip.textContent = x.toFixed(2); rolls.appendChild(chip); while (rolls.children.length > 7) rolls.removeChild(rolls.firstChild);
-      say.textContent = priced(x.toFixed(2) + ': ' + signed(won ? g.win : -g.bet) + '. Aucun argent réel.');
+      say.textContent = priced(x.toFixed(2) + ': ' + signed(won ? g.win : -g.bet) + '. Aucun argent réel.'); mood(won ? 'win' : 'rekt');
     });
     return function (next) {
       if (g && next.over !== g.over) { hit.hidden = true; say.innerHTML = hello; text = host.querySelector('[data-over-text]'); }

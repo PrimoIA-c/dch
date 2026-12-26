@@ -16,6 +16,7 @@
   function pane(name) {
     [].forEach.call(box.querySelectorAll('[data-pane]'), function (p) { p.hidden = p.getAttribute('data-pane') !== name; });
     var f = box.querySelector('[data-pane="' + name + '"]'), msg = f.querySelector('[role="alert"]'); if (msg) msg.textContent = '';
+    box.querySelector('[data-mood]').setAttribute('data-mood', name === 'saved' ? 'win' : name === 'code' ? 'doubt' : 'base');
     if (!box.open) box.showModal();
     var i = f.querySelector('input:not([name="website"])'); if (i) { i.focus(); if (name === 'save') i.select(); }
   }

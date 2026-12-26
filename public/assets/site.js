@@ -15,6 +15,11 @@
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { menu(false); more.classList.add('shut'); } });
     ['mouseleave', 'focusout'].forEach(function (k) { more.addEventListener(k, function () { more.classList.remove('shut'); }); }); }
 
+  // ---- the club of the logo falls asleep after 40 seconds without a move, and wakes at the first one ----
+  if (top) { var REST = 40000, last = Date.now(), wake = function () { last = Date.now(); if (html.classList.contains('idle')) { html.classList.remove('idle'); doze(REST); } };
+    var doze = function (ms) { setTimeout(function () { var left = REST - (Date.now() - last); if (left > 0) doze(left); else html.classList.add('idle'); }, ms); };
+    ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (k) { addEventListener(k, wake, { passive: true }); }); doze(REST); }
+
   // ---- search ----
   // Capitals and accents never matter; a final s, and small words beside others, do not either.
   var SMALL = /^(?:a|au|aux|the|to|of|on|in|my|i|is|how|what|de|du|des|d|l|le|la|les|un|une|et|ou|sur|en|mon|ma|je|comment|quoi|est|slot|slots)$/;

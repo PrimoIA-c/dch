@@ -47,7 +47,8 @@
         if (d.votes) { act.querySelector('[data-pct]').textContent = d.again + '%'; act.querySelector('[data-n]').textContent = d.votes; show('result'); } else show(d.mine === null ? 'first' : 'thanks');
         if (mine && acc.signedIn()) { var list = kept(), here = list.indexOf(slug) >= 0; if (d.kept !== here) { keep(d.kept ? [slug].concat(list) : list.filter(function (x) { return x !== slug; })); paint(); } }
       };
-      var send = function (again) { return acc.api('POST', '/votes', { slug: slug, again: again }).then(function (d) { draw(d); }); };
+      var mate = vote.querySelector('[data-mood]');
+      var send = function (again) { mate.setAttribute('data-mood', again === null ? 'base' : again ? 'win' : 'doubt'); return acc.api('POST', '/votes', { slug: slug, again: again }).then(function (d) { draw(d); }); };
       acc.api('GET', '/votes/' + slug).then(function (d) { vote.hidden = false; draw(d, true); }, function () { /* no server: no vote */ });
       [].forEach.call(vote.querySelectorAll('[data-again]'), function (b) {
         b.addEventListener('click', function () {
