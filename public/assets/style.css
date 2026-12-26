@@ -926,9 +926,10 @@ a.stage-chip:hover { border-color: var(--gold); }
 }
 @keyframes blink { 0%, 95.5%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.08); } }
 /* the club of the header logo */
-.brand svg { overflow: visible; } .club { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .28s cubic-bezier(.3, 1.6, .5, 1); } .club-body { stroke: #0B0D15; stroke-width: 0; paint-order: stroke; }
+.brand svg { overflow: visible; } .club { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .28s cubic-bezier(.3, 1.6, .5, 1); } .step-l, .step-r { transition: transform .28s cubic-bezier(.3, 1.6, .5, 1); }
 .club-shut, .club-zzz path { fill: none; stroke: #0B0D15; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; } .club-zzz path { stroke: #fff; } .club-shut, .club-zzz { display: none; }
-.brand:hover .club, .brand:focus-visible .club { transform: scale(1.45); } .brand:hover .club-body, .brand:focus-visible .club-body { stroke-width: 9; }
+.brand:hover .club, .brand:focus-visible .club { transform: scale(1.45); } .brand:hover .step-l, .brand:focus-visible .step-l { transform: translateX(-33px); } .brand:hover .step-r, .brand:focus-visible .step-r { transform: translateX(33px); }
+.brand:hover .logo-stack .club, .brand:focus-visible .logo-stack .club { transform: scale(1.3); }
 .idle .club-eyes { display: none; } .idle .club-shut, .idle .club-zzz { display: inline; }
 @media (prefers-reduced-motion: no-preference) {
   .club-eyes { transform-box: fill-box; transform-origin: center; animation: blink 7s linear 2s infinite; }
