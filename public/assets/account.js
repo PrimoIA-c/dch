@@ -46,6 +46,28 @@
   function mark() { btn.classList.toggle('in', flag()); btn.setAttribute('aria-label', flag() ? 'Your account' : 'Sign in'); }
   mark(); btn.addEventListener('click', function () { if (flag()) location.href = '/account/'; else signIn(); });
 
+  // ---- audience: one count per page, no cookie, nothing kept here ----
+  if (box.hasAttribute('data-count') && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+    var from = (/[?&]utm_source=([\w.-]{1,60})/.exec(location.search) || [])[1] || '';
+    try { var ref = doc.referrer && new URL(doc.referrer).hostname; if (!from && ref && ref !== location.hostname) from = ref; } catch (e) { /* no referrer */ }
+    api('POST', '/hit', { page: location.pathname, from: from }).catch(function () { /* a visit not counted is fine */ });
+  }
+
+  // ---- mailing list: the forms, and the page behind the links of the emails ----
+  [].forEach.call(doc.querySelectorAll('[data-list]'), function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); var b = f.querySelector('button'), msg = f.querySelector('[role="alert"]'); if (b.disabled) return;
+      b.disabled = true; msg.textContent = '';
+      api('POST', '/list', { email: f.elements.email.value.trim(), website: f.elements.website.value, lang: doc.documentElement.lang }).then(function () { var ok = mk('p', 'Check your inbox and open the link to confirm.', 'join-ok'); ok.setAttribute('role', 'status'); ok.tabIndex = -1; f.textContent = ''; f.appendChild(ok); ok.focus({ preventScroll: true }); }, function (x) { msg.textContent = x.message; b.disabled = false; });
+    });
+  });
+  var lp = doc.querySelector('[data-list-page]');
+  if (lp) {
+    var step = function (n) { [].forEach.call(lp.querySelectorAll('[data-step]'), function (d) { d.hidden = d.getAttribute('data-step') !== n; }); }, link = /^#(join|leave)=([A-Za-z0-9_-]{43})$/.exec(location.hash);
+    if (link) step(link[1]);
+    [].forEach.call(lp.querySelectorAll('[data-do]'), function (b) { b.addEventListener('click', function () { var what = b.getAttribute('data-do'); b.disabled = true; api('POST', '/list/' + what, { token: link[2] }).then(function () { lp.querySelector('[data-note]').textContent = ''; history.replaceState(null, '', location.pathname); step(what === 'join' ? 'joined' : 'left'); }, function (x) { lp.querySelector('[data-note]').textContent = x.message; b.disabled = false; }); }); });
+  }
+
   // ---- save buttons ----
   var calc = doc.querySelector('.tool-calc [data-calc]');
   var isHunt = calc && calc.getAttribute('data-custom') === 'hunt';
@@ -90,9 +112,18 @@
       a.appendChild(go); a.appendChild(del); li.appendChild(t); li.appendChild(a); list.appendChild(li);
     });
   }
+  function stats() {
+    var part = page.querySelector('[data-stats]'); if (!part) return;
+    api('GET', '/stats').then(function (s) {
+      function fill(name, rows) { var t = part.querySelector(name); t.textContent = ''; rows.forEach(function (r) { var tr = mk('tr'); r.forEach(function (v, i) { tr.appendChild(mk('td', String(v), i ? 'n' : '')); }); t.appendChild(tr); }); }
+      fill('[data-days]', s.days.map(function (d) { return [d.day, d.visitors, d.views]; }));
+      fill('[data-from]', s.from.map(function (d) { return [d.name, d.n]; })); fill('[data-pages]', s.pages.map(function (d) { return [d.name, d.n]; }));
+      part.querySelector('[data-list-n]').textContent = s.list; part.hidden = false;
+    }, say);
+  }
   function show() {
     out.hidden = flag(); inn.hidden = true; if (!flag()) return;
-    api('GET', '/me').then(function (d) { inn.hidden = false; draw(d); return api('GET', '/favs').then(function (s) { page.querySelector('[data-kept-n]').textContent = s.kept.length; page.querySelector('[data-votes-n]').textContent = s.votes; }, say); }, function (e) { mark(); out.hidden = false; if (e.status !== 401) say(e); });
+    api('GET', '/me').then(function (d) { inn.hidden = false; draw(d); if (d.owner) stats(); return api('GET', '/favs').then(function (s) { page.querySelector('[data-kept-n]').textContent = s.kept.length; page.querySelector('[data-votes-n]').textContent = s.votes; }, say); }, function (e) { mark(); out.hidden = false; if (e.status !== 401) say(e); });
   }
   page.querySelector('[data-signin]').addEventListener('click', function () { signIn(); });
   page.querySelector('[data-logout]').addEventListener('click', function () { api('POST', '/logout').then(function () { leave(); location.href = '/'; }, say); });

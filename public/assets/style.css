@@ -440,6 +440,7 @@ textarea { padding: .8rem .9rem; font-size: .8125rem; line-height: 1.6; resize: 
 .foot h2 { font: 500 .8125rem var(--body); letter-spacing: 0; color: var(--gold); margin-bottom: .5rem; }
 .foot li { padding: .1rem 0; }
 .warn { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-top: .9rem; font-size: .8125rem; color: var(--t3); }
+.join { position: relative; margin-top: 1.1rem; max-width: 24rem; } .join-t { color: #fff; font-weight: 600; } .foot-id .join p { margin: 0; } .join .news { margin-top: .5rem; } .join .news input { min-width: 0; } .join .fine, .foot-id .join .fine { font-size: .8125rem; color: var(--t3); } .join .acc-msg { min-height: 0; margin: .4rem 0; } .join .acc-msg:empty { display: none; } .foot-id .join .fine { margin-top: .5rem; } .join-ok { color: var(--gold); outline: 0; }
 .news { display: flex; gap: .5rem; margin-top: 1rem; max-width: 24rem; } .news input { height: 2.25rem; padding: 0 .8rem; font: 400 .875rem var(--body); }
 
 /* ---------- motion ----------
@@ -581,7 +582,7 @@ body.bare main { padding: 0; }
 .acc-link { background: none; border: 0; padding: .4rem 0; color: var(--tx); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .acc-list { list-style: none; margin: 1rem 0 0; padding: 0; } .acc-list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
 .acc-list b { display: block; color: #fff; font-weight: 600; overflow-wrap: anywhere; } .acc-list span { font-size: .875rem; color: var(--t3); } .acc-act { display: flex; gap: .5rem; flex: none; }
-.acc-red { color: var(--red); } [data-account-page] .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+[data-stats] h3 { margin: 1.6rem 0 .6rem; } .acc-red { color: var(--red); } [data-account-page] .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 @media (max-width: 47.5rem) { .acc-in { grid-template-columns: minmax(0, 1fr); min-height: 0; } .acc-art { padding: 1.4rem; } .acc-art svg { width: 4rem; margin-bottom: .6rem; } .acc-art .fine { margin-top: .6rem; } .acc-side { padding: 1.8rem 1.4rem 1.6rem; } .acc-x { top: .6rem; right: .6rem; } .acc-btn { height: 2.75rem; } .acc-list li { flex-direction: column; align-items: flex-start; } }
 /* The bonus hunt on a stream */
 .stream h3 { font-size: 1rem; margin: 1.4rem 0 .6rem; }
