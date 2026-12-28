@@ -1041,4 +1041,4 @@ body.bare.overlay { padding: 0; overflow: hidden; }
   .table-scroll:not(.kit-table) tr.hot > :first-child:not([colspan]) { background: linear-gradient(rgba(241, 202, 75, .06), rgba(241, 202, 75, .06)), var(--s1); }
 }
 /* The Kit: the line that says which tools pay us */
-.kit-paid { margin-top: 1rem; font-size: .875rem; color: var(--t3); } .kit-paid a { color: var(--t2); text-decoration: underline; text-underline-offset: 3px; } .kit-paid + .section { margin-top: 1.25rem; }
+.kit-paid { margin-top: .875rem; font-size: .875rem; color: var(--t3); } .kit-paid a { color: var(--t2); text-decoration: underline; text-underline-offset: 3px; }
