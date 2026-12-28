@@ -112,7 +112,7 @@ main > .wrap { padding-top: 2.25rem; padding-bottom: 4rem; }
   .mega ul { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .6rem 0; margin: 0; gap: .35rem; } .mega small { display: none; } .mega-all { display: none; }
   .mega a { padding: .4rem .5rem; gap: .6rem; } .mega img { width: 2.75rem; height: 2.75rem; } .mega b { font-size: .9375rem; }
 }
-@media (max-width: 26rem) { .top .brand svg { width: auto; height: 2.1rem; } .top-side { gap: 0; } .acc-btn svg { display: none; } .top .acc-btn { padding: 0 .85rem; } .langs summary { padding: 0 .4rem; gap: .3rem; } .langs .chev { display: none; } }
+@media (max-width: 32rem) { .top .brand svg { width: auto; height: 2.1rem; } .top-side { gap: 0; } .acc-btn svg { display: none; } .top .acc-btn { padding: 0 .85rem; } .langs summary { padding: 0 .4rem; gap: .3rem; } .langs .chev { display: none; } }
 @media (max-width: 22.5rem) { .langs summary > svg:first-child { display: none; } .langs summary { min-width: 2.75rem; justify-content: center; } .langs ul { min-width: 9.5rem; } }
 @media (max-width: 22rem) { .top .search-btn, .burger { width: 2.75rem; } }
 
@@ -1021,3 +1021,24 @@ body.bare.overlay { padding: 0; overflow: hidden; }
 @media (max-height: 32rem) and (min-width: 40.01rem) { .club-box { height: calc(100dvh - 1.5rem); bottom: .75rem; } .club-head { padding-block: .35rem; } }
 @media (prefers-reduced-motion: no-preference) { .club-box:not([hidden]) { animation: club-in .22s cubic-bezier(.2, .7, .2, 1); } @keyframes club-in { from { opacity: 0; transform: translateY(1rem); } } }
 @media print { .pal, .club-box { display: none; } }
+/* The Kit on a phone: one card per tool instead of three narrow columns */
+@media (max-width: 44rem) {
+  .kit-table { overflow: visible; border: 0; border-radius: 0; background: none; }
+  .kit-table .table, .kit-table tbody { display: block; } .kit-table thead { display: none; }
+  .kit-table tbody tr { display: block; padding: 1.1rem 1.15rem 1.2rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--s1); } .kit-table tr + tr { margin-top: .75rem; }
+  .kit-table .table th, .kit-table .table td { display: block; padding: 0; border: 0; }
+  .kit-table .table th { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .65rem; font: 600 1.1875rem/1.3 var(--display); } .kit-table .table th > a { display: inline-flex; align-items: center; min-height: 2.75rem; margin: -.5rem 0 -.35rem; } .kit-table .tag { margin: 0; }
+  .kit-table .table td { color: var(--t3); font-size: .875rem; } .kit-table .table td + td { margin-top: .6rem; color: var(--t2); font-size: 1rem; line-height: 1.55; }
+}
+/* Number tables on a phone: titles wrap, cells are closer, and the first column stays in view when the rest slides */
+@media (max-width: 44rem) {
+  .table-scroll:not(.kit-table) thead th { white-space: normal; vertical-align: bottom; line-height: 1.3; }
+  .prose .table-scroll > table { overflow: visible; }
+  .table-scroll:not(.kit-table) th, .table-scroll:not(.kit-table) td { padding-inline: .6rem; }
+  .table-scroll:not(.kit-table) tr > :first-child:not([colspan]) { position: sticky; left: 0; z-index: 1; padding-left: .85rem; background: var(--s1); }
+  .table-scroll:not(.kit-table) > .table thead tr > :first-child:not([colspan]) { background: linear-gradient(rgba(255, 255, 255, .02), rgba(255, 255, 255, .02)), var(--s1); }
+  .mix { display: inline-block; width: 10.5rem; white-space: normal; }
+  .table-scroll:not(.kit-table) tr.hot > :first-child:not([colspan]) { background: linear-gradient(rgba(241, 202, 75, .06), rgba(241, 202, 75, .06)), var(--s1); }
+}
+/* The Kit: the line that says which tools pay us */
+.kit-paid { margin-top: 1rem; font-size: .875rem; color: var(--t3); } .kit-paid a { color: var(--t2); text-decoration: underline; text-underline-offset: 3px; } .kit-paid + .section { margin-top: 1.25rem; }
