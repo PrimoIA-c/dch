@@ -143,7 +143,7 @@ window.DC_FR = {"This is too large to save.":"C’est trop gros pour être enreg
         var hit = (window.DC_SEARCH || []).filter(function (e) { return e[1].slice(-slug.length - 13) === '/demo-slots/' + slug + '/'; })[0]; if (!hit) return;
         var a = mk('a', '', 'demo-tile'), img = mk('img'), name = mk('span', '', 'demo-name');
         a.href = (fr ? '/fr' : '') + '/demo-slots/' + slug + '/'; img.src = art + slug + '.webp' + v; img.alt = ''; img.width = 640; img.height = 360;
-        name.appendChild(mk('b', hit[0].replace(/ demo: .*$| en démo.*$|^Démo (de |d’)?|\s*:\s*jouer.*$/g, ''))); a.appendChild(img); a.appendChild(name); grid.appendChild(a);
+        name.appendChild(mk('b', hit[0].replace(/ demo(: .*)?$| en démo.*$|^Démo (de |d’)?|\s*:\s*jouer.*$/g, ''))); a.appendChild(img); a.appendChild(name); grid.appendChild(a);
       });
     };
     doc.head.appendChild(s);

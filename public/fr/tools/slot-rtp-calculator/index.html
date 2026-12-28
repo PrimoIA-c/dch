@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculateur de RTP de slot : des rouleaux au RTP | Degen Clubhouse</title>
+<title>Calculateur de RTP de slot : des rouleaux au RTP</title>
 <meta name="description" content="Colle cinq bandes de rouleaux et une table des gains : RTP exact d’une slot, réparti entre lignes, scatters et tours gratuits. Puis simule un million de tours.">
 <link rel="canonical" href="https://degenclubhouse.com/fr/tools/slot-rtp-calculator/">
 <link rel="alternate" hreflang="en" href="https://degenclubhouse.com/tools/slot-rtp-calculator/">
@@ -21,12 +21,15 @@
 <meta property="og:image:alt" content="Degen Clubhouse : un calculateur de combiné qui montre le retour en or et la part de la maison en rouge">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0D15">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/favicon.svg?v=cd67a7c7" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Degen Clubhouse, guides en anglais" href="https://degenclubhouse.com/guides/feed.xml">
-<link rel="stylesheet" href="/assets/style.css?v=e105f18e">
+<link rel="stylesheet" href="/assets/style.css?v=88a8d7ee">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculateur de RTP de slot","url":"https://degenclubhouse.com/fr/tools/slot-rtp-calculator/","description":"Colle cinq bandes de rouleaux et une table des gains : RTP exact d’une slot, réparti entre lignes, scatters et tours gratuits. Puis simule un million de tours.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Comment changer le RTP de mon jeu ?","acceptedAnswer":{"@type":"Answer","text":"Modifie les rouleaux avant la table des gains. Retirer un symbole premium d’un rouleau, ou en ajouter un faible, déplace le retour d’une fraction de point et s’annule facilement. Changer un gain déplace d’un coup tout ce que ce symbole touche."}},{"@type":"Question","name":"Pourquoi le retour mesuré diffère-t-il du retour exact ?","acceptedAnswer":{"@type":"Answer","text":"Parce qu’un million de tours est un échantillon. L’intervalle affiché à côté indique à quelle distance de la vérité l’échantillon peut se trouver. Plus le jeu est volatil, plus il est large."}},{"@type":"Question","name":"Est-ce que cela couvre les jeux à façons de gagner, les cascades ou les wilds extensibles ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il couvre un seul modèle : cinq rouleaux, trois rangées, lignes fixes lues depuis la gauche, wilds sur les rouleaux 2 à 5, gains de scatter et tours gratuits avec multiplicateur. Le classeur et le simulateur du Slot Math Kit utilisent le même modèle et sont fournis avec leur code source, tu peux donc les étendre."}},{"@type":"Question","name":"Le résultat suffit-il pour soumettre un jeu ?","acceptedAnswer":{"@type":"Answer","text":"Non. Une plateforme ou un laboratoire de test vérifie les maths avec ses propres outils et ses propres règles. Sers-toi de cet outil pour concevoir et repérer les erreurs tôt."}},{"@type":"Question","name":"Comment calculer la probabilité de cinq symboles identiques sur une slot ?","acceptedAnswer":{"@type":"Answer","text":"Multiplie la part du symbole sur chaque rouleau, en comptant les wilds sur les rouleaux 2 à 5. Dans le jeu par défaut, la baleine (WH) ou un wild occupe 1, 2, 4, 5 et 1 positions sur 36, 39, 38, 39 et 38. Cinq sur une ligne : 1 sur 1,976,692."}},{"@type":"Question","name":"Quelle différence entre RTP et fréquence de gain ?","acceptedAnswer":{"@type":"Answer","text":"Le RTP est la part de l’argent qu’un jeu rend sur le long terme. La fréquence de gain est la part des tours qui paient quelque chose. Clubhouse Classic rend 96.37% et paie sur 33.71% des tours : environ deux tours sur trois ne rapportent rien."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://degenclubhouse.com/fr/"},{"@type":"ListItem","position":2,"name":"Outils","item":"https://degenclubhouse.com/fr/tools/"},{"@type":"ListItem","position":3,"name":"Calculateur de RTP de slot","item":"https://degenclubhouse.com/fr/tools/slot-rtp-calculator/"}]}</script>
@@ -101,10 +104,10 @@ J 10 25 80</textarea><small>Les gains sont en mises par ligne.</small></label><l
 <div data-pane="saved" hidden><h2>Enregistré</h2><p>Tu le retrouveras dans ton compte, sur tous tes appareils.</p><p class="actions"><a class="btn brass" href="/fr/account/">Ouvrir mon compte</a><button type="button" class="btn" data-close>Continuer</button></p></div>
 </div></div></dialog>
 
-<script src="/assets/site.fr.js?v=e105f18e" defer></script>
-<script src="/assets/pieces.js?v=e105f18e" defer></script>
-<script src="/assets/calculators.fr.js?v=e105f18e" defer></script>
-<script src="/assets/account.fr.js?v=e105f18e" defer></script>
+<script src="/assets/site.fr.js?v=88a8d7ee" defer></script>
+<script src="/assets/pieces.js?v=88a8d7ee" defer></script>
+<script src="/assets/calculators.fr.js?v=88a8d7ee" defer></script>
+<script src="/assets/account.fr.js?v=88a8d7ee" defer></script>
 
 
 
