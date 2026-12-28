@@ -46,8 +46,9 @@
   function mark() { btn.classList.toggle('in', flag()); btn.setAttribute('aria-label', flag() ? 'Your account' : 'Sign in'); }
   mark(); btn.addEventListener('click', function () { if (flag()) location.href = '/account/'; else signIn(); });
 
-  // ---- audience: one count per page, no cookie, nothing kept here ----
-  if (box.hasAttribute('data-count') && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+  // ---- audience: one count per page, no cookie. The owner's devices carry a mark and stay out. ----
+  var MINE = 'dc-mine', isMine = false; try { isMine = localStorage.getItem(MINE) === '1'; } catch (e) { /* storage off */ }
+  if (!isMine && box.hasAttribute('data-count') && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
     var from = (/[?&]utm_source=([\w.-]{1,60})/.exec(location.search) || [])[1] || '';
     try { var ref = doc.referrer && new URL(doc.referrer).hostname; if (!from && ref && ref !== location.hostname) from = ref; } catch (e) { /* no referrer */ }
     api('POST', '/hit', { page: location.pathname, from: from }).catch(function () { /* a visit not counted is fine */ });
@@ -128,6 +129,8 @@
       });
       fill('[data-from]', s.from); fill('[data-pages]', s.pages);
       put('[data-today-n]', days[29][1]); put('[data-visitors-n]', all); put('[data-views-n]', views); put('[data-list-n]', s.list); part.hidden = false;
+      var skip = part.querySelector('[data-skip]'); skip.checked = isMine;
+      skip.onchange = function () { try { if (skip.checked) localStorage.setItem(MINE, '1'); else localStorage.removeItem(MINE); } catch (e) { skip.checked = false; } };
     }, say);
   }
   // The covers of the slots kept. The names come from the search index of the site.
