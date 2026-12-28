@@ -15,6 +15,11 @@
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { menu(false); more.classList.add('shut'); } });
     ['mouseleave', 'focusout'].forEach(function (k) { more.addEventListener(k, function () { more.classList.remove('shut'); }); }); }
 
+  // ---- language menu: closes with Escape or a click elsewhere ----
+  var langs = doc.querySelector('.langs');
+  if (langs) { doc.addEventListener('click', function (e) { if (!langs.contains(e.target)) langs.open = false; });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && langs.open) { var back = langs.contains(doc.activeElement); langs.open = false; if (back) langs.querySelector('summary').focus(); } }); }
+
   // ---- the club of the logo falls asleep after 40 seconds without a move, and wakes at the first one ----
   if (top) { var REST = 40000, last = Date.now(), wake = function () { last = Date.now(); if (html.classList.contains('idle')) { html.classList.remove('idle'); doze(REST); } };
     var doze = function (ms) { setTimeout(function () { var left = REST - (Date.now() - last); if (left > 0) doze(left); else html.classList.add('idle'); }, ms); };
