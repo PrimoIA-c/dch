@@ -128,7 +128,7 @@ window.DC_FR = {"This is too large to save.":"C’est trop gros pour être enreg
         col.style.height = d[1] / top * 100 + '%'; el.appendChild(mk('b', d[1] ? String(d[1]) : '')); el.appendChild(col); el.appendChild(mk('small', n % 7 === 1 ? when : ''));
         el.title = when + ': ' + d[1]; bars.appendChild(el);
       });
-      fill('[data-from]', s.from); fill('[data-pages]', s.pages);
+      fill('[data-asks]', s.asks || []); fill('[data-from]', s.from); fill('[data-pages]', s.pages);
       put('[data-today-n]', days[29][1]); put('[data-visitors-n]', all); put('[data-views-n]', views); put('[data-list-n]', s.list); part.hidden = false;
       var skip = part.querySelector('[data-skip]'); skip.checked = isMine;
       skip.onchange = function () { try { if (skip.checked) localStorage.setItem(MINE, '1'); else localStorage.removeItem(MINE); } catch (e) { skip.checked = false; } };

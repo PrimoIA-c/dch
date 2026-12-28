@@ -14,7 +14,7 @@
       f.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');   // the player checks the site it runs on
       f.src = box.getAttribute('data-src');
       if (old) old.remove();
-      gate.hidden = age.hidden = true; tools.hidden = false; box.classList.add('on'); box.appendChild(f); f.focus();
+      gate.hidden = age.hidden = true; tools.hidden = false; box.classList.add('on'); doc.documentElement.classList.add('playing'); box.appendChild(f); f.focus();
     };
     box.querySelector('[data-demo-start]').addEventListener('click', function () { if (adult) return load(); gate.hidden = true; age.hidden = false; box.querySelector('[data-demo-yes]').focus(); });
     box.querySelector('[data-demo-yes]').addEventListener('click', function () { adult = true; try { sessionStorage.setItem('dch-18', '1'); } catch (e) { /* see above */ } load(); });
