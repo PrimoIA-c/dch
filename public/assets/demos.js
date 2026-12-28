@@ -69,9 +69,19 @@
     return all.filter(function (x) { return before.indexOf(x) < 0; });
   }
 
+  // ---- the games without a demo: on the day of the release, the page says so by itself ----
+  var now = new Date(), today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2), came = doc.querySelector('[data-came-list]');
+  [].forEach.call(doc.querySelectorAll('[data-out]'), function (x) {
+    if (x.getAttribute('data-out') > today) return;
+    [].forEach.call(x.querySelectorAll('[data-soon]'), function (y) { y.hidden = true; });
+    [].forEach.call(x.querySelectorAll('[data-came]'), function (y) { y.hidden = false; });
+    var list = x.parentNode;
+    if (came && list.hasAttribute('data-soon-list')) { came.insertBefore(x, came.firstChild); came.parentNode.hidden = false; list.parentNode.hidden = !list.children.length; }
+  });
+
   var filter = doc.querySelector('[data-demo-filter]');
   if (filter) {
-    var tiles = [].slice.call(doc.querySelectorAll('.demo-tile')), chips = [].slice.call(doc.querySelectorAll('[data-demo-studio]')), none = doc.querySelector('[data-demo-none]'), studio = '', thrills = [].slice.call(doc.querySelectorAll('[data-demo-thrill]')), thrill = '', mineBtn = doc.querySelector('[data-demo-mine]'), mine = false, empty = doc.querySelector('[data-demo-empty]'), more = doc.querySelector('[data-demo-more]'), FIRST = 36, open = tiles.length <= FIRST;
+    var tiles = [].slice.call(doc.querySelectorAll('[data-demo-list] .demo-tile')), chips = [].slice.call(doc.querySelectorAll('[data-demo-studio]')), none = doc.querySelector('[data-demo-none]'), studio = '', thrills = [].slice.call(doc.querySelectorAll('[data-demo-thrill]')), thrill = '', mineBtn = doc.querySelector('[data-demo-mine]'), mine = false, empty = doc.querySelector('[data-demo-empty]'), more = doc.querySelector('[data-demo-more]'), FIRST = 36, open = tiles.length <= FIRST;
     var count = doc.querySelector('[data-demo-count]'), active = doc.querySelector('[data-demo-on]'), fresh = newcomers(tiles.map(function (t) { return t.getAttribute('data-slug'); })), freshBox = doc.querySelector('[data-demo-fresh]'), freshBtn = doc.querySelector('[data-fresh-see]'), onlyFresh = false, clear = doc.querySelector('[data-demo-clear]'), panel = doc.querySelector('#demo-filters'), panelBtn = doc.querySelector('[data-demo-panel]');
     panelBtn.addEventListener('click', function () { panel.hidden = !panel.hidden; panelBtn.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true'); });
     var press = function (list, name, v) { list.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute(name) === v ? 'true' : 'false'); }); };
