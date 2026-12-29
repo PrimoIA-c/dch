@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Degen Clubhouse guides" href="https://degenclubhouse.com/guides/feed.xml">
-<link rel="stylesheet" href="/assets/style.css?v=a0d2c1bd">
+<link rel="stylesheet" href="/assets/style.css?v=7c8d313c">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Prediction market calculator","url":"https://degenclubhouse.com/tools/prediction-market-calculator/","description":"Enter a contract price, your stake and your own probability. See the payout, the Kalshi or Polymarket fee, the break-even chance and the expected value.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the price really a probability?","acceptedAnswer":{"@type":"Answer","text":"Close to it, in a busy market. In thin markets, and near 1¢ or 99¢, fees and the gap between the bid and the ask distort it."}},{"@type":"Question","name":"Is this the same as a sports bet?","acceptedAnswer":{"@type":"Answer","text":"The arithmetic is the same: a 62¢ contract is decimal odds of 1.613. The difference is that you can sell the contract before the event is settled."}},{"@type":"Question","name":"How do you convert a prediction market price to odds?","acceptedAnswer":{"@type":"Answer","text":"Divide 1 by the price written as a fraction to get decimal odds. A 35¢ contract is 1 ÷ 0.35 = 2.857 in decimal, or +186 in American odds. An 80¢ contract is 1.25 in decimal, or -400 in American odds."}},{"@type":"Question","name":"How do you work out a No contract?","acceptedAnswer":{"@type":"Answer","text":"Treat it as its own contract. Enter the No price and your estimate of the chance that the event does not happen. With No at 38¢ and your estimate at 30%, $100 buys 263.16 contracts and the expected value is −$21.05 before fees, so there is no trade."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://degenclubhouse.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://degenclubhouse.com/tools/"},{"@type":"ListItem","position":3,"name":"Prediction market calculator","item":"https://degenclubhouse.com/tools/prediction-market-calculator/"}]}</script>
@@ -88,7 +88,7 @@
 <h2 id="next">Next</h2><p>Unfamiliar word? The <a href="/glossary/">glossary</a> defines the terms used on this page.</p><p>The longer explanation: <a href="/guides/prediction-markets-101/">Prediction markets explained: price, odds and payout</a>.</p>
 <p class="margin-note" style="margin-top:2.5rem">This calculator is for education. It is not financial advice, and it does not know the fees, rules or limits of your exchange or platform. Check them at the source.</p></div>
 <nav class="toc-rail" aria-label="On this page"><h2>On this page</h2><ul class="minor toc"><li><a href="#how-it-works">How it works</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#the-formula">The formula</a></li><li><a href="#what-this-calculator-does-not-count">What this calculator does not count</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#questions">Questions</a></li><li><a href="#next">Next</a></li></ul></nav>
-<aside class="aside"><h2>Related calculators</h2><a class="rel" href="/tools/expected-value-calculator/"><b>Expected value calculator</b><span>Is this bet worth making at this price?</span></a><a class="rel" href="/tools/kelly-criterion-calculator/"><b>Kelly criterion calculator</b><span>How much of my bankroll should this bet get?</span></a><a class="rel" href="/tools/odds-converter/"><b>Odds converter</b><span>What is -110 in decimal, and what chance does it imply?</span></a><h2>Reference table</h2><a class="rel" href="/prediction-market-odds/"><b>Prediction market prices as odds</b><span>Cents to implied chance, decimal and American odds.</span></a><a class="promo" href="/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg?v=569ce132" alt="" width="720" height="960" loading="lazy"><span><small>Keep the record</small><b>Clubhouse Logbook</b><span>A bankroll tracker that does not flatter.</span><em>$12</em></span></a></aside></div>
+<aside class="aside"><h2>Related calculators</h2><a class="rel" href="/tools/expected-value-calculator/"><b>Expected value calculator</b><span>Is this bet worth making at this price?</span></a><a class="rel" href="/tools/kelly-criterion-calculator/"><b>Kelly criterion calculator</b><span>How much of my bankroll should this bet get?</span></a><a class="rel" href="/tools/odds-converter/"><b>Odds converter</b><span>What is -110 in decimal, and what chance does it imply?</span></a><h2>Reference table</h2><a class="rel" href="/prediction-market-odds/"><b>Prediction market prices as odds</b><span>Cents to implied chance, decimal and American odds.</span></a><a class="promo" href="/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg?v=569ce132" alt="" width="720" height="960" loading="lazy"><span><small>Keep the record</small><b>Clubhouse Logbook</b><span>A bankroll tracker that does not flatter.</span><em>$12</em></span><div class="not-yet">On sale soon</div></a></aside></div>
 </div></main>
 <section class="letter-band" aria-label="Mailing list"><div class="wrap"><div class="letter">
 <form class="join" data-list method="post" novalidate><h2>New slots, straight to your inbox</h2><p class="lead">The demos that just landed, the opening of the kits and the big news of the site. Only when there is something to say.</p><div class="news"><input type="email" name="email" aria-label="Email address" autocomplete="email" placeholder="you@example.com" maxlength="254" required><button class="btn brass" type="submit">Count me in</button></div><label class="acc-hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label><p class="acc-msg" role="alert"></p><p class="fine">18+ only. You confirm by email, and one link is enough to leave. <a href="/legal/privacy/">Privacy</a></p></form>
@@ -113,14 +113,14 @@
 <div data-pane="saved" hidden><h2>Saved</h2><p>You will find it in your account, on any device.</p><p class="actions"><a class="btn brass" href="/account/">Open my account</a><button type="button" class="btn" data-close>Keep going</button></p></div>
 </div></div></dialog>
 
-<script src="/assets/site.js?v=a0d2c1bd" defer></script>
-<script src="/assets/pieces.js?v=a0d2c1bd" defer></script>
-<script src="/assets/calculators.js?v=a0d2c1bd" defer></script>
-<script src="/assets/account.js?v=a0d2c1bd" defer></script>
+<script src="/assets/site.js?v=7c8d313c" defer></script>
+<script src="/assets/pieces.js?v=7c8d313c" defer></script>
+<script src="/assets/calculators.js?v=7c8d313c" defer></script>
+<script src="/assets/account.js?v=7c8d313c" defer></script>
 
 
 
-<script src="/assets/pal.js?v=a0d2c1bd" data-club="/assets/club.js?v=4ddf67b2" defer></script>
+<script src="/assets/pal.js?v=7c8d313c" data-club="/assets/club.js?v=4ddf67b2" defer></script>
 
 
 

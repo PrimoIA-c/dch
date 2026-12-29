@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Degen Clubhouse, guides en anglais" href="https://degenclubhouse.com/guides/feed.xml">
-<link rel="stylesheet" href="/assets/style.css?v=a0d2c1bd">
+<link rel="stylesheet" href="/assets/style.css?v=7c8d313c">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Taille de position : combien mettre sur un seul trade","description":"La taille de position à partir du risque par trade et de la distance du stop : exemples chiffrés, effet du levier sur la marge et coût d’une série perdante.","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":"https://degenclubhouse.com/fr/guides/position-sizing-for-traders/","author":{"@type":"Organization","name":"Degen Clubhouse","url":"https://degenclubhouse.com/fr/"},"publisher":{"@type":"Organization","name":"Degen Clubhouse"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://degenclubhouse.com/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://degenclubhouse.com/fr/guides/"},{"@type":"ListItem","position":3,"name":"Taille de position : combien mettre sur un seul trade","item":"https://degenclubhouse.com/fr/guides/position-sizing-for-traders/"}]}</script>
 
@@ -127,7 +127,7 @@
 </div><p class="note-line"><a href="/fr/tools/position-size-calculator/">Ouvre le calculateur de taille de position complet</a>, avec sa formule et ses limites.</p></section>
 </article>
 <nav class="toc-rail" aria-label="Sur cette page"><h2>Sur cette page</h2><ul class="minor toc"><li><a href="#the-position-size-formula">La formule de la taille de position</a></li><li><a href="#position-sizing-examples-the-stop-sets-the-size">Exemples de taille de position : c’est le stop qui fixe la taille</a></li><li><a href="#how-leverage-changes-the-margin-not-the-risk">Comment le levier change la marge, pas le risque</a></li><li><a href="#how-many-losing-trades-in-a-row-can-you-survive">Combien de trades perdants d’affilée peux-tu encaisser</a></li><li><a href="#common-position-sizing-mistakes">Les erreurs courantes de taille de position</a></li><li><a href="#questions">Questions</a></li><li><a href="#try-it">Essaie avec tes propres chiffres</a></li></ul></nav>
-<aside class="aside"><h2>Le calculateur</h2><a class="rel" href="/fr/tools/position-size-calculator/"><b>Calculateur de taille de position</b><span>Quelle taille pour ce trade si je ne risque que 1% ?</span></a><h2>D’autres guides</h2><a class="rel" href="/fr/guides/impermanent-loss-explained/"><b>Perte impermanente : formule et exemples chiffrés</b><span>La perte impermanente dans un pool de liquidité 50/50 : la formule selon le ratio de prix, un tableau, des exemples en dollars et comment les frais la compensent.</span></a><a class="rel" href="/fr/guides/leverage-liquidation/"><b>Prix de liquidation : les maths du levier avant un 20x</b><span>Un long à levier est liquidé vers entrée × (1 − 1 ÷ levier + taux de maintenance). La formule, trois exemples et un tableau de 2x à 100x.</span></a><a class="rel" href="/fr/guides/prediction-markets-101/"><b>Les marchés prédictifs expliqués : prix, cote et retour</b><span>Un contrat de marché prédictif paie $1 si tu as raison : un prix de 62¢ veut dire 62% de chances. Lire les prix, les convertir en cotes et compter les frais.</span></a><a class="promo" href="/fr/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg?v=569ce132" alt="" width="720" height="960" loading="lazy"><span><small>Garde une trace</small><b>Clubhouse Logbook</b><span>Un suivi de bankroll qui ne flatte pas.</span><em>$12</em></span></a></aside></div>
+<aside class="aside"><h2>Le calculateur</h2><a class="rel" href="/fr/tools/position-size-calculator/"><b>Calculateur de taille de position</b><span>Quelle taille pour ce trade si je ne risque que 1% ?</span></a><h2>D’autres guides</h2><a class="rel" href="/fr/guides/impermanent-loss-explained/"><b>Perte impermanente : formule et exemples chiffrés</b><span>La perte impermanente dans un pool de liquidité 50/50 : la formule selon le ratio de prix, un tableau, des exemples en dollars et comment les frais la compensent.</span></a><a class="rel" href="/fr/guides/leverage-liquidation/"><b>Prix de liquidation : les maths du levier avant un 20x</b><span>Un long à levier est liquidé vers entrée × (1 − 1 ÷ levier + taux de maintenance). La formule, trois exemples et un tableau de 2x à 100x.</span></a><a class="rel" href="/fr/guides/prediction-markets-101/"><b>Les marchés prédictifs expliqués : prix, cote et retour</b><span>Un contrat de marché prédictif paie $1 si tu as raison : un prix de 62¢ veut dire 62% de chances. Lire les prix, les convertir en cotes et compter les frais.</span></a><a class="promo" href="/fr/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg?v=569ce132" alt="" width="720" height="960" loading="lazy"><span><small>Garde une trace</small><b>Clubhouse Logbook</b><span>Un suivi de bankroll qui ne flatte pas.</span><em>$12</em></span><div class="not-yet">Bientôt en vente</div></a></aside></div>
 
 </div></main>
 <section class="letter-band" aria-label="Liste d’e-mails"><div class="wrap"><div class="letter">
@@ -153,14 +153,14 @@
 <div data-pane="saved" hidden><h2>Enregistré</h2><p>Tu le retrouveras dans ton compte, sur tous tes appareils.</p><p class="actions"><a class="btn brass" href="/fr/account/">Ouvrir mon compte</a><button type="button" class="btn" data-close>Continuer</button></p></div>
 </div></div></dialog>
 <div class="progress" aria-hidden="true"><i data-progress></i></div>
-<script src="/assets/site.fr.js?v=a0d2c1bd" defer></script>
-<script src="/assets/pieces.js?v=a0d2c1bd" defer></script>
-<script src="/assets/calculators.fr.js?v=a0d2c1bd" defer></script>
-<script src="/assets/account.fr.js?v=a0d2c1bd" defer></script>
+<script src="/assets/site.fr.js?v=7c8d313c" defer></script>
+<script src="/assets/pieces.js?v=7c8d313c" defer></script>
+<script src="/assets/calculators.fr.js?v=7c8d313c" defer></script>
+<script src="/assets/account.fr.js?v=7c8d313c" defer></script>
 
 
 
-<script src="/assets/pal.js?v=a0d2c1bd" data-club="/assets/club-fr.js?v=4ddf67b2" defer></script>
+<script src="/assets/pal.js?v=7c8d313c" data-club="/assets/club-fr.js?v=4ddf67b2" defer></script>
 
 
 

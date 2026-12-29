@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Degen Clubhouse, guides en anglais" href="https://degenclubhouse.com/guides/feed.xml">
-<link rel="stylesheet" href="/assets/style.css?v=a0d2c1bd">
+<link rel="stylesheet" href="/assets/style.css?v=7c8d313c">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Prix de liquidation : les maths du levier avant un 20x","description":"Un long à levier est liquidé vers entrée × (1 − 1 ÷ levier + taux de maintenance). La formule, trois exemples et un tableau de 2x à 100x.","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":"https://degenclubhouse.com/fr/guides/leverage-liquidation/","author":{"@type":"Organization","name":"Degen Clubhouse","url":"https://degenclubhouse.com/fr/"},"publisher":{"@type":"Organization","name":"Degen Clubhouse"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://degenclubhouse.com/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://degenclubhouse.com/fr/guides/"},{"@type":"ListItem","position":3,"name":"Prix de liquidation : les maths du levier avant un 20x","item":"https://degenclubhouse.com/fr/guides/leverage-liquidation/"}]}</script>
 
@@ -119,7 +119,7 @@
 </div><p class="note-line"><a href="/fr/tools/liquidation-price-calculator/">Ouvrir le calculateur de prix de liquidation complet</a>, avec sa formule et ses limites.</p></section>
 </article>
 <nav class="toc-rail" aria-label="Sur cette page"><h2>Sur cette page</h2><ul class="minor toc"><li><a href="#what-is-a-liquidation-price">C’est quoi, un prix de liquidation ?</a></li><li><a href="#what-leverage-does">Ce que fait le levier</a></li><li><a href="#the-liquidation-price-formula">La formule du prix de liquidation</a></li><li><a href="#liquidation-price-by-leverage">Prix de liquidation selon le levier</a></li><li><a href="#liquidation-price-examples">Exemples de prix de liquidation</a></li><li><a href="#why-the-maintenance-margin-rate-matters">Pourquoi le taux de marge de maintenance compte</a></li><li><a href="#why-high-leverage-loses-even-when-you-are-right">Pourquoi un levier élevé perd même quand tu as raison</a></li><li><a href="#start-from-the-loss">Partir de la perte</a></li><li><a href="#common-mistakes-with-leverage">Les erreurs courantes avec le levier</a></li><li><a href="#questions">Questions</a></li><li><a href="#try-it">Essaie avec tes propres chiffres</a></li></ul></nav>
-<aside class="aside"><h2>Le calculateur</h2><a class="rel" href="/fr/tools/liquidation-price-calculator/"><b>Calculateur de prix de liquidation</b><span>À quel prix ma position avec levier est-elle balayée ?</span></a><h2>D’autres guides</h2><a class="rel" href="/fr/guides/prediction-markets-101/"><b>Les marchés prédictifs expliqués : prix, cote et retour</b><span>Un contrat de marché prédictif paie $1 si tu as raison : un prix de 62¢ veut dire 62% de chances. Lire les prix, les convertir en cotes et compter les frais.</span></a><a class="rel" href="/fr/guides/crypto-futures-pnl-explained/"><b>Calculer le PnL des futures : formule, ROE et frais</b><span>Calculer le PnL d’un long ou d’un short : taille de position, formule, ROE, frais sur le notionnel et sortie à l’équilibre, avec des exemples.</span></a><a class="rel" href="/fr/guides/crypto-trading-fees-explained/"><b>Frais de trading crypto : maker, taker et seuil de rentabilité</b><span>Frais de trading crypto : maker ou taker, spread et retrait, prix d’équilibre après frais et effet des allers-retours répétés sur un solde.</span></a><a class="promo" href="/fr/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg?v=569ce132" alt="" width="720" height="960" loading="lazy"><span><small>Garde une trace</small><b>Clubhouse Logbook</b><span>Un suivi de bankroll qui ne flatte pas.</span><em>$12</em></span></a></aside></div>
+<aside class="aside"><h2>Le calculateur</h2><a class="rel" href="/fr/tools/liquidation-price-calculator/"><b>Calculateur de prix de liquidation</b><span>À quel prix ma position avec levier est-elle balayée ?</span></a><h2>D’autres guides</h2><a class="rel" href="/fr/guides/prediction-markets-101/"><b>Les marchés prédictifs expliqués : prix, cote et retour</b><span>Un contrat de marché prédictif paie $1 si tu as raison : un prix de 62¢ veut dire 62% de chances. Lire les prix, les convertir en cotes et compter les frais.</span></a><a class="rel" href="/fr/guides/crypto-futures-pnl-explained/"><b>Calculer le PnL des futures : formule, ROE et frais</b><span>Calculer le PnL d’un long ou d’un short : taille de position, formule, ROE, frais sur le notionnel et sortie à l’équilibre, avec des exemples.</span></a><a class="rel" href="/fr/guides/crypto-trading-fees-explained/"><b>Frais de trading crypto : maker, taker et seuil de rentabilité</b><span>Frais de trading crypto : maker ou taker, spread et retrait, prix d’équilibre après frais et effet des allers-retours répétés sur un solde.</span></a><a class="promo" href="/fr/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg?v=569ce132" alt="" width="720" height="960" loading="lazy"><span><small>Garde une trace</small><b>Clubhouse Logbook</b><span>Un suivi de bankroll qui ne flatte pas.</span><em>$12</em></span><div class="not-yet">Bientôt en vente</div></a></aside></div>
 
 </div></main>
 <section class="letter-band" aria-label="Liste d’e-mails"><div class="wrap"><div class="letter">
@@ -145,14 +145,14 @@
 <div data-pane="saved" hidden><h2>Enregistré</h2><p>Tu le retrouveras dans ton compte, sur tous tes appareils.</p><p class="actions"><a class="btn brass" href="/fr/account/">Ouvrir mon compte</a><button type="button" class="btn" data-close>Continuer</button></p></div>
 </div></div></dialog>
 <div class="progress" aria-hidden="true"><i data-progress></i></div>
-<script src="/assets/site.fr.js?v=a0d2c1bd" defer></script>
-<script src="/assets/pieces.js?v=a0d2c1bd" defer></script>
-<script src="/assets/calculators.fr.js?v=a0d2c1bd" defer></script>
-<script src="/assets/account.fr.js?v=a0d2c1bd" defer></script>
+<script src="/assets/site.fr.js?v=7c8d313c" defer></script>
+<script src="/assets/pieces.js?v=7c8d313c" defer></script>
+<script src="/assets/calculators.fr.js?v=7c8d313c" defer></script>
+<script src="/assets/account.fr.js?v=7c8d313c" defer></script>
 
 
 
-<script src="/assets/pal.js?v=a0d2c1bd" data-club="/assets/club-fr.js?v=4ddf67b2" defer></script>
+<script src="/assets/pal.js?v=7c8d313c" data-club="/assets/club-fr.js?v=4ddf67b2" defer></script>
 
 
 

@@ -276,6 +276,8 @@ textarea { padding: .8rem .9rem; font-size: .8125rem; line-height: 1.6; resize: 
 .kit h3 { font-size: 1rem; }
 .kit p { font-size: .8125rem; color: var(--t3); margin-top: .15rem; }
 .kit .p, .price { font: 600 1.0625rem var(--num); color: var(--gold); letter-spacing: -.02em; white-space: nowrap; }
+.not-yet { display: inline-block; width: max-content; padding: .1rem .55rem; border: 1px solid var(--line2); border-radius: 999px; font: 500 .75rem/1.5 var(--body); letter-spacing: 0; color: var(--t2); white-space: nowrap; }
+.kit .p { display: grid; justify-items: end; gap: .3rem; } .buy-p { display: flex; align-items: center; gap: .6rem; } .promo > .not-yet { grid-column: 2; margin-top: -.6rem; }
 .kit .p s, .price s { font-weight: 400; font-size: .8125rem; color: var(--t3); margin-left: .5rem; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .card { display: flex; flex-direction: column; padding: .9rem .9rem 1.2rem; }
@@ -667,7 +669,7 @@ body.bare.overlay { padding: 0; overflow: hidden; }
   .all-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .inside { columns: 1; }
   .files li { grid-template-columns: minmax(0, 1fr) auto; } .files li span:last-child { grid-column: 1 / -1; }
-  .kit { grid-template-columns: 3rem minmax(0, 1fr); } .kit .p { grid-column: 2; }
+  .kit { grid-template-columns: 3rem minmax(0, 1fr); } .kit .p { grid-column: 2; display: flex; align-items: center; gap: .6rem; }
   .reels { gap: .3rem; padding: .7rem; } .reel { border-radius: 9px; }
   .cab-deck { grid-template-columns: 1fr 1fr; padding: 0 .7rem .7rem; } .cab-deck button { grid-column: 1 / -1; }
   .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; } .foot-id p { max-width: none; margin-top: .4rem; }

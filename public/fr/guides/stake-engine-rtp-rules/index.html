@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Degen Clubhouse, guides en anglais" href="https://degenclubhouse.com/guides/feed.xml">
-<link rel="stylesheet" href="/assets/style.css?v=a0d2c1bd">
+<link rel="stylesheet" href="/assets/style.css?v=7c8d313c">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"RTP sur Stake Engine : la fourchette 96.0% à 96.7%","description":"Règles de RTP Stake Engine en décembre 2026 : de 96.0% à 96.7% pour chaque mode, les contrôles bloquants, les pénalités et l’effet du gain maximum sur les mises.","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":"https://degenclubhouse.com/fr/guides/stake-engine-rtp-rules/","author":{"@type":"Organization","name":"Degen Clubhouse","url":"https://degenclubhouse.com/fr/"},"publisher":{"@type":"Organization","name":"Degen Clubhouse"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://degenclubhouse.com/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://degenclubhouse.com/fr/guides/"},{"@type":"ListItem","position":3,"name":"RTP sur Stake Engine : la fourchette 96.0% à 96.7%","item":"https://degenclubhouse.com/fr/guides/stake-engine-rtp-rules/"}]}</script>
 
@@ -122,7 +122,7 @@
 <div class="box"><p><strong>Fais le test toi-même.</strong> Charge la lookup table de chaque mode, ou colles-en une. Le vérificateur calcule le RTP, l’écart-type, le gain maximum et les tests de risque d’Engine (anciennement Stake Engine), et te dit lesquels bloquent une soumission. Règles telles que documentées le 24 décembre 2026.</p><p><a class="btn" href="/fr/tools/stake-engine-math-checker/">Ouvrir le vérificateur maths Stake Engine</a></p></div>
 </article>
 <nav class="toc-rail" aria-label="Sur cette page"><h2>Sur cette page</h2><ul class="minor toc"><li><a href="#stake-engine-rtp-96-0-to-96-7-for-every-mode">RTP Stake Engine : de 96.0% à 96.7% pour chaque mode</a></li><li><a href="#stake-engine-modes-and-what-a-bonus-buy-returns">Les modes Stake Engine et ce que rend un achat de bonus</a></li><li><a href="#stake-engine-math-verification-the-checks-that-block-a-game">Vérification maths Stake Engine : les contrôles bloquants</a></li><li><a href="#stake-engine-bet-levels-how-failed-checks-lower-the-maximum-bet">Niveaux de mise Stake Engine : l’effet des tests ratés sur la mise max</a></li><li><a href="#stake-engine-max-win-and-the-maximum-bet-worked-examples">Gain maximum et mise maximale sur Stake Engine : exemples détaillés</a></li><li><a href="#the-stake-engine-0-5-rtp-rule-is-outdated">La règle RTP des 0.5% de Stake Engine est périmée</a></li><li><a href="#what-the-band-means-for-design">Ce que la fourchette change pour la conception</a></li><li><a href="#questions">Questions</a></li></ul></nav>
-<aside class="aside"><h2>Le calculateur</h2><a class="rel" href="/fr/tools/stake-engine-math-checker/"><b>Maths Stake Engine</b><span>Ma lookup table passera-t-elle les contrôles maths de Stake Engine ?</span></a><h2>D’autres guides</h2><a class="rel" href="/fr/guides/stake-engine-profit-share-vs-guaranteed/"><b>Stake Engine : Profit Share ou Guaranteed, lequel paie plus</b><span>Profit Share ou Guaranteed sur Stake Engine : les quatre taux, des exemples de GGR de $100,000 à $10,000,000 de mises et le seuil de 75% où l’un bat l’autre.</span></a><a class="rel" href="/fr/guides/stake-engine-game-review/"><b>Validation Stake Engine : comment se passe l’examen d’un jeu</b><span>La validation Stake Engine en décembre 2026 : trois évaluateurs, 6 points sur 9, le blocage de 3 jours, la file d’attente et une liste à vérifier avant d’envoyer.</span></a><a class="rel" href="/fr/guides/how-many-spins-to-test-a-slot/"><b>Combien de tours faut-il pour tester le RTP d’une slot ?</b><span>Le nombre de tours pour tester le RTP d’une slot vient d’une formule : (z × écart-type ÷ précision)². Avec un tableau, un jeu détaillé et trois essais à graine fixe.</span></a><a class="promo" href="/fr/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg?v=569ce132" alt="" width="720" height="960" loading="lazy"><span><small>Garde une trace</small><b>Clubhouse Logbook</b><span>Un suivi de bankroll qui ne flatte pas.</span><em>$12</em></span></a></aside></div>
+<aside class="aside"><h2>Le calculateur</h2><a class="rel" href="/fr/tools/stake-engine-math-checker/"><b>Maths Stake Engine</b><span>Ma lookup table passera-t-elle les contrôles maths de Stake Engine ?</span></a><h2>D’autres guides</h2><a class="rel" href="/fr/guides/stake-engine-profit-share-vs-guaranteed/"><b>Stake Engine : Profit Share ou Guaranteed, lequel paie plus</b><span>Profit Share ou Guaranteed sur Stake Engine : les quatre taux, des exemples de GGR de $100,000 à $10,000,000 de mises et le seuil de 75% où l’un bat l’autre.</span></a><a class="rel" href="/fr/guides/stake-engine-game-review/"><b>Validation Stake Engine : comment se passe l’examen d’un jeu</b><span>La validation Stake Engine en décembre 2026 : trois évaluateurs, 6 points sur 9, le blocage de 3 jours, la file d’attente et une liste à vérifier avant d’envoyer.</span></a><a class="rel" href="/fr/guides/how-many-spins-to-test-a-slot/"><b>Combien de tours faut-il pour tester le RTP d’une slot ?</b><span>Le nombre de tours pour tester le RTP d’une slot vient d’une formule : (z × écart-type ÷ précision)². Avec un tableau, un jeu détaillé et trois essais à graine fixe.</span></a><a class="promo" href="/fr/studio/clubhouse-logbook/"><img src="/assets/covers/cover-logbook.jpg?v=569ce132" alt="" width="720" height="960" loading="lazy"><span><small>Garde une trace</small><b>Clubhouse Logbook</b><span>Un suivi de bankroll qui ne flatte pas.</span><em>$12</em></span><div class="not-yet">Bientôt en vente</div></a></aside></div>
 
 </div></main>
 <section class="letter-band" aria-label="Liste d’e-mails"><div class="wrap"><div class="letter">
@@ -148,14 +148,14 @@
 <div data-pane="saved" hidden><h2>Enregistré</h2><p>Tu le retrouveras dans ton compte, sur tous tes appareils.</p><p class="actions"><a class="btn brass" href="/fr/account/">Ouvrir mon compte</a><button type="button" class="btn" data-close>Continuer</button></p></div>
 </div></div></dialog>
 <div class="progress" aria-hidden="true"><i data-progress></i></div>
-<script src="/assets/site.fr.js?v=a0d2c1bd" defer></script>
-<script src="/assets/pieces.js?v=a0d2c1bd" defer></script>
+<script src="/assets/site.fr.js?v=7c8d313c" defer></script>
+<script src="/assets/pieces.js?v=7c8d313c" defer></script>
 
-<script src="/assets/account.fr.js?v=a0d2c1bd" defer></script>
+<script src="/assets/account.fr.js?v=7c8d313c" defer></script>
 
 
 
-<script src="/assets/pal.js?v=a0d2c1bd" data-club="/assets/club-fr.js?v=4ddf67b2" defer></script>
+<script src="/assets/pal.js?v=7c8d313c" data-club="/assets/club-fr.js?v=4ddf67b2" defer></script>
 
 
 
