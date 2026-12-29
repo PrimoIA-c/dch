@@ -16,4 +16,11 @@ window.DC_MATE = "<svg class=\"mate\" data-mood=\"smirk\" viewBox=\"0 0 120 114\
   });
   b.dataset.src = doc.currentScript.getAttribute('data-club');
   doc.body.appendChild(b);
+  // Out of the way while the page goes down, back as soon as it goes up. A keyboard focus always shows it (style.css).
+  var last = 0, tick = false, look = function () {
+    tick = false; var y = Math.max(0, Math.min(window.scrollY, html.scrollHeight - window.innerHeight)), gap = y - last;
+    if (y > 160 && gap > -16 && gap < 8) return;   // a trembling finger changes nothing
+    last = y; b.classList.toggle('away', y > 160 && gap > 0);
+  };
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(look); } }, { passive: true });
 })();
