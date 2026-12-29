@@ -833,7 +833,7 @@ body.bare.overlay { padding: 0; overflow: hidden; }
 .wrap.hero-slots { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 3.5rem; padding-right: clamp(1.5rem, 4.4vw, 6rem); } .hero-wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } .hero-wall .demo-tile:nth-child(3n + 2) { translate: 0 1.75rem; } .hero-wall .demo-name { padding: .75rem .9rem .8rem; font-size: .9375rem; }
 .home-first:has(.hero-slots) { padding-bottom: 4.75rem; }
 @media (max-width: 64rem) { .wrap.hero-slots { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
-@media (max-width: 40rem) { .wrap.hero-slots { padding-right: 1.1rem; gap: 1.5rem; } .hero-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } .hero-wall .demo-tile:nth-child(n) { translate: none; } .home-first:has(.hero-slots) { padding-bottom: 2rem; } .hero-slots .actions { gap: .5rem; } .hero-slots .actions .btn { flex: 0 0 auto; padding-left: 1rem; padding-right: .8rem; gap: .4rem; font-size: .8125rem; white-space: nowrap; } .hero-slots .fact { margin-top: 1rem; font-size: .8125rem; } }
+@media (max-width: 40rem) { .wrap.hero-slots { padding-right: 1.1rem; gap: 1.5rem; } .hero-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } .hero-wall .demo-tile:nth-child(n) { translate: none; } .hero-wall .demo-tile:nth-child(n+5) { display: none; } .home-first:has(.hero-slots) { padding-bottom: 2rem; } .hero-slots .actions { gap: .5rem; } .hero-slots .actions .btn { flex: 0 0 auto; padding-left: 1rem; padding-right: .8rem; gap: .4rem; font-size: .8125rem; white-space: nowrap; } .hero-slots .fact { margin-top: 1rem; font-size: .8125rem; } }
 .home-first ~ .band .head-row > p > a:only-child { white-space: nowrap; }
 /* Petits téléphones : « Connexion » est plus long que « Sign in » */
 @media (max-width: 24rem) { .top .wrap { gap: .35rem; } .top-side { gap: .15rem; } .top .btn, .top .acc-btn { padding-inline: .6rem; font-size: .8125rem; } }
@@ -1050,3 +1050,10 @@ body.bare.overlay { padding: 0; overflow: hidden; }
 }
 /* The Kit: the line that says which tools pay us */
 .kit-paid { margin-top: .875rem; font-size: .875rem; color: var(--t3); } .kit-paid a { color: var(--t2); text-decoration: underline; text-underline-offset: 3px; }
+/* Home, short version: one row of four on a small laptop; on a phone, guides and rooms as compact rows */
+@media (min-width: 60.01rem) and (max-width: 75rem) { .home-first ~ .band .demo-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } }
+@media (max-width: 40rem) {
+  .home-first ~ .band .gcards { gap: .75rem; } .home-first ~ .band .gcard { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .home-first ~ .band .gcard img { width: 7rem; height: auto; margin: .8rem 0 .8rem .8rem; border: 0; border-radius: 8px; } .home-first ~ .band .gcard > div { padding: .8rem 1rem; } .home-first ~ .band .gcard a { font-size: 1rem; } .home-first ~ .band .gcard p { display: none; }
+  .home-first ~ .band .doors { gap: .75rem; } .home-first ~ .band .door { padding: 1rem 1.1rem .5rem; } .home-first ~ .band .door ul { display: none; }
+}
