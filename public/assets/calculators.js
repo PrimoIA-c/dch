@@ -216,9 +216,71 @@
       var need = W * 0.001, left = need, worst = 0;
       for (i = e.length - 1; i >= 0 && left > 0; i--) { var take = Math.min(left, e[i][1]); worst += take * e[i][0]; left -= take; }
       var a40 = above(40 * cost), a10k = above(10000 * cost);
-      return { rows: agg.rows, bad: agg.bad, firstBad: agg.firstBad, distinct: e.length, weight: W, cost: cost, mean: mean, rtp: mean / cost, sd: sd, sdPer: sd / cost,
+      // Where the return comes from: the chance and the share of the RTP of each size of win, and the widest empty space above 1x
+      var spread = core.BANDS.map(function () { return { p: 0, rtp: 0 }; }), jump = null;
+      e.forEach(function (x, k) {
+        var b = 0; while (b < core.BANDS.length - 1 && x[0] > core.BANDS[b]) b++;
+        spread[b].p += x[1] / W; spread[b].rtp += x[0] * x[1] / W / cost;
+        if (k && e[k - 1][0] >= 1 && (!jump || x[0] / e[k - 1][0] > jump.to / jump.from)) jump = { from: e[k - 1][0], to: x[0] };
+      });
+      return { spread: spread, jump: jump, rows: agg.rows, bad: agg.bad, firstBad: agg.firstBad, distinct: e.length, weight: W, cost: cost, mean: mean, rtp: mean / cost, sd: sd, sdPer: sd / cost,
         hit: hitW / W, max: top[0], pMax: top[1] / W, tails: [5000, 10000, 25000, 50000, 100000].map(tail),
         cvarAbs: worst / need, cvarPer: worst / need / cost, etl40: a40 / cost, etl10k: a10k / cost, etlSum: (a40 + a10k) / cost, etlAbs: a40 + a10k };
+    },
+    BANDS: [0, 1, 5, 20, 100, 1000, Infinity],
+    spreadHtml: function (modes) {
+      var names = ['Nothing', 'Up to 1x', '1x to 5x', '5x to 20x', '20x to 100x', '100x to 1,000x', 'Above 1,000x'];
+      return modes.map(function (m, i) {
+        var top = Math.max.apply(null, m.spread.map(function (b) { return b.rtp; })) || 1;
+        var rows = '<div class="sp-row sp-head"><span>Size of the win</span><span>How often</span><span>RTP points</span></div>' + m.spread.map(function (b, k) {
+          return '<div class="sp-row"><span>' + names[k] + '</span><span>' + (b.p > 0 && b.p < 0.00005 ? '&lt;0.01%' : pct(b.p, 2)) + '</span><span>' + (b.rtp * 100).toFixed(2) + '</span><i style="transform:scaleX(' + (b.rtp / top).toFixed(3) + ')"></i></div>';
+        }).join('');
+        return modes.length > 1 ? '<details' + (i ? '' : ' open') + '><summary><samp>' + safe(m.name || String(i + 1)) + '</samp></summary>' + rows + '</details>' : rows;
+      }).join('');
+    },
+    // index.json, as the documentation of 1 January 2027 describes it.
+    indexCheck: function (list) {
+      var out = [], seen = {}, low = Infinity;
+      if (!Array.isArray(list) || !list.length) return ['index.json lists no mode'];
+      list.forEach(function (m, i) {
+        var name = String(m && m.name != null ? m.name : ''), key = name.toLowerCase(), who = (name || 'mode ' + (i + 1)) + ': ', file = String(m && m.weights || '').split('/').pop();
+        if (!/^[A-Za-z0-9_-]{1,32}$/.test(name)) out.push(who + 'the name needs 1 to 32 letters, digits, hyphens or underscores');
+        if (seen['$' + key]) out.push(who + 'this name is used twice'); seen['$' + key] = 1;
+        if (!(m && m.cost >= 1)) out.push(who + 'the cost must be 1 or more'); else low = Math.min(low, +m.cost);
+        if (!/\.jsonl(\.zst|\.zstd)?$/.test(String(m && m.events || ''))) out.push(who + 'the events file must end in .jsonl.zst');
+        if (!file) out.push(who + 'no weights file');
+      });
+      if (low !== 1 && low < Infinity) out.push('the cheapest mode must cost exactly 1');
+      return out;
+    },
+    // Social mode: the terms that the documentation restricts, with the wording it suggests (read on 1 January 2027).
+    SOCIAL: 'at the cost of>for|be awarded to player\u2019s accounts>appear in player\u2019s accounts|betting>play / playing|bet>play|bonus buy>bonus / feature|bought>instantly triggered|buy bonus>get bonus|buy>play|cash>coins|cost of>can be played for|credit>balance|currency>token|deposit>get coins|fund>balance|gamble>play|money>coins|paid out>win|paid>won|pay out>win / won|payer>winner|pays out>won|pays>wins|pay>win|place your bets>come and play / join in the game|purchase>play|rebet>respin|stake>play amount|total bet>total play|wager>play|withdraw>redeem|win feature>play feature',
+    social: function (text, modes) {
+      var map = {}, found = [], near = {}, count = 0;
+      var keys = core.SOCIAL.split('|').map(function (x) { var p = x.split('>'); map[p[0]] = p[1]; return p[0]; }).sort(function (a, b) { return b.length - a.length; });
+      var listed = new RegExp('(^|[^A-Za-z0-9_])(' + keys.map(function (k) { return k.replace('\u2019s', '[\u2019\']?s?[\u2019\']?').replace('currency', 'currenc(?:y|ies)').replace(/ /g, '[\\s-]+') + '(?:s(?![A-Za-z]))?'; }).join('|') + ')(?![A-Za-z0-9_])', 'gi');
+      var close = /(^|[^A-Za-z0-9_])(pay[\s-]?tables?|pay[\s-]?lines?|payouts?|payments?|payable|paying|buying|purchas(?:ed|ing)|stak(?:ed|ing)|wager(?:ed|ing)|gambl(?:ed|er|ers|ing)|deposit(?:ed|ing)|withdraw(?:n|al|als|ing)|credited|funded|dollars?|euros?|USD|EUR|[$\u20ac\u00a3])(?![A-Za-z_])/gi;
+      var units = [], data = null, lines = 0;
+      try { data = JSON.parse(text); } catch (e) {}
+      if (data && typeof data === 'object') (function walk(o, path) { Object.keys(o).forEach(function (k) { var p = path ? path + '.' + k : k; if (o[k] && typeof o[k] === 'object') walk(o[k], p); else if (typeof o[k] === 'string') units.push([p, o[k]]); }); })(data, '');
+      else String(text || '').split('\n').forEach(function (l, i) { if (l.trim()) units.push([String(i + 1), l]); });
+      units.forEach(function (u) {
+        var s = u[1].replace(/\{[^}]*\}|<[^>]*>/g, function (x) { return x.replace(/[^\n]/g, ' '); }); lines++;
+        s = s.replace(listed, function (all, before, hit) {
+          var k = hit.toLowerCase().replace(/[\s-]+/g, ' ').replace('currencies', 'currency'); if (/^be awarded/.test(k)) k = 'be awarded to player\u2019s accounts'; if (!map[k]) k = k.replace(/s$/, '');
+          count++; found.push({ at: u[0], word: hit, to: map[k] }); return before + hit.replace(/./g, ' ');
+        });
+        s.replace(close, function (all, before, hit) { near[hit.toLowerCase()] = 1; return all; });
+      });
+      var names = String(modes || '').split(/[\s,;]+/).filter(Boolean), bad = [];
+      names.forEach(function (x) { var m = /buy|bet|pay|wager|stake|cash|gamble|purchase|money/i.exec(x); if (m) bad.push([x, m[0].toLowerCase()]); });
+      return { found: found, count: count, near: Object.keys(near), lines: lines, json: !!(data && typeof data === 'object'), names: names, bad: bad };
+    },
+    foundHtml: function (list) {
+      if (!list.length) return '';
+      return '<div class="fw-row fw-head"><span>Where</span><span>Found</span><span>Write instead</span></div>' + list.slice(0, 80).map(function (x) {
+        return '<div class="fw-row"><samp>' + safe(x.at) + '</samp><samp class="bad">' + safe(x.word) + '</samp><samp>' + safe(x.to) + '</samp></div>';
+      }).join('') + (list.length > 80 ? '<p class="lut-note">The first 80 are shown.</p>' : '');
     },
     // The platform's checks, as its documentation stood on 24 December 2026. `modes` is a list of lutStats results.
     ENGINE: { rtpMin: 0.96, rtpMax: 0.967, sdMin: 0.6, maxWin: 1000000, maxCost: 50000, softWin: 100000, softCost: 5000, softSd: 60, cvarPer: 700, cvarAbs: 50000,
@@ -521,16 +583,19 @@
       profit: { v: signed(r.profit), tone: r.profit < 0 ? 'red' : '' } };
   }
   var CLASS = { payout: 'maximum win', cost: 'cost multiplier', sd: 'volatility', cvar: 'CVaR', etl: 'expected tail liability', tail: 'tail probability' };
+  function safe(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function oneIn(p) { return p > 0 ? '1 round in ' + num(1 / p, 0) : 'never'; }
   // modes: [{name, cost, agg}] -> the rows of the checker. With several modes, RTP and the other per-mode rows show the worst case.
-  function engineView(modes) {
+  function engineView(modes, wrong) {
     var stats = [], bad = 0, firstBad = 0, i;
     for (i = 0; i < modes.length; i++) {
       var st = core.lutStats(modes[i].agg, modes[i].cost);
       if (!st) return { error: modes[i].agg.rows ? 'No valid row found. Each line needs three whole numbers: simulation number, weight, payout. The cost multiplier must be 1 or more.' : 'Load a lookup table or paste one.' };
       st.name = modes[i].name || ''; stats.push(st); bad += st.bad; if (!firstBad && st.firstBad) firstBad = st.firstBad;
     }
-    var g = core.engineCheck(stats), many = stats.length > 1;
+    var g = core.engineCheck(stats), many = stats.length > 1, gap = null;
+    g.block = g.block.concat(wrong || []);
+    stats.forEach(function (m) { if (m.jump && (!gap || m.jump.to / m.jump.from > gap.jump.to / gap.jump.from)) gap = m; });
     function worst(f) { return stats.slice().sort(function (a, b) { return f(b) - f(a); })[0]; }
     var off = worst(function (m) { return Math.max(core.ENGINE.rtpMin - m.rtp, m.rtp - core.ENGINE.rtpMax); }), base = stats.filter(function (m) { return m.cost === 1; });
     var quiet = base.length ? base.slice().sort(function (a, b) { return a.sd - b.sd; })[0] : null, big = worst(function (m) { return m.max; }), rare = worst(function (m) { return -m.hit; });
@@ -551,7 +616,8 @@
       classes: { v: g.classes.length ? g.classes.length + ' of 6 failed: ' + g.classes.map(function (k) { return CLASS[k]; }).join(', ') : 'None of the 6 failed', tone: g.classes.length ? 'red' : '' },
       caps: money(g.exposure).replace('.00', '') + ' exposure, ' + money(g.betCost).replace('.00', '') + ' bet cost',
       maxbet: g.maxBet >= 1000 ? 'The largest template, $1,000 a bet, fits' : g.maxBet >= 1 ? 'Up to ' + money(g.maxBet) + ' a bet fits the caps' : { v: money(g.maxBet) + ': under the $1 of the smallest template', tone: 'red' },
-      _modes: stats
+      gap: gap ? 'Nothing pays between ' + num(gap.jump.from, 2) + 'x and ' + num(gap.jump.to, 2) + 'x' + tag(gap) : 'No win above 1x',
+      _modes: stats, _spread: stats
     };
   }
   function roundsRow(p, n, k) { return n >= k ? pct(core.streak(p, Math.floor(n), k).prob, 1) : '\u2014'; }
@@ -733,6 +799,15 @@
     'stake-engine-math-checker': function (v) {
       if (!ok(v.cost) || v.cost < 1) return { error: 'The cost multiplier must be 1 or more.' };
       return engineView([{ name: '', cost: v.cost, agg: core.lutFeed(core.lutNew(), v.rows || '') }]);
+    },
+    'social-mode-word-checker': function (v) {
+      if (!String(v.text || '').trim()) return { error: 'Paste the texts of your game.' };
+      var r = core.social(v.text, v.modes);
+      return { _found: r.found,
+        verdict: r.count ? { v: num(r.count, 0) + (r.count === 1 ? ' word to replace' : ' words to replace'), tone: 'red' } : 'No listed word found',
+        near: r.near.length ? r.near.join(', ') : 'None',
+        names: !r.names.length ? 'None given' : r.bad.length ? { v: r.bad.map(function (b) { return b[0] + ' contains ' + b[1]; }).join(', '), tone: 'red' } : 'No restricted word',
+        size: num(r.lines, 0) + (r.json ? (r.lines === 1 ? ' text in the file' : ' texts in the file') : (r.lines === 1 ? ' line' : ' lines')) };
     },
     'stake-engine-payout-calculator': function (v) {
       if (!ok(v.bets, v.rtp, v.actual) || v.bets <= 0 || v.rtp <= 0 || v.rtp >= 100 || v.actual < 0) return BAD;
@@ -954,6 +1029,9 @@
         if (obj.cut != null) box.style.setProperty('--cut', Math.max(0, Math.min(1, obj.cut)) * 100 + '%');
       });
       if (out._game && !err && play) play(out._game);
+      var sp = box.querySelector('[data-spread]'), fw = box.querySelector('[data-found]');
+      if (sp) sp.innerHTML = out._spread ? core.spreadHtml(out._spread) : '';
+      if (fw) fw.innerHTML = out._found ? core.foundHtml(out._found) : '';
       if (out._chart) drawRuin(box.querySelector('[data-chart]'), out._chart);
       if (out._plot) drawPlot(box.querySelector('[data-plot]'), out._plot, cur);
     }
@@ -1132,7 +1210,7 @@
     var host = document.createElement('div'); host.className = 'hunt lut';
     host.innerHTML = '<label class="lut-pick"><span>Lookup tables from your disk (.csv), with index.json if you have it</span><input type="file" multiple accept=".csv,.json,text/csv,application/json"></label><p class="lut-note" data-lut-note>Files are read in this browser. Nothing is uploaded.</p><div class="lut-modes" data-lut-modes hidden></div>';
     area.closest('.field').parentNode.insertBefore(host, area.closest('.field'));
-    var input = host.querySelector('input'), note = host.querySelector('[data-lut-note]'), table = host.querySelector('[data-lut-modes]'), loaded = null, usedIndex = false;
+    var input = host.querySelector('input'), note = host.querySelector('[data-lut-note]'), table = host.querySelector('[data-lut-modes]'), loaded = null, usedIndex = false, wrong = [];
     function show(out) {
       paint(out);
       var m = out._modes || [];
@@ -1161,14 +1239,16 @@
     input.addEventListener('change', function () {
       var files = [].slice.call(input.files), index = files.filter(function (f) { return /index\.json$/i.test(f.name); })[0], tables = files.filter(function (f) { return /\.csv$/i.test(f.name); });
       if (!tables.length) { note.textContent = 'Choose at least one lookup table (.csv).'; return; }
-      var cfg = {}, modes = [];
+      var cfg = {}, modes = []; wrong = [];
       function go() {
         var i = 0;
         (function next() {
           if (i >= tables.length) {
             modes.sort(function (a, b) { return a.cost - b.cost; }); loaded = modes; usedIndex = !!index && Object.keys(cfg).length > 0;
             note.textContent = tables.length + ' file' + (tables.length > 1 ? 's' : '') + ' read in this browser' + (index ? ', costs taken from index.json.' : '. No index.json: the cost multiplier field applies to ' + (tables.length > 1 ? 'every file.' : 'it.'));
-            return show(engineView(modes));
+            var left = Object.keys(cfg).filter(function (k) { return !tables.some(function (f) { return f.name.toLowerCase() === k; }); });
+            if (left.length) note.textContent += ' Listed but not loaded: ' + left.join(', ') + '.';
+            return show(engineView(modes, wrong));
           }
           var f = tables[i++], known = cfg[f.name.toLowerCase()], agg = core.lutNew();
           readText(f, function (t) { core.lutFeed(agg, t); }, function () { modes.push({ name: known ? known.name : f.name.replace(/\.csv$/i, ''), cost: known ? known.cost : parseFloat(costEl.value) || 1, agg: agg }); next(); });
@@ -1177,7 +1257,7 @@
       if (!index) return go();
       var whole = '';
       readText(index, function (t) { whole += t + '\n'; }, function () {
-        try { JSON.parse(whole).modes.forEach(function (m) { cfg[String(m.weights).split('/').pop().toLowerCase()] = { name: String(m.name), cost: +m.cost }; }); } catch (e) { note.textContent = 'index.json could not be read. Using the cost multiplier field.'; }
+        try { var list = JSON.parse(whole).modes; wrong = core.indexCheck(list); list.forEach(function (m) { cfg[String(m.weights).split('/').pop().toLowerCase()] = { name: String(m.name), cost: +m.cost }; }); } catch (e) { note.textContent = 'index.json could not be read. Using the cost multiplier field.'; }
         go();
       });
     });
@@ -1185,7 +1265,7 @@
     box.addEventListener('input', function (e) {
       if (!loaded || e.target === area) return;
       if (e.target === costEl && !usedIndex) { var c = parseFloat(costEl.value); if (c >= 1) loaded.forEach(function (m) { m.cost = c; }); }
-      setTimeout(function () { if (loaded) show(engineView(loaded)); }, 20);
+      setTimeout(function () { if (loaded) show(engineView(loaded, wrong)); }, 20);
     });
     area.addEventListener('input', function () { loaded = null; input.value = ''; table.hidden = true; note.textContent = 'Files are read in this browser. Nothing is uploaded.'; });
   }
