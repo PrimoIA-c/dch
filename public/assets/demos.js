@@ -3,8 +3,15 @@
   'use strict';
   var doc = document;
 
-  var box = doc.querySelector('[data-demo]');
-  if (box) {
+  // ---- a tile of the big catalogue, copied from the template of the page (docs/49) ----
+  var model = doc.querySelector('[data-cat-tile]');
+  function tileOf(g) {
+    var a = model.content.firstElementChild.cloneNode(true); a.href = g.href; a.setAttribute('data-slug', g.slug); a.querySelector('img').src = g.img; a.querySelector('b').textContent = g.name; a.querySelector('small').textContent = g.studio;
+    [].forEach.call(a.querySelectorAll('em'), function (e) { if (e.className !== 'th' + g.thrill) e.remove(); }); return a;
+  }
+
+  function player() {
+    var box = doc.querySelector('[data-demo]'); if (!box) return;
     var gate = box.querySelector('[data-gate]'), age = box.querySelector('[data-age]'), tools = doc.querySelector('[data-demo-tools]'), adult = false;
     try { adult = sessionStorage.getItem('dch-18') === '1'; } catch (e) { /* storage off: the question comes back on each page */ }
     var load = function () {
@@ -29,8 +36,8 @@
   function kept() { try { var l = JSON.parse(localStorage.getItem(KEPT) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
   function keep(list) { try { localStorage.setItem(KEPT, JSON.stringify(list)); } catch (e) { /* storage off */ } }
 
-  var act = doc.querySelector('[data-act]');
-  if (act) {
+  function buttons() {
+    var act = doc.querySelector('[data-act]'); if (!act) return;
     var slug = act.getAttribute('data-act'), heart = act.querySelector('[data-keep]'), vote = act.querySelector('[data-vote]');
     var show = function (name) { [].forEach.call(act.querySelectorAll('[data-say]'), function (p) { p.hidden = p.getAttribute('data-say') !== name; }); };
     var paint = function () { var on = kept().indexOf(slug) >= 0; heart.setAttribute('aria-pressed', on ? 'true' : 'false'); heart.querySelector('.off').hidden = on; heart.querySelector('.on').hidden = !on; };
@@ -60,6 +67,46 @@
     }
   }
 
+  // ---- the "Real money" tab: only there when it is switched on, and only shown when the visitor's country has an offer (docs/49) ----
+  var tabs = doc.querySelector('[data-real]');
+  if (tabs) {
+    var panel = doc.querySelector('[data-real-panel]'), screen = doc.querySelector('[data-demo]'), list = panel.querySelector('[data-real-offers]'), places = doc.querySelectorAll('[data-real-place]');
+    var turn = function (money) { [].forEach.call(tabs.children, function (b) { b.setAttribute('aria-selected', String((b.getAttribute('data-real-tab') === 'money') === money)); }); panel.hidden = !money; screen.hidden = money; };
+    var show = function (offers) {
+      turn(false); tabs.hidden = !offers.length; list.textContent = '';
+      offers.forEach(function (o) {
+        var row = doc.createElement('div'), what = doc.createElement('p'), b = doc.createElement('b'), a = doc.createElement('a'); b.textContent = o.name; what.appendChild(b); what.appendChild(doc.createTextNode(o.licence));
+        a.className = 'btn brass'; a.href = o.url; a.rel = 'sponsored nofollow noopener'; a.target = '_blank'; a.textContent = tabs.getAttribute('data-go') || 'Go to the casino'; row.appendChild(what); row.appendChild(a); list.appendChild(row);
+      });
+    };
+    tabs.addEventListener('click', function (e) { var b = e.target.closest('[data-real-tab]'); if (b) turn(b.getAttribute('data-real-tab') === 'money'); });
+    fetch(tabs.getAttribute('data-from')).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
+      if (Array.isArray(d)) return show(d);
+      [].forEach.call(places, function (p) { p.addEventListener('click', function () { [].forEach.call(places, function (x) { x.setAttribute('aria-pressed', String(x === p)); }); show(d[p.getAttribute('data-real-place')] || []); }); }); show(d[places[0].getAttribute('data-real-place')]);
+    }).catch(function () {});
+  }
+
+  // ---- /demo-slots/play/#game: one page for every game of the catalogue ----
+  var play = doc.querySelector('[data-cat-play]');
+  function fill(games) {
+    var slug = location.hash.slice(1); if (!/^[a-z0-9-]{2,80}$/.test(slug)) return;
+    var g = games.filter(function (x) { return x.slug === slug; })[0];
+    if (!g) { if (games.length) location.replace(doc.querySelector('[data-cat-pick] a').getAttribute('href') + slug + '/'); return; }   // its page is written by now, or the address is wrong
+    var fr = doc.documentElement.lang === 'fr', box = play.querySelector('[data-demo]'), title = doc.querySelector('[data-cat-name]');
+    var put = function (k, v) { var d = play.querySelector('[data-fact="' + k + '"]'); if (!v) return; d.hidden = false; if (typeof v === 'string') d.querySelector('dd').textContent = v; else v.hidden = false; };
+    [].forEach.call(doc.querySelectorAll('a.lang, .langs a, .nav-langs a'), function (l) { if (/\/play\/$/.test(l.getAttribute('href'))) l.href += '#' + slug; });   // the same game in the other language
+    title.textContent = g.name; doc.title = g.name + ' | ' + doc.title; doc.querySelector('[data-cat-pick]').hidden = true; play.hidden = false;
+    box.querySelector('img').src = g.img; box.setAttribute('data-src', 'https://www.demoslot.com/embed/' + g.slug + '/?key=' + play.getAttribute('data-key') + '&lang=en&autoplay=click');
+    put('studio', g.studio); put('rtp', g.rtp + '%'); put('max', g.max ? g.max.toLocaleString('en-US') + 'x' : ''); put('vol', play.querySelector('[data-vol="' + g.vol + '"]')); put('thrill', play.querySelector('[data-lev="' + g.thrill + '"]'));
+    put('date', g.date ? new Date(g.date + 'T12:00:00Z').toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
+    play.querySelector('[data-cat-keeps]').textContent = (Math.round((100 - g.rtp) * 100) / 100) + '%';
+    play.querySelector('[data-act]').setAttribute('data-act', g.slug);
+    var near = games.filter(function (x) { return x !== g && x.studio === g.studio; }), at = near.findIndex(function (x) { return (x.date || '') <= (g.date || ''); }), four = near.slice(Math.max(0, Math.min(at < 0 ? 0 : at, near.length - 4))).slice(0, 4), part = doc.querySelector('[data-cat-near]');
+    if (four.length) { part.hidden = false; four.forEach(function (x) { part.querySelector('.demo-grid').appendChild(tileOf(x)); }); }
+    player(); buttons();
+  }
+  if (play) { addEventListener('hashchange', function () { location.reload(); }); window.dcCatalog(fill); } else { player(); buttons(); }
+
   // ---- the games added since the last visit: this browser remembers the list it saw. A visit ends after 4 hours away ----
   function newcomers(all) {
     var now = Date.now(), was = null;
@@ -81,7 +128,7 @@
 
   var filter = doc.querySelector('[data-demo-filter]');
   if (filter) {
-    var tiles = [].slice.call(doc.querySelectorAll('[data-demo-list] .demo-tile')), chips = [].slice.call(doc.querySelectorAll('[data-demo-studio]')), none = doc.querySelector('[data-demo-none]'), studio = '', thrills = [].slice.call(doc.querySelectorAll('[data-demo-thrill]')), thrill = '', mineBtn = doc.querySelector('[data-demo-mine]'), mine = false, empty = doc.querySelector('[data-demo-empty]'), more = doc.querySelector('[data-demo-more]'), FIRST = 36, open = tiles.length <= FIRST;
+    var tiles = [].slice.call(doc.querySelectorAll('[data-demo-list] .demo-tile')), chips = [].slice.call(doc.querySelectorAll('[data-demo-studio]')), none = doc.querySelector('[data-demo-none]'), studio = '', thrills = [].slice.call(doc.querySelectorAll('[data-demo-thrill]')), thrill = '', mineBtn = doc.querySelector('[data-demo-mine]'), mine = false, empty = doc.querySelector('[data-demo-empty]'), more = doc.querySelector('[data-demo-more]'), FIRST = 36, open = tiles.length <= FIRST, grid = doc.querySelector('[data-demo-list]'), extra = [], drawn = [], STEP = 60, room = STEP, asked = '';
     var count = doc.querySelector('[data-demo-count]'), active = doc.querySelector('[data-demo-on]'), fresh = newcomers(tiles.map(function (t) { return t.getAttribute('data-slug'); })), freshBox = doc.querySelector('[data-demo-fresh]'), freshBtn = doc.querySelector('[data-fresh-see]'), onlyFresh = false, clear = doc.querySelector('[data-demo-clear]'), panel = doc.querySelector('#demo-filters'), panelBtn = doc.querySelector('[data-demo-panel]');
     panelBtn.addEventListener('click', function () { panel.hidden = !panel.hidden; panelBtn.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true'); });
     var press = function (list, name, v) { list.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute(name) === v ? 'true' : 'false'); }); };
@@ -92,10 +139,18 @@
         var ok = (!onlyFresh || fresh.indexOf(t.getAttribute('data-slug')) >= 0) && (!mine || mySlots.indexOf(t.getAttribute('data-slug')) >= 0) && (!studio || t.getAttribute('data-studio') === studio) && (!thrill || t.getAttribute('data-thrill') === thrill) && words.every(function (w) { return t.getAttribute('data-text').indexOf(w) >= 0; });
         if (ok) { n++; hits.push(t); } t.hidden = !ok || (cut && n > FIRST);
       });
+      // then the games without a page: found in the data, drawn 60 at a time
+      var found = onlyFresh ? [] : extra.filter(function (g) { return (!mine || mySlots.indexOf(g.slug) >= 0) && (!studio || g.studio === studio) && (!thrill || String(g.thrill) === thrill) && words.every(function (w) { return g.text.indexOf(w) >= 0; }); }), now = [studio, thrill, mine, words.join(' ')].join('|');
+      if (now !== asked) { asked = now; room = STEP; }
+      drawn.forEach(function (x) { x.remove(); }); drawn = cut ? [] : found.slice(0, room).map(tileOf); drawn.forEach(function (x) { grid.appendChild(x); });
+      n += found.length; hits = hits.concat(found); cut = cut || found.length > room;
       empty.hidden = !(mine && !mySlots.length); none.hidden = n > 0 || !empty.hidden; more.hidden = !cut;
       var on = (studio ? 1 : 0) + (thrill ? 1 : 0); count.textContent = n; active.textContent = on; active.hidden = !on; clear.hidden = !(on || mine || onlyFresh || filter.value.trim()); return hits;
     };
-    more.querySelector('button').addEventListener('click', function () { open = true; apply(); tiles[FIRST].focus(); });
+    more.querySelector('button').addEventListener('click', function () {
+      var from = !open && !studio && !thrill && !mine && !onlyFresh && !filter.value.trim() ? tiles[FIRST] : null, was = drawn.length;
+      if (from) open = true; else room += STEP; apply(); (from || drawn[was]).focus();
+    });
     var setFresh = function (v) { onlyFresh = v; freshBtn.setAttribute('aria-pressed', v ? 'true' : 'false'); };
     if (fresh.length) {
       freshBox.hidden = false; doc.querySelector('[data-fresh-n]').textContent = fresh.length;
@@ -109,7 +164,8 @@
     doc.querySelector('[data-demo-random]').addEventListener('click', function () { random(false); });
     var follow = function () { if (location.hash === '#random') random(true); else if (location.hash === '#mine') setMine(true); };
     window.addEventListener('hashchange', follow);
-    apply(); follow();
+    apply(); if (location.hash !== '#random') follow();
+    window.dcCatalog(function (games) { extra = games; games.forEach(function (g) { g.text = window.dcSearch.fold(g.name + ' ' + g.studio); }); if (model) apply(); if (location.hash === '#random') follow(); });
     if (acc && acc.signedIn()) acc.api('GET', '/favs').then(function (d) { keep(d.kept); if (mine) apply(); }, function () { /* the list of this browser stays */ });
     filter.addEventListener('input', apply);
     // a second click on the same level shows every game again

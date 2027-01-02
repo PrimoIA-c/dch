@@ -27,6 +27,16 @@
     var doze = function (ms) { setTimeout(function () { var left = REST - (Date.now() - last); if (left > 0) doze(left); else html.classList.add('idle'); }, ms); };
     ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (k) { addEventListener(k, wake, { passive: true }); }); doze(REST); }
 
+  // ---- the demos that have no page of their own (docs/49): read once, when the list, the search or a game asks for them ----
+  var demos = null, asking = null;
+  window.dcCatalog = function (done) {
+    if (demos) return done(demos); if (asking) return asking.push(done); asking = [done];
+    var end = function (l) { var all = asking; demos = l; asking = null; all.forEach(function (f) { f(l); }); }, home = html.lang === 'fr' ? '/' : root;
+    fetch(home + 'assets/catalog.json').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
+      return d.games.map(function (g) { return { slug: g[0], name: g[1], studio: d.studios[g[2]], thrill: g[3], rtp: g[4], vol: g[5], max: g[6], date: g[7], img: home + 'assets/catalog/' + g[0] + '.webp' + d.art, href: href('/demo-slots/play/#' + g[0]) }; });
+    }).then(end, function () { end([]); });
+  };
+
   // ---- search ----
   // Capitals and accents never matter; a final s, and small words beside others, do not either.
   var SMALL = /^(?:a|au|aux|the|to|of|on|in|my|i|is|how|what|de|du|des|d|l|le|la|les|un|une|et|ou|sur|en|mon|ma|je|comment|quoi|est|slot|slots)$/;
@@ -34,10 +44,15 @@
   function wordsOf(t) { var all = fold(t).split(/[\s'\u2019]+/).filter(Boolean), big = all.filter(function (w) { return !SMALL.test(w); }); return (big.length ? big : all).map(function (w) { return w.length > 3 ? w.replace(/s$/, '') : w; }); }
   window.dcSearch = { fold: fold, words: wordsOf };
   var dlg = doc.querySelector('[data-search-box]'), input = dlg && dlg.querySelector('input'), list = dlg && dlg.querySelector('[data-search-list]'), idx = null, picked = 0, shown = [];
+  // the pages first, then the demos of the catalogue, under the same word as the other demos
+  function ready(l, done) {
+    idx = l; done(); var one = l.filter(function (e) { return /^\/demo-slots\/./.test(e[1]); })[0]; if (!one) return;
+    window.dcCatalog(function (games) { idx = l.concat(games.map(function (g) { return [g.name, '/demo-slots/play/#' + g.slug, one[2], g.studio + ' · RTP ' + g.rtp + '%', 0, '', '']; })); if (input.value.trim()) done(); });
+  }
   function load(done) {
     if (idx) return done();
-    if (window.DC_SEARCH) { idx = window.DC_SEARCH; return done(); }
-    var s = doc.createElement('script'); s.src = html.lang === 'fr' ? '/assets/search-fr.js' : root + 'assets/search.js'; s.onload = function () { idx = window.DC_SEARCH || []; done(); }; s.onerror = function () { idx = []; done(); }; doc.head.appendChild(s);
+    if (window.DC_SEARCH) return ready(window.DC_SEARCH, done);
+    var s = doc.createElement('script'); s.src = html.lang === 'fr' ? '/assets/search-fr.js' : root + 'assets/search.js'; s.onload = function () { ready(window.DC_SEARCH || [], done); }; s.onerror = function () { idx = []; done(); }; doc.head.appendChild(s);
   }
   function score(e, words, q) {
     var t = fold(e[0]), known = ' ' + fold(e[6] || ''), all = fold(e[0] + ' ' + e[2] + ' ' + e[3] + ' ' + (e[5] || '')) + known, s = q && ((known + ' ').indexOf(' ' + q + ' ') === 0 || (known + ' ').indexOf('| ' + q + ' ') >= 0) ? 12 : 0;   // the first words of the list in search-words.mjs: this page answers them best

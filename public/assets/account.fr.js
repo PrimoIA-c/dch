@@ -143,7 +143,11 @@ window.DC_FR = {"This is too large to save.":"C’est trop gros pour être enreg
     var fr = doc.documentElement.lang === 'fr', s = mk('script'); s.src = fr ? '/assets/search-fr.js' : '/assets/search.js';
     s.onload = function () {
       kept.slice(0, 8).forEach(function (slug) {
-        var hit = (window.DC_SEARCH || []).filter(function (e) { return e[1].slice(-slug.length - 13) === '/demo-slots/' + slug + '/'; })[0]; if (!hit) return;
+        var hit = (window.DC_SEARCH || []).filter(function (e) { return e[1].slice(-slug.length - 13) === '/demo-slots/' + slug + '/'; })[0];
+        if (!hit) return window.dcCatalog(function (games) {   // a demo without a page of its own (docs/49)
+          var g = games.filter(function (x) { return x.slug === slug; })[0]; if (!g) return;
+          var c = mk('a', '', 'demo-tile'), pic = mk('img'), n = mk('span', '', 'demo-name'); c.href = g.href; pic.src = g.img; pic.alt = ''; pic.width = 480; pic.height = 270; n.appendChild(mk('b', g.name)); c.appendChild(pic); c.appendChild(n); grid.appendChild(c);
+        });
         var a = mk('a', '', 'demo-tile'), img = mk('img'), name = mk('span', '', 'demo-name');
         a.href = (fr ? '/fr' : '') + '/demo-slots/' + slug + '/'; img.src = art + slug + '.webp' + v; img.alt = ''; img.width = 640; img.height = 360;
         name.appendChild(mk('b', hit[0].replace(/ demo(: .*)?$| en démo.*$|^Démo (de |d’)?|\s*:\s*jouer.*$/g, ''))); a.appendChild(img); a.appendChild(name); grid.appendChild(a);
