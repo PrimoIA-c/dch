@@ -17,15 +17,10 @@ window.DC_MATE = "<svg class=\"mate\" data-mood=\"smirk\" viewBox=\"0 0 120 114\
   b.dataset.src = doc.currentScript.getAttribute('data-club');
   doc.body.appendChild(b);
   // Out of the way while the page goes down, back as soon as it goes up. A keyboard focus always shows it (style.css).
-  // Never on top of a calculator, of the first buttons of the home page or of our slot either: on a phone they use that corner.
-  var busyOnes = [].slice.call(doc.querySelectorAll('.calc, .film-rail, .spin-cab, .cost-me')), over = function () {
-    return busyOnes.some(function (e) { var c = e.getBoundingClientRect(); return c.right > window.innerWidth - 90 && c.top < window.innerHeight - 20 && c.bottom > window.innerHeight - 90 && getComputedStyle(e).visibility !== 'hidden'; });
-  };
   var last = 0, tick = false, look = function () {
-    tick = false; if (over()) { last = window.scrollY; b.classList.add('away'); return; } var y = Math.max(0, Math.min(window.scrollY, html.scrollHeight - window.innerHeight)), gap = y - last;
+    tick = false; var y = Math.max(0, Math.min(window.scrollY, html.scrollHeight - window.innerHeight)), gap = y - last;
     if (y > 160 && gap > -16 && gap < 8) return;   // a trembling finger changes nothing
     last = y; b.classList.toggle('away', y > 160 && gap > 0);
   };
-  look(); addEventListener('resize', look);
   addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(look); } }, { passive: true });
 })();

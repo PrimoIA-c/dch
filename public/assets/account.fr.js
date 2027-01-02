@@ -60,11 +60,7 @@ window.DC_FR = {"This is too large to save.":"C’est trop gros pour être enreg
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var b = f.querySelector('button'), msg = f.querySelector('[role="alert"]'); if (b.disabled) return;
       b.disabled = true; msg.textContent = '';
-      var picked = f.querySelector('[name="kit"]:checked'), kit = f.getAttribute('data-kit') || (picked && picked.value), ask = { email: f.elements.email.value.trim(), website: f.elements.website.value, lang: doc.documentElement.lang };
-      if (kit) { ask.kit = kit; ask.news = f.elements.news.checked; }
-      api('POST', '/list', ask).then(function () {
-        var done = f.querySelector('[data-ok]'); if (done) { f.querySelector('[data-ask]').hidden = true; done.querySelector('[data-sent]').textContent = ask.email; done.hidden = false; done.focus({ preventScroll: true }); return; }
-        var ok = mk('p', 'Regarde tes e-mails et ouvre le lien pour confirmer.', 'join-ok'); ok.setAttribute('role', 'status'); ok.tabIndex = -1; f.textContent = ''; f.appendChild(ok); ok.focus({ preventScroll: true }); }, function (x) { msg.textContent = x.message; b.disabled = false; });
+      api('POST', '/list', { email: f.elements.email.value.trim(), website: f.elements.website.value, lang: doc.documentElement.lang }).then(function () { var ok = mk('p', 'Regarde tes e-mails et ouvre le lien pour confirmer.', 'join-ok'); ok.setAttribute('role', 'status'); ok.tabIndex = -1; f.textContent = ''; f.appendChild(ok); ok.focus({ preventScroll: true }); }, function (x) { msg.textContent = x.message; b.disabled = false; });
     });
   });
   var lp = doc.querySelector('[data-list-page]');
@@ -85,7 +81,7 @@ window.DC_FR = {"This is too large to save.":"C’est trop gros pour être enreg
       save.addEventListener('click', function () {
         var state = isHunt ? localStorage.getItem(HUNT) : calc.dcState(), main = calc.querySelector('[data-r]:not([hidden]) .v'), day = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
         pending = { tool: calc.getAttribute('data-calc'), state: state };
-        box.querySelector('[data-pane="save"] input').value = isHunt ? 'Bonus hunt du ' + day : (calc.querySelector('.ticket-head b') || doc.querySelector('h1')).textContent + ', ' + (main.getAttribute('data-to') || main.textContent);
+        box.querySelector('[data-pane="save"] input').value = isHunt ? 'Bonus hunt du ' + day : calc.querySelector('.ticket-head b').textContent + ', ' + (main.getAttribute('data-to') || main.textContent);
         if (flag()) pane('save'); else signIn(function () { pane('save'); });
       });
     }
@@ -132,7 +128,7 @@ window.DC_FR = {"This is too large to save.":"C’est trop gros pour être enreg
         col.style.height = d[1] / top * 100 + '%'; el.appendChild(mk('b', d[1] ? String(d[1]) : '')); el.appendChild(col); el.appendChild(mk('small', n % 7 === 1 ? when : ''));
         el.title = when + ': ' + d[1]; bars.appendChild(el);
       });
-      fill('[data-asks]', s.asks || []); fill('[data-waits]', s.waits || []); fill('[data-from]', s.from); fill('[data-pages]', s.pages);
+      fill('[data-asks]', s.asks || []); fill('[data-from]', s.from); fill('[data-pages]', s.pages);
       put('[data-today-n]', days[29][1]); put('[data-visitors-n]', all); put('[data-views-n]', views); put('[data-list-n]', s.list); part.hidden = false;
       var skip = part.querySelector('[data-skip]'); skip.checked = isMine;
       skip.onchange = function () { try { if (skip.checked) localStorage.setItem(MINE, '1'); else localStorage.removeItem(MINE); } catch (e) { skip.checked = false; } };

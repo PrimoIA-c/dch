@@ -1,24 +1,3 @@
-(function (root) {
-  var NUM = /(^|[^\d.,\w])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?!\d|\.\d|,\d{3}(?!\d))/g, THIN = '\u202f';
-  function fr(s) {
-    return s.replace(NUM, function (m, before, whole, dec) { return before + whole.replace(/,/g, THIN) + (dec ? ',' + dec.slice(1) : ''); })
-      .replace(/(\d)[ \u00a0]?%/g, '$1' + THIN + '%')
-      .replace(/(\d,\d+(?:\u202f%|x|\u00a0€)?), (?=[+-]?\d)/g, '$1 ; ')
-      .replace(/\$(\d[\d\u202f]*(?:,\d+)?) (millions?|milliards?)(?: de dollars)?/g, '$1 $2 de dollars').replace(/\$(\d[\d\u202f]*(?:,\d+)?)(?!\d|,\d|[KMk]\b)/g, '$1\u00a0$');
-  }
-  root.NOMBRES = { fr: fr };
-  var doc = root.document; if (!doc || root.NOMBRES_ON || typeof MutationObserver !== 'function') return;
-  root.NOMBRES_ON = true;
-  var done = new WeakMap(), SKIP = /^(SCRIPT|STYLE|TEXTAREA|CODE|PRE|OPTION)$/;
-  function each(n, f) { if (n.nodeType === 3) { f(n); return; } if (n.nodeType !== 1 || SKIP.test(n.tagName)) return; for (var c = n.firstChild; c; c = c.nextSibling) each(c, f); }
-  function put(t) {
-    var s = t.data; if (done.get(t) === s || !/\d/.test(s) || (t.parentNode && SKIP.test(t.parentNode.tagName))) return;
-    var r = fr(s); done.set(t, r); if (r !== s) t.data = r;
-  }
-  each(doc.body, function (t) { if (/\d/.test(t.data)) done.set(t, t.data); });   // the page itself is already written in French
-  new MutationObserver(function (list) { list.forEach(function (m) { if (m.type === 'characterData') put(m.target); else [].forEach.call(m.addedNodes, function (n) { each(n, put); }); }); })
-    .observe(doc.body, { childList: true, characterData: true, subtree: true });
-})(typeof window === 'undefined' ? globalThis : window);
 /* Degen Clubhouse calculators.
    One plain script, no dependency. `core` holds the arithmetic (also used by test.mjs),
    `views` turns results into text, and the last part wires the forms. */
@@ -347,12 +326,6 @@
       var betLeft = totalBet - betOpen;
       return { rows: rows, n: rows.length, opened: opened, done: opened === rows.length, cost: cost, totalBet: totalBet, betOpen: betOpen, betLeft: betLeft, won: won,
         need: cost / totalBet, avg: opened ? won / betOpen : null, left: betLeft > 0 ? Math.max(0, cost - won) / betLeft : null, balance: kept + won, pnl: kept + won - start, best: best, worst: worst };
-    },
-    // The hunt in chips: one pile per bonus, ten chips high when it pays the break-even multiplier. Null while unopened.
-    pilesOf: function (h, need) {
-      var top = 0; h.rows.forEach(function (r) { if (r.x > top) top = r.x; });
-      var per = Math.max(need > 0 ? need / 10 : 0, top / 26) || 1;
-      return { line: need > 0 ? need / per : 0, piles: h.rows.map(function (r) { return r.x === null ? null : r.x > 0 ? Math.max(1, Math.round(r.x / per)) : 0; }) };
     },
     // One bonus buy: its price, what it returns on average and what it costs.
     bonusBuy: function (bet, costX, rtp, buys) {
@@ -992,8 +965,6 @@
 
   // ---------- forms ----------
   var KEY = 'dc-odds-format';
-  // First visit: fractions in the UK and Ireland, American odds in the US, decimal odds elsewhere
-  function home(lang) { return /^en-(?:GB|IE)$/i.test(lang || '') ? 'fractional' : !lang || /^en(?:-US)?$/i.test(lang) ? '' : 'decimal'; }
   function store(k, val) { try { if (val === undefined) return localStorage.getItem(k); localStorage.setItem(k, val); } catch (e) { return null; } }
 
   function setup(box) {
@@ -1018,32 +989,26 @@
       });
       return v;
     }
-    // A changed figure is right at once: it never passes through a number that is not the answer.
-    var calm = typeof matchMedia !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // A changed figure counts from its old value to the new one in a third of a second. Same wording around it only; otherwise it is set at once.
+    var NUM = /^([^\d\-+]*[-+]?[^\d]*)([\d,]+(?:\.\d+)?)(.*)$/;
+    var calm = typeof matchMedia !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches || typeof requestAnimationFrame !== 'function';
+    var outputs = box.querySelector('.outputs'), busy = 0;
     function setText(cell, to) {
-      var from = cell.getAttribute('data-to') || cell.textContent; cell.setAttribute('data-to', to); if (from === to) return;
-      cell.textContent = to; if (calm) return;
-      cell.classList.add('flash'); clearTimeout(cell._fl); cell._fl = setTimeout(function () { cell.classList.remove('flash'); }, 60);
+      var from = cell.getAttribute('data-to') || cell.textContent; cell.setAttribute('data-to', to);
+      if (cell._raf) cancelAnimationFrame(cell._raf);
+      var a = NUM.exec(from), b = NUM.exec(to);
+      if (calm || from === to || !a || !b || a[1] !== b[1] || a[3] !== b[3]) { cell.textContent = to; return; }
+      var x0 = parseFloat(a[2].replace(/,/g, '')), x1 = parseFloat(b[2].replace(/,/g, '')), dp = (b[2].split('.')[1] || '').length, commas = /,/.test(a[2] + b[2]), t0 = null;
+      if (outputs) { outputs.setAttribute('aria-busy', 'true'); clearTimeout(busy); busy = setTimeout(function () { outputs.removeAttribute('aria-busy'); }, 400); }
+      cell.classList.add('flash'); clearTimeout(cell._fl); cell._fl = setTimeout(function () { cell.classList.remove('flash'); }, 420);
+      function step(t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / 320), x = x0 + (x1 - x0) * (1 - Math.pow(1 - k, 3));
+        cell.textContent = k === 1 ? to : b[1] + (commas ? x.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }) : x.toFixed(dp)) + b[3];
+        if (k < 1) cell._raf = requestAnimationFrame(step);
+      }
+      cell._raf = requestAnimationFrame(step);
     }
-    // The figures of the opening are an example: the note goes at the first change
-    var eg = box.querySelector('[data-eg]'); if (eg) box.addEventListener('input', function () { if (box.querySelector('.ticket-head b')) eg.hidden = true; else eg.textContent = 'Tes chiffres'; });
-    // On a phone the answer sits under the fields: its first line stays in sight, at the foot of the screen, and below the header while somebody types (the keyboard covers the lower half).
-    var now = function () {};
-    (function () {
-      var rows = [].slice.call(box.querySelectorAll('.outputs > [data-r]')), ins = box.querySelector('.inputs');
-      if (!rows.length || !ins || typeof IntersectionObserver !== 'function' || document.body.classList.contains('bare') || box.hasAttribute('data-game')) return;
-      var bar = document.createElement('p'), seen = false, shown = false, near = false, used = false, k = document.createElement('span'), v = document.createElement('b'); bar.className = 'calc-now'; bar.setAttribute('aria-hidden', 'true'); bar.appendChild(k); bar.appendChild(v); document.body.appendChild(bar);
-      now = function () {
-        var on = rows.filter(function (r) { return !r.hidden; }), row = on.filter(function (r) { return r.getAttribute('data-tone') === 'mark'; })[0] || on[0]; if (!row) return;
-        k.textContent = row.querySelector('.k').textContent; v.textContent = row.querySelector('.v').textContent; bar.classList.toggle('up', used); bar.classList.toggle('on', near && !(used ? seen : shown));
-      };
-      new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; now(); }, { rootMargin: '-64px 0px -45% 0px' }).observe(rows[0]);
-      new IntersectionObserver(function (e) { shown = e[e.length - 1].isIntersecting; now(); }, { rootMargin: '-64px 0px -24px 0px', threshold: 1 }).observe(rows[0]);
-      bar.addEventListener('click', function () { rows[0].parentNode.scrollIntoView({ block: 'center' }); });
-      new IntersectionObserver(function (e) { near = e[e.length - 1].isIntersecting; now(); }).observe(ins);
-      ins.addEventListener('input', function () { used = true; now(); });
-      ins.addEventListener('focusout', function () { setTimeout(function () { if (!ins.contains(document.activeElement)) { used = false; now(); } }, 0); });
-    })();
     var cur = box.getAttribute('data-cur');
     function priced(s) { return !cur ? s : cur === '€' ? s.replace(/\$([\d,]*\d(?:\.\d+)?)/g, '$1\u00a0€') : s.replace(/\$/g, cur); }   // the euro stands after the amount, as in the French pages
     // The mascot on the edge of the card: its face follows the result
@@ -1058,7 +1023,6 @@
         var obj = val && typeof val === 'object' ? val : { v: val };
         setText(cell, priced(String(obj.v == null ? '\u2014' : obj.v)));
         row.hidden = !!obj.hide;
-        row.style.setProperty('--len', Math.max(4, String(obj.v == null ? 1 : obj.v).length));   // the size of the big figure
         var twin = document.querySelector('[data-mirror="' + id + '"]');   // the chip next to the 3D piece
         if (twin) { twin.textContent = priced(String(obj.v == null ? '\u2014' : obj.v)); twin.parentNode.hidden = !!obj.hide || twin.textContent.length > 16; }
         row.setAttribute('data-tone', obj.tone != null ? obj.tone : row.getAttribute('data-tone0') || '');
@@ -1070,7 +1034,6 @@
       if (fw) fw.innerHTML = out._found ? core.foundHtml(out._found) : '';
       if (out._chart) drawRuin(box.querySelector('[data-chart]'), out._chart);
       if (out._plot) drawPlot(box.querySelector('[data-plot]'), out._plot, cur);
-      now();
     }
     var host = box.querySelector('[data-game]'), play = host ? (host.getAttribute('data-game') === 'mines' ? minesGame : diceGame)(host, box, run, priced, mood) : null;
     // A field that only matters for one choice of a list shows up with that choice.
@@ -1082,13 +1045,13 @@
     // odds format
     // An odds field keeps the exact price behind the rounded one it shows ("1.909|1.9090909"), until somebody types in it.
     function oddsOf(el) { var x = (el.getAttribute('data-exact') || '').split('|'); return x[1] && x[0] === el.value ? +x[1] : parseOdds(el.value, fmt); }
-    function setOdds(el, d, f) { el.value = showOdds(d, f).replace('.', ','); el.setAttribute('data-exact', el.value + '|' + d); }
+    function setOdds(el, d, f) { el.value = showOdds(d, f); el.setAttribute('data-exact', el.value + '|' + d); }
     function convertAll(to) {
       oddsInputs().forEach(function (el) { var d = oddsOf(el); if (isFinite(d)) setOdds(el, d, to); });
       fmt = to;
     }
     if (fmtSel) {
-      var saved = store(KEY) || (fmt === 'american' && /^en/.test(document.documentElement.lang) ? home(navigator.language) : '');
+      var saved = store(KEY);
       if (saved && saved !== fmt && fmtSel.querySelector('option[value="' + saved + '"]')) { convertAll(saved); fmtSel.value = saved; }
       fmtSel.addEventListener('change', function () { convertAll(fmtSel.value); store(KEY, fmt); run(); });
     }
@@ -1170,7 +1133,7 @@
     function link() { return location.href.split('#')[0] + '#c=' + state(); }
     if (share) share.addEventListener('click', function () { try { history.replaceState(null, '', '#c=' + state()); } catch (e) {} copy(link(), share); });
     if (copyRes) copyRes.addEventListener('click', function () {
-      var head = box.querySelector('.ticket-head b') || document.querySelector('h1'), lines = [head ? head.textContent : ''];
+      var head = box.querySelector('.ticket-head b'), lines = [head ? head.textContent : ''];
       [].forEach.call(box.querySelectorAll('[data-r]'), function (row) { if (!row.hidden) lines.push(row.querySelector('.k').textContent + ': ' + (row.querySelector('.v').getAttribute('data-to') || row.querySelector('.v').textContent)); });
       lines.push(link()); copy(lines.join('\n'), copyRes);
     });
@@ -1239,25 +1202,6 @@
   }
 
   // Slot RTP calculator: a simulation the visitor starts, drawn as the measured return closing in on the exact one.
-  // The piles of a hunt (core.pilesOf). Chips already on the table stay: only the new ones drop.
-  function piles(host, h, need, from, most) {
-    var p = core.pilesOf(h, need), list = host.querySelector('ol'), line = host.querySelector('p');
-    if (!list) { host.innerHTML = '<div class="piles-in"><p><span></span></p><ol></ol></div>'; list = host.querySelector('ol'); line = host.querySelector('p'); }
-    from = from || 0; var rows = h.rows.slice(from, from + (most || h.rows.length));
-    host.style.setProperty('--cols', rows.length); host.style.setProperty('--line', p.line);
-    line.hidden = !p.line; line.firstChild.textContent = p.line ? 'Équilibre ' + num(need, 1) + 'x' : '';
-    while (list.children.length > rows.length) list.removeChild(list.lastChild);
-    rows.forEach(function (r, k) {
-      var li = list.children[k], n = p.piles[from + k];
-      if (!li) { li = document.createElement('li'); li.innerHTML = '<div></div><b></b><small></small>'; list.appendChild(li); }
-      var pile = li.firstChild, had = pile.children.length, i;
-      li.className = n === null ? 'shut' : p.line && r.x >= need ? 'up' : '';
-      for (i = had; i > (n || 0); i--) pile.removeChild(pile.lastChild);
-      for (i = had; i < (n || 0); i++) { var c = document.createElement('i'); c.style.setProperty('--n', i); c.style.setProperty('--k', i - had); pile.appendChild(c); }
-      li.children[1].textContent = n === null ? '' : num(r.x, r.x >= 100 ? 0 : 1) + 'x'; li.children[2].textContent = r.name;
-    });
-  }
-  root.DC.piles = piles;   // for the overlay
   // Bonus hunt: a row editor on top of the text field the calculator reads. Saved in this browser only.
   // Stake Engine math checker: reads lookup tables (and an optional index.json) chosen from the visitor's disk, in the browser. Nothing is uploaded.
   function engine(box, run, paint) {
@@ -1336,35 +1280,25 @@
     var bar = document.createElement('div'); bar.className = 'leg-actions';
     bar.innerHTML = '<button type="button" class="btn small" data-h="add">Ajouter un bonus</button><button type="button" class="btn small" data-h="copy">Copier le résumé</button><button type="button" class="btn small" data-h="csv">Télécharger en CSV</button><button type="button" class="btn small" data-h="clear">Nouveau bonus hunt</button>';
     host.appendChild(bar);
-    var gone = null, undo = document.createElement('p'); undo.className = 'hunt-undo'; undo.hidden = true; undo.setAttribute('role', 'status');
-    undo.innerHTML = '<span>Ta dernière hunt a été effacée.</span> <button type="button" class="btn small" data-h="undo">La remettre</button>'; host.appendChild(undo);
-    function fill(text) { list.innerHTML = ''; text.split(/\n/).forEach(function (line) { var p = line.split(/\s*;\s*/); if (line.trim()) addRow(p[0], p[1], p[2] === '' ? null : p[2]); }); }
     function addRow(name, bet, pay) {
       var r = document.createElement('div'); r.className = 'hunt-row';
-      r.innerHTML = '<input type="text" aria-label="Nom de la slot" placeholder="Nom de la slot" maxlength="60"><input type="number" aria-label="Mise" min="0" step="0.1" inputmode="decimal"><input type="number" aria-label="Gain" min="0" step="0.01" inputmode="decimal" placeholder="–"><output></output><small aria-hidden="true">Mise</small><small aria-hidden="true">Gain</small><small aria-hidden="true">Multiplicateur</small><button type="button" aria-label="Retirer ce bonus" data-h="del">\u00d7</button>';
+      r.innerHTML = '<input type="text" aria-label="Nom de la slot" placeholder="Nom de la slot" maxlength="60"><input type="number" aria-label="Mise" min="0" step="0.1" inputmode="decimal"><input type="number" aria-label="Gain" min="0" step="0.01" inputmode="decimal" placeholder="pas ouvert"><output></output><small aria-hidden="true">Mise</small><small aria-hidden="true">Gain</small><small aria-hidden="true">Multiplicateur</small><button type="button" aria-label="Retirer ce bonus" data-h="del">\u00d7</button>';
       var i = r.querySelectorAll('input'); i[0].value = name || ''; i[1].value = bet == null ? '' : bet; i[2].value = pay == null ? '' : pay;
       list.appendChild(r); return r;
     }
     function rows() { return [].map.call(list.children, function (r) { var i = r.querySelectorAll('input'); return { el: r, name: i[0].value.replace(/[;\n\t]/g, ' ').trim(), bet: i[1].value.trim(), pay: i[2].value.trim() }; }); }
     // The stream overlay (/overlay/bonus-hunt/) reads the saved hunt and is told of every change.
     var air = typeof BroadcastChannel === 'function' ? new BroadcastChannel(SAVE) : null, now = '';
-    if (air) air.onmessage = function (e) { if (!e.data || !e.data.hello) return; var kept = null; try { kept = localStorage.getItem(SAVE); } catch (x) {} air.postMessage(kept || now); };   // two tracker tabs: the last hunt saved wins
+    if (air) air.onmessage = function (e) { if (e.data && e.data.hello) air.postMessage(now); };
     function sync(andRun) {
       var all = rows();
       all.forEach(function (r) { var b = parseFloat(r.bet), p = parseFloat(r.pay); r.el.querySelector('output').textContent = b > 0 && p >= 0 ? num(p / b, 1) + 'x' : ''; });
       area.value = all.filter(function (r) { return r.name || r.bet || r.pay; }).map(function (r) { return (r.name || 'Slot') + '; ' + r.bet + '; ' + r.pay; }).join('\n');
       now = JSON.stringify({ rows: area.value, start: startEl.value, kept: keptEl.value });
       store(SAVE, now); if (air) air.postMessage(now);
-      var stage = box.querySelector('[data-piles]'), h = core.hunt(parseFloat(startEl.value), parseFloat(keptEl.value), area.value), need = h.need; if (h.error) h = core.hunt(1, 0, area.value);
-      if (stage) { stage.hidden = !!h.error; if (!h.error) piles(stage, h, need); }
       if (andRun) run();
     }
-    fill(area.value);
-    // Enter goes to the next box, and from the last one to a new bonus
-    host.addEventListener('keydown', function (e) {
-      if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return; e.preventDefault();
-      var all = [].slice.call(list.querySelectorAll('input')), i = all.indexOf(e.target); if (i < all.length - 1) { all[i + 1].focus(); all[i + 1].select(); } else host.querySelector('[data-h="add"]').click();
-    });
+    area.value.split(/\n/).forEach(function (line) { var p = line.split(/\s*;\s*/); if (line.trim()) addRow(p[0], p[1], p[2] === '' ? null : p[2]); });
     var label = area.closest ? area.closest('label') : area.parentNode; label.hidden = true; label.parentNode.insertBefore(host, label.nextSibling);
     host.addEventListener('input', function () { sync(false); });
     startEl.addEventListener('input', function () { sync(false); }); keptEl.addEventListener('input', function () { sync(false); });
@@ -1378,8 +1312,7 @@
       var what = b.getAttribute('data-h');
       if (what === 'add') { var last = rows().pop(); addRow('', last ? last.bet : '', null).querySelector('input').focus(); sync(true); }
       if (what === 'del') { list.removeChild(b.parentNode); sync(true); }
-      if (what === 'clear') { if (area.value) { gone = { rows: area.value, kept: keptEl.value }; undo.hidden = false; } list.innerHTML = ''; addRow('', '', null).querySelector('input').focus(); keptEl.value = 0; sync(true); }
-      if (what === 'undo' && gone) { fill(gone.rows); keptEl.value = gone.kept; gone = null; undo.hidden = true; sync(true); bar.querySelector('[data-h="clear"]').focus(); }
+      if (what === 'clear') { list.innerHTML = ''; addRow('', '', null); keptEl.value = 0; sync(true); }
       if (what === 'copy') { var t = summary(), done = function () { b.textContent = 'Copié'; setTimeout(function () { b.textContent = 'Copier le résumé'; }, 1500); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {}); }
       if (what === 'csv') {
         var csv = 'slot,bet,payout,multiplier\n' + rows().map(function (r) { var bt = parseFloat(r.bet), p = parseFloat(r.pay); return '"' + r.name.replace(/"/g, '""') + '",' + r.bet + ',' + r.pay + ',' + (bt > 0 && p >= 0 ? (p / bt).toFixed(2) : ''); }).join('\n');
@@ -1391,14 +1324,9 @@
     var panel = document.querySelector('[data-stream]'); if (!panel) return;
     var adr = panel.querySelector('#overlay-address'), base = adr.value.split('#')[0], pick = panel.querySelectorAll('[data-ov]');
     function address(bg) { return '#' + [].map.call(pick, function (el) { return el.getAttribute('data-ov') + '=' + encodeURIComponent(el.value); }).join('&') + (bg ? '&bg=' + bg : ''); }
-    var lines = panel.querySelector('[data-ov="rows"]'), tallOf = function () { return Math.max(640, Math.ceil((+lines.value || 0) * 37.5 / 20) * 20 + 260); };   // the list must never be cut on air
-    var SIZES = { panel: '480 \u00d7 640', strip: '1280 \u00d7 120', chips: '900 \u00d7 540' }, size = panel.querySelector('[data-ov-size]'), scene = panel.querySelector('[data-scene]');
-    function refresh() {
-      adr.value = base + address(); var look = panel.querySelector('[data-ov="look"]').value;
-      size.textContent = look === 'panel' ? '480 \u00d7 ' + tallOf() : SIZES[look]; scene.setAttribute('data-scene', look); if (root.DC.overlay) root.DC.overlay(address());
-    }
+    function refresh() { adr.value = base + address(); }
     [].forEach.call(pick, function (el) { el.addEventListener('change', refresh); }); refresh();
-    panel.querySelector('[data-open-overlay]').addEventListener('click', function () { window.open(this.getAttribute('data-open-overlay') + address('green'), 'dc-overlay', { panel: 'width=480,height=' + tallOf(), strip: 'width=1280,height=120', chips: 'width=900,height=540' }[panel.querySelector('[data-ov="look"]').value]); });
+    panel.querySelector('[data-open-overlay]').addEventListener('click', function () { window.open(this.getAttribute('data-open-overlay') + address('green'), 'dc-overlay', 'width=480,height=640'); });
   }
   function bench(box, read) {
     var go = box.querySelector('[data-sim]'), svg = box.querySelector('[data-chart]'), note = box.querySelector('[data-simnote]'), busy = false, token = 0;

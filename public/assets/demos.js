@@ -24,16 +24,6 @@
     full.addEventListener('click', function () { box.requestFullscreen(); });
   }
 
-  // ---- what a session costs, with the figures of the visitor ----
-  [].forEach.call(doc.querySelectorAll('[data-cost-me]'), function (c) {
-    var fr = doc.documentElement.lang === 'fr', bet = c.querySelector('[data-bet]'), n = c.querySelector('[data-spins]'), out = c.querySelector('[data-cost-n]');
-    var read = function (el) { var v = parseFloat(el.value.replace(/[\s\u00a0\u202f$€]/g, '').replace(',', '.')); return v > 0 && v < 1e9 ? v : 0; };
-    c.addEventListener('input', function () {
-      var x = read(bet) * read(n) * (100 - parseFloat(c.getAttribute('data-cost-me'))) / 100;
-      out.textContent = !x ? '\u2014' : x.toLocaleString(fr ? 'fr-FR' : 'en-US', { style: 'currency', currency: fr ? 'EUR' : 'USD' });
-    });
-  });
-
   // ---- my slots: kept in this browser, and in the account when there is one ----
   var KEPT = 'dc-slots', acc = window.dcAccount;
   function kept() { try { var l = JSON.parse(localStorage.getItem(KEPT) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
@@ -91,35 +81,20 @@
 
   var filter = doc.querySelector('[data-demo-filter]');
   if (filter) {
-    var tiles = [].slice.call(doc.querySelectorAll('[data-demo-list] .demo-tile')), chips = [].slice.call(doc.querySelectorAll('[data-demo-studio]')), none = doc.querySelector('[data-demo-none]'), studio = '', wanted = '', wishes = [].slice.call(doc.querySelectorAll('[data-demo-word]')), order = doc.querySelector('[data-demo-sort]'), first = tiles.slice(), thrills = [].slice.call(doc.querySelectorAll('[data-demo-thrill]')), thrill = '', mineBtn = doc.querySelector('[data-demo-mine]'), mine = false, empty = doc.querySelector('[data-demo-empty]'), more = doc.querySelector('[data-demo-more]'), FIRST = 36, open = tiles.length <= FIRST;
+    var tiles = [].slice.call(doc.querySelectorAll('[data-demo-list] .demo-tile')), chips = [].slice.call(doc.querySelectorAll('[data-demo-studio]')), none = doc.querySelector('[data-demo-none]'), studio = '', thrills = [].slice.call(doc.querySelectorAll('[data-demo-thrill]')), thrill = '', mineBtn = doc.querySelector('[data-demo-mine]'), mine = false, empty = doc.querySelector('[data-demo-empty]'), more = doc.querySelector('[data-demo-more]'), FIRST = 36, open = tiles.length <= FIRST;
     var count = doc.querySelector('[data-demo-count]'), active = doc.querySelector('[data-demo-on]'), fresh = newcomers(tiles.map(function (t) { return t.getAttribute('data-slug'); })), freshBox = doc.querySelector('[data-demo-fresh]'), freshBtn = doc.querySelector('[data-fresh-see]'), onlyFresh = false, clear = doc.querySelector('[data-demo-clear]'), panel = doc.querySelector('#demo-filters'), panelBtn = doc.querySelector('[data-demo-panel]');
     panelBtn.addEventListener('click', function () { panel.hidden = !panel.hidden; panelBtn.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true'); });
     var press = function (list, name, v) { list.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute(name) === v ? 'true' : 'false'); }); };
-    clear.addEventListener('click', function () { studio = thrill = wanted = filter.value = ''; press(wishes, 'data-demo-word', '-'); setFresh(false); press(chips, 'data-demo-studio', ''); press(thrills, 'data-demo-thrill', '-'); setMine(false); filter.focus(); });
+    clear.addEventListener('click', function () { studio = thrill = filter.value = ''; setFresh(false); press(chips, 'data-demo-studio', ''); press(thrills, 'data-demo-thrill', '-'); setMine(false); filter.focus(); });
     var apply = function () {
-      var words = window.dcSearch.words(filter.value).filter(function (w) { return !/^(?:machine|sou|demo|gratuit|gratuite|free|game|jeu|jeux)$/.test(w); }), n = 0, mySlots = kept(), cut = !open && !studio && !thrill && !wanted && !mine && !onlyFresh && !words.length, glued = window.dcSearch.fold(filter.value).replace(/[^a-z0-9]/g, ''), hits = [];
+      var words = window.dcSearch.words(filter.value).filter(function (w) { return !/^(?:machine|sou|demo|gratuit|gratuite|free|game|jeu|jeux)$/.test(w); }), n = 0, mySlots = kept(), cut = !open && !studio && !thrill && !mine && !onlyFresh && !words.length, hits = [];
       tiles.forEach(function (t) {
-        var ok = (!onlyFresh || fresh.indexOf(t.getAttribute('data-slug')) >= 0) && (!mine || mySlots.indexOf(t.getAttribute('data-slug')) >= 0) && (!studio || t.getAttribute('data-studio') === studio) && (!thrill || t.getAttribute('data-thrill') === thrill) && (!wanted || t.getAttribute('data-text').indexOf(wanted) >= 0) && (words.every(function (w) { return t.getAttribute('data-text').indexOf(w) >= 0; }) || (glued.length > 3 && t.getAttribute('data-text').replace(/[^a-z0-9]/g, '').indexOf(glued) === 0));   // "lebandit" finds Le Bandit
+        var ok = (!onlyFresh || fresh.indexOf(t.getAttribute('data-slug')) >= 0) && (!mine || mySlots.indexOf(t.getAttribute('data-slug')) >= 0) && (!studio || t.getAttribute('data-studio') === studio) && (!thrill || t.getAttribute('data-thrill') === thrill) && words.every(function (w) { return t.getAttribute('data-text').indexOf(w) >= 0; });
         if (ok) { n++; hits.push(t); } t.hidden = !ok || (cut && n > FIRST);
       });
-      empty.hidden = !(mine && !mySlots.length); none.hidden = n > 0 || !empty.hidden;
-      // an empty list names the filters that are on: a studio chosen earlier is easily forgotten
-      var by = [].map.call(doc.querySelectorAll('[data-demo-studio][aria-pressed="true"], [data-demo-word][aria-pressed="true"], [data-demo-thrill][aria-pressed="true"]'), function (b) { return b.getAttribute('data-demo-studio') === '' ? '' : b.textContent.trim(); }).filter(Boolean), named = none.querySelector('[data-demo-by]');
-      named.hidden = !by.length; named.querySelector('b').textContent = by.join(', '); more.hidden = !cut;
-      var on = (studio ? 1 : 0) + (thrill ? 1 : 0) + (wanted ? 1 : 0); count.textContent = n; active.textContent = on; active.hidden = !on; clear.hidden = !(on || mine || onlyFresh || filter.value.trim()); return hits;
+      empty.hidden = !(mine && !mySlots.length); none.hidden = n > 0 || !empty.hidden; more.hidden = !cut;
+      var on = (studio ? 1 : 0) + (thrill ? 1 : 0); count.textContent = n; active.textContent = on; active.hidden = !on; clear.hidden = !(on || mine || onlyFresh || filter.value.trim()); return hits;
     };
-    // Another order: the tiles move, and each one shows the figure it is sorted by
-    var sort = function () {
-      var k = order.value, at = { rtp: 0, max: 1, date: 2 }[k], list = tiles[0].parentNode, val = function (t) { return t.getAttribute('data-n').split('|')[at]; };
-      tiles = first.slice(); if (k) tiles.sort(function (a, b) { return k === 'date' ? val(b).localeCompare(val(a)) : val(b) - val(a); });
-      tiles.forEach(function (t) {
-        var f = t.querySelector('.demo-fig'), v = k === 'rtp' ? val(t) + '% RTP' : k === 'max' && val(t) ? (+val(t)).toLocaleString('en-US') + 'x max' : '';
-        if (!f && v) { f = doc.createElement('i'); f.className = 'demo-fig'; t.appendChild(f); } if (f) { f.textContent = v; f.hidden = !v; } list.appendChild(t);
-      });
-      apply();
-    };
-    order.addEventListener('change', sort);
-    wishes.forEach(function (c) { c.addEventListener('click', function () { var v = c.getAttribute('data-demo-word'); wanted = wanted === v ? '' : v; press(wishes, 'data-demo-word', wanted || '-'); apply(); }); });
     more.querySelector('button').addEventListener('click', function () { open = true; apply(); tiles[FIRST].focus(); });
     var setFresh = function (v) { onlyFresh = v; freshBtn.setAttribute('aria-pressed', v ? 'true' : 'false'); };
     if (fresh.length) {
