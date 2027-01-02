@@ -10,7 +10,7 @@
     var burger = top.querySelector('[data-burger]'), more = top.querySelector('.nav-more');
     var menu = function (on) { top.classList.toggle('open', on); burger.setAttribute('aria-expanded', on ? 'true' : 'false'); };
     // on a phone the rooms stay folded under "Calculators" until asked for
-    var fold = top.querySelector('[data-fold]'); fold.addEventListener('click', function () { fold.setAttribute('aria-expanded', more.classList.toggle('unfold') ? 'true' : 'false'); });
+    var foldBtn = top.querySelector('[data-fold]'); foldBtn.addEventListener('click', function () { foldBtn.setAttribute('aria-expanded', more.classList.toggle('unfold') ? 'true' : 'false'); });
     burger.addEventListener('click', function () { menu(!top.classList.contains('open')); });
     top.querySelector('.nav').addEventListener('click', function (e) { if (e.target.closest('a')) { menu(false); if (doc.activeElement) doc.activeElement.blur(); } });
     // Escape closes the panel; it opens again once the pointer or the focus has left it
