@@ -12,37 +12,38 @@
 <meta property="og:title" content="Futures PnL calculator">
 <meta property="og:description" content="">
 <meta property="og:url" content="https://degenclubhouse.com/embed/futures-pnl-calculator/">
-<meta property="og:image" content="https://degenclubhouse.com/assets/og.png?v=76296931">
+<meta property="og:image" content="https://degenclubhouse.com/assets/og.jpg?v=b57dfc2e">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Degen Clubhouse: a parlay calculator showing the payout in gold and the share of the house in red">
+<meta property="og:image:alt" content="A casino chip on red paper, and the words: try the slot before you bet on it">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B0D15">
+<meta name="theme-color" content="#2B0907">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/favicon.svg?v=cd67a7c7" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/league-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="Degen Clubhouse guides" href="https://degenclubhouse.com/guides/feed.xml">
-<link rel="stylesheet" href="/assets/style.css?v=f5131a63">
+<link rel="stylesheet" href="/assets/style.css?v=9828b12e">
 
 
 </head>
 <body class="bare">
 <main id="main"><div class="wrap">
 <div class="calc" data-calc="futures-pnl-calculator">
-<div class="ticket-head"><b>Futures PnL calculator</b><span>Trading desk</span></div>
+<div class="ticket-head"><b>Futures PnL calculator</b><span data-eg>An example. Type your own figures</span></div>
 <div class="inputs"><label class="field"><span>Side</span><select id="f-side" data-field="side" data-kind="select"><option value="long" selected>Long: profits if the price rises</option><option value="short">Short: profits if the price falls</option></select></label><label class="field"><span>Entry price</span><span class="control"><i class="pre">$</i><input type="number" step="any" inputmode="decimal" id="f-entry" data-field="entry" data-kind="num" value="60000" min="0"></span></label><label class="field"><span>Exit price</span><span class="control"><i class="pre">$</i><input type="number" step="any" inputmode="decimal" id="f-exit" data-field="exit" data-kind="num" value="61500" min="0"></span></label><label class="field"><span>Margin</span><span class="control"><i class="pre">$</i><input type="number" step="any" inputmode="decimal" id="f-margin" data-field="margin" data-kind="num" value="500" min="0"></span></label><label class="field"><span>Leverage</span><span class="control"><input type="number" step="any" inputmode="decimal" id="f-lev" data-field="lev" data-kind="num" value="10" min="1" max="1000"><i class="suf">x</i></span></label><details class="more more-set" data-more><summary><span>More settings</span><small><i>Fee on each side</i></small></summary><div><label class="field"><span>Fee on each side</span><span class="control"><input type="number" step="any" inputmode="decimal" id="f-fee" data-field="fee" data-kind="num" value="0.05" min="0" max="9"><i class="suf">%</i></span><small>Charged on the full position size when you open and when you close. Check your exchange’s taker and maker rates.</small></label></div></details></div>
-<div class="outputs" aria-live="polite"><p class="msg" data-msg hidden></p><div class="row" data-r="net" data-tone="" data-tone0="mark"><span class="k">Profit or loss after fees</span><span class="v" id="r-net">+$119.94</span></div><div class="row" data-r="roe" data-tone="" data-tone0=""><span class="k">Return on margin</span><span class="v" id="r-roe">+23.99% of the margin</span></div><div class="row" data-r="wipe" data-tone="" data-tone0=""><span class="k">Move that equals your margin</span><span class="v" id="r-wipe">10.00% against you, before fees and maintenance margin</span></div><details class="more more-out" data-more><summary><span>See the details</span></summary><div><div class="row" data-r="gross" data-tone="" data-tone0=""><span class="k">Before fees</span><span class="v" id="r-gross">+$125.00</span></div><div class="row" data-r="fees" data-tone="" data-tone0=""><span class="k">Fees</span><span class="v" id="r-fees">$5.06</span></div><div class="row" data-r="size" data-tone="" data-tone0=""><span class="k">Position size</span><span class="v" id="r-size">$5,000.00</span></div><div class="row" data-r="move" data-tone="" data-tone0=""><span class="k">Price move</span><span class="v" id="r-move">+2.50%</span></div><div class="row" data-r="even" data-tone="" data-tone0=""><span class="k">Break-even exit price</span><span class="v" id="r-even">$60,060.03</span></div></div></details></div>
+<div class="outputs" aria-live="polite"><p class="msg" data-msg hidden></p><div class="row" data-r="net" data-tone="" data-tone0="mark" style="--len:8"><span class="k">Profit or loss after fees</span><span class="v" id="r-net">+$119.94</span></div><div class="row" data-r="roe" data-tone="" data-tone0="" style="--len:21"><span class="k">Return on margin</span><span class="v" id="r-roe">+23.99% of the margin</span></div><div class="row" data-r="wipe" data-tone="" data-tone0="" style="--len:54"><span class="k">Move that equals your margin</span><span class="v" id="r-wipe">10.00% against you, before fees and maintenance margin</span></div><details class="more more-out" data-more><summary><span>See the details</span></summary><div><div class="row" data-r="gross" data-tone="" data-tone0="" style="--len:8"><span class="k">Before fees</span><span class="v" id="r-gross">+$125.00</span></div><div class="row" data-r="fees" data-tone="" data-tone0="" style="--len:5"><span class="k">Fees</span><span class="v" id="r-fees">$5.06</span></div><div class="row" data-r="size" data-tone="" data-tone0="" style="--len:9"><span class="k">Position size</span><span class="v" id="r-size">$5,000.00</span></div><div class="row" data-r="move" data-tone="" data-tone0="" style="--len:6"><span class="k">Price move</span><span class="v" id="r-move">+2.50%</span></div><div class="row" data-r="even" data-tone="" data-tone0="" style="--len:10"><span class="k">Break-even exit price</span><span class="v" id="r-even">$60,060.03</span></div></div></details></div>
 </div><p class="embed-by"><a href="https://degenclubhouse.com/tools/futures-pnl-calculator/" target="_top" rel="noopener">Futures PnL calculator</a> by <a href="https://degenclubhouse.com/" target="_top" rel="noopener">Degen Clubhouse</a>. For adults. Arithmetic, not advice.</p>
 </div></main>
 
 
-<script src="/assets/site.js?v=f5131a63" defer></script>
+<script src="/assets/site.js?v=9828b12e" defer></script>
 
-<script src="/assets/calculators.js?v=f5131a63" defer></script>
+
+<script src="/assets/calculators.js?v=9828b12e" defer></script>
 
 
 

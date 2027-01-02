@@ -39,6 +39,25 @@ window.DC_GAME = {"name":"Clubhouse Classic","rows":3,"lines":[[2,2,2,2,2],[1,1,
     var elBal = root.querySelector('[data-bal]'), elWin = root.querySelector('[data-win]'), elNote = root.querySelector('[data-note]');
     var s = { bal: START, free: 0, stops: JSON.parse(root.getAttribute('data-stops')), busy: false, staked: 0, back: 0 };
 
+    // What the house keeps of everything bet since the page opened, in figures and in chips
+    var room = root.closest('[data-spin-room]'), sum = room && room.querySelector('[data-tally]');
+    function tally(text) {
+      if (!sum) return;
+      var kept = 100 - s.back / s.staked * 100, q = function (n) { return sum.querySelector('[data-tally' + n + ']'); };
+      var spins = Math.round(s.staked / BET); q('-k').textContent = (spins === 1 ? 'Après un tour, ' : 'Après ' + fmt(spins) + ' tours, ') + (kept >= 0 ? 'elle a gardé' : 'tu es devant de');
+      q('-n').textContent = Math.abs(kept).toFixed(1) + '%';
+      sum.style.setProperty('--cut', Math.max(0, Math.min(100, kept)).toFixed(1) + '%');
+      q('-say').textContent = text || (s.staked < 200 * BET ? 'Quelques tours ne disent encore rien. À long terme, elle garde 3.63%.' : 'Plus tu joues, plus on se rapproche de 3.63%.');
+    }
+    function many(n) {
+      if (s.busy) return;
+      var roll = function () { return evaluate(G.reels.map(function (strip) { return Math.floor(Math.random() * strip.length); })); }, back = 0;
+      for (var i = 0; i < n; i++) { var a = roll(), free = a.free; back += a.win; while (free > 0) { free--; a = roll(); back += a.win * G.freeSpinMultiplier; if (G.retrigger) free += a.free; } }
+      s.staked += n * BET; s.back += back;
+      tally(fmt(n * BET) + ' crédits misés, ' + fmt(back) + ' rendus. ' + (back > n * BET ? 'Ça arrive. Appuie encore : ça dure rarement.' : 'Plus tu joues, plus on se rapproche de 3.63%.'));
+    }
+    if (sum) sum.querySelector('[data-many]').addEventListener('click', function () { many(+this.getAttribute('data-many')); });
+
     function label() { btn.textContent = s.free > 0 ? 'Tour gratuit (' + s.free + ' restants)' : s.bal < BET ? 'Recharger les crédits de démo' : 'Lancer (' + BET + ' crédits)'; }
     function settle(next, res, won, free) {
       Array.prototype.forEach.call(reels, function (reel, r) {
@@ -58,6 +77,7 @@ window.DC_GAME = {"name":"Clubhouse Classic","rows":3,"lines":[[2,2,2,2,2],[1,1,
       else parts.push('Pas de gain.');
       parts.push('Rendu jusqu’ici : ' + (s.back / s.staked * 100).toFixed(1) + '% de ' + fmt(s.staked) + ' crédits misés. À long terme, c’est 96.37%.');
       elNote.textContent = parts.join(' ');
+      if (s.staked) tally();
       label();
     }
     function spin() {
